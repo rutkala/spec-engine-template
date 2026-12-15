@@ -17,7 +17,7 @@
     "SPECIFY": {
       "status": "IN_PROGRESS",
       "required_artifact": ".spec-engine/01_SRS_ISO29148.md",
-      "unresolved_items_count": null,
+      "unresolved_items_count": 26,
       "user_approved": false
     },
     "PLAN": {
