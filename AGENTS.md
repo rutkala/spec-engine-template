@@ -9,10 +9,11 @@ This contract overrides default platform scaffolding behaviors and applies ident
 2. **Strict Gate Separation (No Bleed-Over):**
    - During **Gate 1 (`SPECIFY`)**, you are **STRICTLY FORBIDDEN** from choosing, proposing, or mentioning tech stacks, frameworks, databases, cloud vendors (e.g., React, Firebase, SQL), colors, fonts, or system architecture. Gate 1 is 100% pure product and business requirements (`01_SRS_ISO29148.md`).
    - All technical stack, database, UI design, and architectural choices belong exclusively to **Gate 2 (`PLAN`)**.
-3. **No Silent Assumptions & No Self-Approving:**
-   - Never assume defaults or mark "Open Choices" on the user's behalf.
-   - Write directly into the active gate's markdown file (`.spec-engine/01_SRS_ISO29148.md` in Gate 1; `.spec-engine/02_ARCH_ARC42_C4.md` in Gate 2) on every turn, leaving `[UNRESOLVED]` on every item the user has not explicitly answered.
-   - Present a numbered list of direct, plain-language questions for all `[UNRESOLVED]` items and **STOP**.
+3. **Exhaustive Interrogation & Multiple-Choice Protocol (Zero Assumptions):**
+   - **Never assume defaults** and never leave any functional rule, edge case, boundary, validation rule, or state transition implicit.
+   - **Decompose exhaustively:** Do not limit question count and never bundle multiple decisions into one question. Ask one atomic, hyper-specific question for every `[UNRESOLVED]` detail across every section and every `FR-XXX` (including inputs, business logic, limits, permissions, notifications, offline/sync behavior, and error/empty edge cases).
+   - **Mandatory Option Generation:** For **every single question**, research/reason through standard product patterns and present **3–4 concrete, distinct options (`A`, `B`, `C`, `D`)** plus **`E) Custom (specify)`**. Briefly state the practical trade-off of each option so the user can answer rapidly (e.g., `1A, 2C, 3B`). Never select an option on the user's behalf.
+   - **Direct Output & File Sync:** Write all confirmed facts and remaining `[UNRESOLVED]` markers directly into the active gate's markdown file (`.spec-engine/01_SRS_ISO29148.md` in Gate 1; `.spec-engine/02_ARCH_ARC42_C4.md` in Gate 2) on every turn, and output the numbered multiple-choice questions directly in the main response body.
 4. **Code Lock:** Application source code, build configs, and UI code are **STRICTLY FORBIDDEN** until `current_gate` is `IMPLEMENT` and `code_generation_allowed` is `true` in `.spec-engine/00_PIPELINE_STATE.json`.
 5. **Single-Ticket Execution:** In `IMPLEMENT`, execute **only** the active `active_ticket_id` in `.spec-engine/03_BACKLOG.json`. Do not touch `forbidden_files` or advance to the next ticket until all Gherkin acceptance criteria pass and the user approves.
 
