@@ -1,0 +1,46 @@
+{
+  "framework_version": "1.0.0",
+  "standards": [
+    "Spec-Kit",
+    "ISO/IEC/IEEE 29148",
+    "Arc42",
+    "C4 Model"
+  ],
+  "current_gate": "SPECIFY",
+  "code_generation_allowed": false,
+  "active_ticket_id": null,
+  "gates": {
+    "CONSTITUTION": {
+      "status": "COMPLETED",
+      "required_artifact": ".spec-engine/00_PIPELINE_STATE.json"
+    },
+    "SPECIFY": {
+      "status": "IN_PROGRESS",
+      "required_artifact": ".spec-engine/01_SRS_ISO29148.md",
+      "unresolved_items_count": null,
+      "user_approved": false
+    },
+    "PLAN": {
+      "status": "LOCKED",
+      "required_artifact": ".spec-engine/02_ARCH_ARC42_C4.md",
+      "unresolved_items_count": null,
+      "user_approved": false
+    },
+    "TASKS": {
+      "status": "LOCKED",
+      "required_artifact": ".spec-engine/03_BACKLOG.json",
+      "user_approved": false
+    },
+    "IMPLEMENT": {
+      "status": "LOCKED",
+      "execution_mode": "ONE_ATOMIC_TICKET_PER_SESSION"
+    }
+  },
+  "constitution": {
+    "default_language": "[UNRESOLVED]",
+    "target_platforms": [],
+    "preferred_stack_or_constraints": "[UNRESOLVED - AI may propose standard options only when asked or during PLAN]",
+    "testing_standard": "Unit + integration/verification matching acceptance criteria",
+    "git_workflow": "One branch/PR per atomic ticket"
+  }
+}
