@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "[UNRESOLVED]",
+  "execution_rules": {
+    "order": "DAG_DEPENDENCY_ORDER",
+    "core_before_modules": true,
+    "max_tickets_per_session": 1,
+    "require_gherkin_pass_before_next": true
+  },
+  "tickets": [
+    {
+      "ticket_id": "CORE-001",
+      "epic": "CORE_ENGINE",
+      "title": "[UNRESOLVED]",
+      "status": "PENDING",
+      "depends_on": [],
+      "objective": "[Single clear sentence describing the exact outcome]",
+      "target_files": [],
+      "forbidden_files": [],
+      "input_contract": {
+        "inputs": [],
+        "preconditions": []
+      },
+      "execution_steps": [],
+      "output_contract": {
+        "outputs": [],
+        "state_changes": []
+      },
+      "acceptance_criteria_gherkin": [
+        {
+          "scenario": "[Scenario name]",
+          "given": "[Precondition]",
+          "when": "[Action or input]",
+          "then": "[Exact verifiable expected result]"
+        }
+      ],
+      "verification_steps": []
+    }
+  ]
+}
