@@ -1,5 +1,5 @@
 {
-  "framework_version": "1.0.0",
+  "framework_version": "1.1.0",
   "standards": [
     "Spec-Kit",
     "ISO/IEC/IEEE 29148",
@@ -17,7 +17,7 @@
     "SPECIFY": {
       "status": "IN_PROGRESS",
       "required_artifact": ".spec-engine/01_SRS_ISO29148.md",
-      "unresolved_items_count": 26,
+      "unresolved_items_count": null,
       "user_approved": false
     },
     "PLAN": {
@@ -33,7 +33,7 @@
     },
     "IMPLEMENT": {
       "status": "LOCKED",
-      "execution_mode": "ONE_ATOMIC_TICKET_PER_SESSION"
+      "execution_mode": "ONE_ATOMIC_TICKET_PER_SESSION (ASSEMBLY_LINE) or ONE_SECTION_PER_TURN (CONVERSATIONAL)"
     }
   },
   "constitution": {
@@ -42,5 +42,7 @@
     "preferred_stack_or_constraints": "[UNRESOLVED - AI may propose standard options only when asked or during PLAN]",
     "testing_standard": "Unit + integration/verification matching acceptance criteria",
     "git_workflow": "One branch/PR per atomic ticket"
-  }
+  },
+  "product_type": "[UNRESOLVED - set in SPECIFY: software | data | document | content | plan | other]",
+  "build_mode": "[UNRESOLVED - decided at PLAN: ASSEMBLY_LINE | CONVERSATIONAL]"
 }
