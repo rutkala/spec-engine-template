@@ -87,7 +87,7 @@ All are priority Must unless the owner says otherwise (U-31).
 **FR-015 Show status.** Rule: one GitHub Project board across repos (U-14).
 
 ### 3.3 Quality of service
-- **Performance:** speed targets U-29.
+- **Performance:** no speed target; time per ticket is only recorded (U-29).
 - **Security and privacy:** strangers' items are not built (U-03). Their comments and text never reach the coder; it reads only text from the owner and the owner's agents (U-32). Secrets changes wait for the owner (U-13).
 - **Reliability:** resumes after quota (FR-012); undoes failed previews (FR-011).
 - **Maintainability and portability:** runs on any of the owner's public web app repos (U-01, U-02).
@@ -106,7 +106,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-29 | Speed targets |
 | U-30 | Documentation the owner needs |
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
 | U-33 | Licensing or legal requirements |
