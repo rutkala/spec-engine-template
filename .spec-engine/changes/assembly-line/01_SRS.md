@@ -25,7 +25,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - Every new ask expands into a full module/feature with its own backlog. It is never shrunk.
 - No assumptions: open points become atomic questions with options.
 - The backlog file is turned into GitHub Issues by a script, in a strict format.
-- The line merges changes that pass checks without the owner, except changes to sensitive files (test setup, workflows, rules, secrets), which wait for the owner (U-06, answered 2026-12-22).
+- The line merges changes that pass checks without the owner, except changes to sensitive files (rules, workflows, secrets, changed or deleted existing tests and test settings, stored data formats, release settings), which wait for the owner; new tests merge (U-13) (U-06, answered 2026-12-22).
 - A merged change goes to a preview copy first and is released to live automatically if browser checks pass (U-07, answered 2026-12-22).
 - If browser checks fail on the preview, the merged change is undone automatically and its ticket is retried (U-18, answered 2026-12-22).
 - Only one ticket per repo is in work at a time (U-05, answered 2026-12-22).
@@ -42,7 +42,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 ## 3. Open items
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-13 | Exact list of sensitive files, and whether any may never be changed by the line |
 | U-14 | What status and history the owner can see |
 | U-17 | What must be shown for version 1 to count as done |
 
