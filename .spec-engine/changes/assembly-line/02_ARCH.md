@@ -33,6 +33,7 @@ flowchart LR
 - **ADR-4 (A-06, owner, 2026-12-22):** the line's scripts are TypeScript. Consequences: same language as the web apps; needs a build step; the existing Python audit scripts stay as they are.
 - **ADR-5 (A-09, owner, 2026-12-22):** repos call shared workflows kept in the template repo, pinned to a tagged release. Consequences: one source; a bad release stays contained; upgrades are deliberate.
 - **ADR-6 (A-10, owner, 2026-12-22):** pause and stop are buttons that run workflows; stop also cancels runs already going. Consequences: stops work at once; one more thing to build, found under Actions.
+- **ADR-7 (A-07, owner, 2026-12-22):** preview checks are scripted Playwright tests. Consequences: repeatable and free of model quota; purely visual breakage is left to the live testers.
 
 ## Open decisions
 | Id | Decision |
@@ -40,6 +41,5 @@ flowchart LR
 | A-01 | Ranking of quality goals |
 | A-03 | Which models do coding, checking and review (depends on the real quota) |
 | A-05 | Language and stack of the new pilot app |
-| A-07 | How browser checks are run |
 
 The list grows as sections are written. Sections 4 to 12 and C4 levels 2 and 3 are not written yet.
