@@ -31,6 +31,7 @@ flowchart LR
 - **ADR-2 (A-04, owner, 2026-12-22):** Cloudflare hosts preview and live. Consequences: built-in preview addresses; each repo needs a Cloudflare token as a secret.
 - **ADR-3 (A-08, owner, 2026-12-22):** a GitHub App for code and pull requests, plus a classic token with project scope used only for the board. Consequences: two credentials; the broad token never reaches the coder.
 - **ADR-4 (A-06, owner, 2026-12-22):** the line's scripts are TypeScript. Consequences: same language as the web apps; needs a build step; the existing Python audit scripts stay as they are.
+- **ADR-5 (A-09, owner, 2026-12-22):** repos call shared workflows kept in the template repo, pinned to a tagged release. Consequences: one source; a bad release stays contained; upgrades are deliberate.
 
 ## Open decisions
 | Id | Decision |
@@ -39,7 +40,6 @@ flowchart LR
 | A-03 | Which models do coding, checking and review (depends on the real quota) |
 | A-05 | Language and stack of the new pilot app |
 | A-07 | How browser checks are run |
-| A-09 | How repos get the line (copied from the template or shared workflows) |
 | A-10 | How the global stop and per-repo pause are set |
 
 The list grows as sections are written. Sections 4 to 12 and C4 levels 2 and 3 are not written yet.
