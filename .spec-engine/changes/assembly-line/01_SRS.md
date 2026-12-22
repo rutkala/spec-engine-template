@@ -99,7 +99,7 @@ U-33
 Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Retention of logs: U-34.
 
 ## 4. Verification and acceptance
-- v1 is done when twenty tickets have gone through the line on one repo (U-17). They run on a new small web app (U-35), which needs its own spec. What results count as passing: U-36.
+- v1 is done when twenty tickets have gone through the line on one repo (U-17). They run on a new small web app (U-35), which needs its own spec. Pass: at least 14 of 20 finish without the owner, and nothing broken is left live (U-36).
 - Each FR is verified by a scenario with an id that a test refers to (flow review C5).
 
 ## 5. Open items
@@ -112,7 +112,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
 | U-33 | Licensing or legal requirements |
 | U-34 | How long run logs are kept |
-| U-36 | What results make the twenty tickets a pass |
 
 Gate 2 stays locked until this table is empty and the owner approves.
 
