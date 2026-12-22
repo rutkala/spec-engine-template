@@ -12,7 +12,8 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 ## 2. Overall description
 ### 2.3 Users
 - Owner (Radek): answers questions, approves gates, takes `for-architect` tickets with the architect.
-- Other roles or outside contributors: U-03.
+- Owner's agents (Muse, live testers): their items may be built without the owner's approval (U-03, answered 2026-12-22).
+- Anyone else: the line does not start building their items.
 
 ### 2.5 Constraints (confirmed)
 - Coding uses the Gemini API free tier, called from GitHub Actions. No paid usage.
@@ -29,7 +30,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
 | U-02 | Which product types version 1 must build (software, data platform, other) |
-| U-03 | Who or what may put work into the line (owner, testers, Muse, strangers on public repos) |
 | U-04 | What makes a ticket eligible to start |
 | U-05 | How many tickets may be in work at once |
 | U-06 | Which changes merge without the owner |
