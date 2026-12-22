@@ -1,0 +1,51 @@
+# Assembly line: Software Requirements Specification (ISO/IEC/IEEE 29148)
+
+Gate 1 (SPECIFY), in progress. No code. Root `.spec-engine/` files stay blank (master template), so this product's spec lives here.
+What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answers them.
+
+## 1. Introduction
+- **Product:** the assembly line, the build part of Spec Engine (layer 4 in README).
+- **Purpose (confirmed):** builds `ASSEMBLY_LINE` products from approved specs. Scripts first, AI only where a script cannot do the job, cheap models for coding (about 80% of the work).
+- **Home (confirmed):** `rutkala/spec-engine-template`; meant to run on other repos.
+
+## 2. Overall description
+### 2.3 Users
+- Owner (Radek): answers questions, approves gates, takes `for-architect` tickets with the architect.
+- Other roles or outside contributors: U-03.
+
+### 2.5 Constraints (confirmed)
+- Coding uses the Gemini API free tier, called from GitHub Actions. No paid usage.
+- Live testing is done by Antigravity scheduled agents.
+- Nothing is in production yet.
+
+### 2.7 Confirmed rules
+- Every new ask expands into a full module/feature with its own backlog. It is never shrunk.
+- No assumptions: open points become atomic questions with options.
+- The backlog file is turned into GitHub Issues by a script, in a strict format.
+- After two rejections a ticket is labelled `for-architect` and leaves the line.
+
+## 3. Open items
+| Id | [UNRESOLVED] point |
+| :--- | :--- |
+| U-01 | Which repos version 1 must work on |
+| U-02 | Which product types version 1 must build (software, data platform, other) |
+| U-03 | Who or what may put work into the line (owner, testers, Muse, strangers on public repos) |
+| U-04 | What makes a ticket eligible to start |
+| U-05 | How many tickets may be in work at once |
+| U-06 | Which changes merge without the owner |
+| U-07 | What happens after merge (staging, production, rollback) |
+| U-08 | What counts as one rejection |
+| U-09 | What happens to tickets that depend on a `for-architect` ticket |
+| U-10 | How and when the owner is told something needs them |
+| U-11 | Behaviour when the free quota runs out |
+| U-12 | How the owner pauses or stops the line |
+| U-13 | Files the line may never change |
+| U-14 | What status and history the owner can see |
+| U-15 | How live-testing findings become work again |
+| U-16 | How existing issues not in the strict format are treated |
+| U-17 | What must be shown for version 1 to count as done |
+
+The list grows as answers raise new points. Gate 2 stays locked until it is empty and the owner approves.
+
+## 4. Inputs to Gate 2 (not requirements)
+The flow review (`flow-vs-official-sources.md`, project files): stages 0-6 and corrections C1-C10.
