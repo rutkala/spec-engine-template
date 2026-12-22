@@ -34,6 +34,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - When the free quota runs out, the line waits and resumes by itself, without a notification (U-11, answered 2026-12-22).
 - The owner can pause one repo, and can stop the whole line with one action (U-12, answered 2026-12-22).
 - Existing issues become ready for the line after the audit of their area (U-16, answered 2026-12-22).
+- The line itself turns a tester's finding into a ready ticket, without the owner (U-15, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line. Only a failed AI review or a failed preview check counts as a rejection; the coder may fix other failed checks first (U-08, answered 2026-12-22).
 - The coder gets three tries to fix failed checks; after that the ticket stops and goes to the owner and architect (U-19, answered 2026-12-22).
 
@@ -43,7 +44,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | U-04 | What makes a ticket eligible to start |
 | U-13 | Exact list of sensitive files, and whether any may never be changed by the line |
 | U-14 | What status and history the owner can see |
-| U-15 | How live-testing findings become work again |
 | U-17 | What must be shown for version 1 to count as done |
 
 The list grows as answers raise new points. Gate 2 stays locked until it is empty and the owner approves.
