@@ -1,33 +1,29 @@
-import json,re,collections,subprocess
-F=json.load(open("facts.json"));d=F["issues"];by={x["n"]:x for x in d}
-files=subprocess.check_output(["git","-C","/tmp/mh","ls-files","app/src"],text=True).split()
-def cites(x):
-    s=set()
-    for m in re.findall(r"app/src/[\w./\-\[\]]+",x["body"]):
-        m=m.rstrip(".,)`/")
-        s|={f for f in files if f==m or f.startswith(m+"/")}
-    return s
-kids=collections.defaultdict(list)
-for x in d: kids[x["parent"]].append(x)
-L=["# Building: inventory facts (generated, no AI)","",
-"Source: GitHub Issues under #197 and the code at the commit below. Every number is a count from a script; nothing here is interpreted.","",
-f"- Issues crawled: {len(d)} (levels: category 1, item types 2, features, atomic items)",
-f"- Atomic items: {sum(1 for x in d if x['depth']==3)} ({sum(1 for x in d if x['depth']==3 and x['state']=='closed')} closed, {sum(1 for x in d if x['depth']==3 and x['state']=='open')} open)",
-f"- Open issues labelled `needs decision`: {sum(x['needs_decision'] for x in d)}",
-f"- Code files in Building scope (types/floorplan, types/model, types/room, types/section, kernel/building, shell/rooms, engine/rules.ts): {F['scope']}",
-f"- Of those, cited by path in at least one Building issue: {F['cited']}; not cited: {len(F['orphans'])}","",
-"## Features","","| Feature | Issue | State | Items closed/open | needs decision | Files cited | Test files cited |","|---|---|---|---|---|---|---|"]
-for x in d:
-    if x["depth"]==2:
-        it=[k for k in kids[x["n"]]]
-        fs=set()
-        for k in it+[x]: fs|=cites(by[k["n"]])
-        t=sum(1 for f in fs if ".test." in f)
-        L.append(f"| {x['title']} | #{x['n']} | {x['state']} | {sum(1 for k in it if k['state']=='closed')}/{sum(1 for k in it if k['state']=='open')} | {sum(k['needs_decision'] for k in it+[x])} | {len(fs)} | {t} |")
-L+=["","## Open issues needing a decision",""]
-for x in d:
-    if x["needs_decision"]: L.append(f"- #{x['n']} {x['title']}")
-L+=["","## Code in Building scope not cited by any Building issue (by path)",""]
-for f in F["orphans"]: L.append(f"- `{f}`")
-open("facts.md","w").write("\n".join(L)+"\n")
-print("\n".join(L[:40]))
+#!/usr/bin/env python3
+"""Step 1: issues.json + the clone -> facts.md. Counts only, nothing interpreted."""
+import collections, re, subprocess
+from common import config, load, out
+
+c = config()
+rows = load(c, "issues.json")
+git = lambda *a: subprocess.check_output(["git", "-C", c["clone"], *a], text=True)
+files = git("ls-files").split()
+scope = [f for f in files if re.match(c["scope_regex"], f)]
+kids = collections.defaultdict(list)
+for r in rows:
+    kids[r["parent"]].append(r)
+leaf = [r for r in rows if r["depth"] >= 2 and not kids[r["n"]]]
+needs = [r for r in rows if c.get("needs_decision_label", "needs decision") in r["labels"]]
+L = [f"# {c['module']}: inventory facts (generated, no AI)", "",
+     f"Source: issues under #{c['root_issue']} and commit `{git('rev-parse', 'HEAD').strip()}`.", "",
+     f"- Issues: {len(rows)}",
+     f"- Leaf items: {len(leaf)} ({sum(r['state'] == 'closed' for r in leaf)} closed)",
+     f"- Labelled needs-decision: {len(needs)}",
+     f"- Code files in scope (`{c['scope_regex']}`): {len(scope)}", "",
+     "## Features", "", "| Feature | Issue | State | Items closed/open |", "|---|---|---|---|"]
+for r in rows:
+    if r["depth"] == 2:
+        k = kids[r["n"]]
+        L.append(f"| {r['title']} | #{r['n']} | {r['state']} | {sum(x['state'] == 'closed' for x in k)}/{sum(x['state'] == 'open' for x in k)} |")
+L += ["", "## Needs a decision", ""] + [f"- #{r['n']} {r['title']}" for r in needs]
+open(out(c, "facts.md"), "w").write("\n".join(L) + "\n")
+print("wrote", out(c, "facts.md"))
