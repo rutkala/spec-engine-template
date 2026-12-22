@@ -34,11 +34,11 @@ flowchart LR
 - **ADR-5 (A-09, owner, 2026-12-22):** repos call shared workflows kept in the template repo, pinned to a tagged release. Consequences: one source; a bad release stays contained; upgrades are deliberate.
 - **ADR-6 (A-10, owner, 2026-12-22):** pause and stop are buttons that run workflows; stop also cancels runs already going. Consequences: stops work at once; one more thing to build, found under Actions.
 - **ADR-7 (A-07, owner, 2026-12-22):** preview checks are scripted Playwright tests. Consequences: repeatable and free of model quota; purely visual breakage is left to the live testers.
+- **ADR-8 (A-01, owner, 2026-12-22):** quality goals rank safety, then recoverability, then saving quota.
 
 ## Open decisions
 | Id | Decision |
 | :--- | :--- |
-| A-01 | Ranking of quality goals |
 | A-03 | Which models do coding, checking and review (depends on the real quota) |
 | A-05 | Language and stack of the new pilot app |
 
