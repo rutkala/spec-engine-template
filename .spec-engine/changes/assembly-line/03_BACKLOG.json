@@ -171,7 +171,7 @@
    "ticket_id": "CORE-001",
    "epic": "CORE",
    "title": "Script project skeleton",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [],
    "requirements": [
     "FR-005"
@@ -277,7 +277,7 @@
    "ticket_id": "CORE-002",
    "epic": "CORE",
    "title": "Repo config file",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-001"
    ],
@@ -345,7 +345,7 @@
    "ticket_id": "CORE-003",
    "epic": "CORE",
    "title": "Ticket format",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-001"
    ],
@@ -479,7 +479,7 @@
    "ticket_id": "CORE-004",
    "epic": "CORE",
    "title": "Ticket state and counters",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-003"
    ],
@@ -545,7 +545,7 @@
    "ticket_id": "CORE-005",
    "epic": "CORE",
    "title": "Trusted accounts filter",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-002"
    ],
@@ -611,7 +611,7 @@
    "ticket_id": "IN-004",
    "epic": "INTAKE",
    "title": "Import a backlog file into issues",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-003"
    ],
@@ -672,7 +672,7 @@
    "ticket_id": "RDY-001",
    "epic": "READY",
    "title": "Script readiness checks",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-003",
     "CORE-002"
@@ -737,7 +737,7 @@
    "ticket_id": "MRG-001",
    "epic": "MERGE",
    "title": "Classify sensitive changes",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-002"
    ],
@@ -815,7 +815,7 @@
    "ticket_id": "IN-001",
    "epic": "INTAKE",
    "title": "Intake of new items",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-004",
     "CORE-005"
@@ -949,7 +949,7 @@
    "ticket_id": "RUN-001",
    "epic": "RUN",
    "title": "Pick the next ticket",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-004",
     "RDY-001"
@@ -1032,7 +1032,7 @@
    "ticket_id": "OBS-001",
    "epic": "STATUS",
    "title": "Owner notifications",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-004"
    ],
@@ -1156,7 +1156,7 @@
    "ticket_id": "OBS-003",
    "epic": "STATUS",
    "title": "Permanent ticket summary",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "CORE-004"
    ],
@@ -1403,7 +1403,7 @@
    "ticket_id": "CTL-001",
    "epic": "CONTROL",
    "title": "Pause and resume buttons",
-   "status": "PENDING",
+   "status": "IN_REVIEW",
    "depends_on": [
     "RUN-001"
    ],

@@ -1,0 +1,22 @@
+# Button: pause the line in the repo that calls it. The ticket in work is not interrupted.
+name: pause
+on:
+  workflow_call:
+    secrets:
+      APP_ID:
+        required: true
+      APP_PRIVATE_KEY:
+        required: true
+permissions: {}
+jobs:
+  pause:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+      - run: gh variable set LINE_PAUSED --body true --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
