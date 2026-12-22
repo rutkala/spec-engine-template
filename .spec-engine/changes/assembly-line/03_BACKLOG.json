@@ -1,0 +1,2726 @@
+{
+ "schema_version": "1.0.0",
+ "project_name": "assembly-line",
+ "execution_rules": {
+  "order": "DAG_DEPENDENCY_ORDER",
+  "core_before_modules": true,
+  "max_tickets_per_session": 1,
+  "require_gherkin_pass_before_next": true
+ },
+ "tickets": [
+  {
+   "ticket_id": "SET-001",
+   "epic": "SETUP",
+   "title": "Owner: record the real free quota",
+   "status": "PENDING",
+   "depends_on": [],
+   "requirements": [
+    "FR-012"
+   ],
+   "objective": "The owner's per-model free limits are written down and models are chosen (A-03).",
+   "target_files": [
+    ".spec-engine/changes/assembly-line/02_ARCH.md"
+   ],
+   "forbidden_files": [
+    "src/**"
+   ],
+   "input_contract": {
+    "inputs": [
+     "screenshot of aistudio.google.com/rate-limit"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "owner sends the screenshot",
+    "architect records limits",
+    "owner picks models"
+   ],
+   "output_contract": {
+    "outputs": [
+     "model settings per step"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SET-001-1",
+     "scenario": "Limits recorded",
+     "given": "the screenshot",
+     "when": "it is read",
+     "then": "each usable model has requests per minute and per day recorded"
+    },
+    {
+     "id": "S-SET-001-2",
+     "scenario": "Models chosen",
+     "given": "recorded limits",
+     "when": "the owner answers",
+     "then": "MODEL_CHECK, MODEL_CODE and MODEL_REVIEW have values"
+    }
+   ],
+   "verification_steps": [
+    "owner confirms"
+   ]
+  },
+  {
+   "ticket_id": "SET-002",
+   "epic": "SETUP",
+   "title": "Owner: create the GitHub App and board token",
+   "status": "PENDING",
+   "depends_on": [],
+   "requirements": [
+    "FR-009",
+    "FR-015"
+   ],
+   "objective": "The line has its own identity and can write the board.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    "src/**"
+   ],
+   "input_contract": {
+    "inputs": [
+     "owner's GitHub account"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "create the app with contents, pull requests, issues, actions, variables and workflows-read permissions",
+    "install it on chosen repos",
+    "create the classic project token",
+    "store both as secrets"
+   ],
+   "output_contract": {
+    "outputs": [
+     "app id, app key and board token as secrets"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SET-002-1",
+     "scenario": "App installed",
+     "given": "the app exists",
+     "when": "it is installed on a repo",
+     "then": "it can open a pull request there"
+    },
+    {
+     "id": "S-SET-002-2",
+     "scenario": "Board token scope",
+     "given": "the classic token",
+     "when": "its scopes are listed",
+     "then": "only project scope is present"
+    }
+   ],
+   "verification_steps": [
+    "a manual workflow run prints the app identity and reads the board"
+   ]
+  },
+  {
+   "ticket_id": "SET-003",
+   "epic": "SETUP",
+   "title": "Owner: create the Cloudflare token",
+   "status": "PENDING",
+   "depends_on": [],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "Repos can deploy previews and production.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    "src/**"
+   ],
+   "input_contract": {
+    "inputs": [
+     "owner's Cloudflare account"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "create a token limited to Workers deploys",
+    "store it in the product repo"
+   ],
+   "output_contract": {
+    "outputs": [
+     "Cloudflare token and account id as secrets"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SET-003-1",
+     "scenario": "Limited token",
+     "given": "the token",
+     "when": "its permissions are listed",
+     "then": "it can deploy Workers and nothing else"
+    }
+   ],
+   "verification_steps": [
+    "a manual workflow deploys a hello preview"
+   ]
+  },
+  {
+   "ticket_id": "CORE-001",
+   "epic": "CORE",
+   "title": "Script project skeleton",
+   "status": "PENDING",
+   "depends_on": [],
+   "requirements": [
+    "FR-005"
+   ],
+   "objective": "A TypeScript project with tests and build, run by workflows at a pinned version.",
+   "target_files": [
+    "package.json",
+    "tsconfig.json",
+    "src/index.ts",
+    "tests/smoke.test.ts",
+    ".github/workflows/ci.yml"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "none"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "add package, compiler and test runner",
+    "add CI for the template"
+   ],
+   "output_contract": {
+    "outputs": [
+     "buildable, testable project"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-001-1",
+     "scenario": "Clean build",
+     "given": "a fresh checkout",
+     "when": "CI runs",
+     "then": "build and tests pass"
+    },
+    {
+     "id": "S-CORE-001-2",
+     "scenario": "Type error",
+     "given": "a file with a type error",
+     "when": "CI runs",
+     "then": "it fails"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "PIL-001",
+   "epic": "PILOT",
+   "title": "Owner and architect: specify the pilot app",
+   "status": "PENDING",
+   "depends_on": [],
+   "requirements": [
+    "FR-004"
+   ],
+   "objective": "The new small web app has its own approved spec and a backlog of at least twenty tickets.",
+   "target_files": [
+    "pilot-repo/.spec-engine/"
+   ],
+   "forbidden_files": [
+    "src/**"
+   ],
+   "input_contract": {
+    "inputs": [
+     "owner's answers"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "run gates 1 to 3 for the app",
+    "choose its stack there"
+   ],
+   "output_contract": {
+    "outputs": [
+     "approved app backlog"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-001-1",
+     "scenario": "Twenty",
+     "given": "the app backlog",
+     "when": "it is counted",
+     "then": "at least twenty tickets exist"
+    }
+   ],
+   "verification_steps": [
+    "owner approves each gate"
+   ]
+  },
+  {
+   "ticket_id": "CORE-002",
+   "epic": "CORE",
+   "title": "Repo config file",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-001"
+   ],
+   "requirements": [
+    "FR-009",
+    "FR-010"
+   ],
+   "objective": "Each product repo declares its commands, data format paths and release settings.",
+   "target_files": [
+    "src/config.ts",
+    "schema/config.schema.json",
+    "tests/config.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     ".assembly/config.json"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "define the schema",
+    "load and validate",
+    "fail closed"
+   ],
+   "output_contract": {
+    "outputs": [
+     "typed config or a named error"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-002-1",
+     "scenario": "Valid",
+     "given": "a complete config",
+     "when": "it is loaded",
+     "then": "all fields are typed"
+    },
+    {
+     "id": "S-CORE-002-2",
+     "scenario": "Missing tests",
+     "given": "a config with no test or preview command",
+     "when": "it is loaded",
+     "then": "the line refuses to run on the repo"
+    },
+    {
+     "id": "S-CORE-002-3",
+     "scenario": "Unknown field",
+     "given": "a misspelled field",
+     "when": "it is loaded",
+     "then": "loading fails and names it"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CORE-003",
+   "epic": "CORE",
+   "title": "Ticket format",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-001"
+   ],
+   "requirements": [
+    "FR-002",
+    "FR-003"
+   ],
+   "objective": "One strict issue format, read and written by script.",
+   "target_files": [
+    "src/ticket/format.ts",
+    "templates/ticket.md",
+    "tests/ticket.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "issue body"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "parse goal, requirement ids, files to change, new files, scenarios, severity, blocked-by",
+    "render back"
+   ],
+   "output_contract": {
+    "outputs": [
+     "ticket object"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-003-1",
+     "scenario": "Round trip",
+     "given": "a rendered ticket",
+     "when": "it is parsed and rendered",
+     "then": "the text is unchanged"
+    },
+    {
+     "id": "S-CORE-003-2",
+     "scenario": "Missing section",
+     "given": "a body without scenarios",
+     "when": "it is parsed",
+     "then": "the error names the section"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CORE-006",
+   "epic": "CORE",
+   "title": "Model client with quota handling",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-001",
+    "SET-001"
+   ],
+   "requirements": [
+    "FR-012"
+   ],
+   "objective": "One call function for every model step that respects free limits.",
+   "target_files": [
+    "src/model.ts",
+    "tests/model.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "prompt, model setting, key"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "call",
+    "count requests",
+    "tell quota errors from other errors"
+   ],
+   "output_contract": {
+    "outputs": [
+     "response or quota-wait"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-006-1",
+     "scenario": "Quota",
+     "given": "a quota error",
+     "when": "the call returns",
+     "then": "the ticket is set waiting-quota and nobody is notified"
+    },
+    {
+     "id": "S-CORE-006-2",
+     "scenario": "Other error",
+     "given": "a server error",
+     "when": "the call returns",
+     "then": "the step fails with the log, without silent retry"
+    },
+    {
+     "id": "S-CORE-006-3",
+     "scenario": "Count",
+     "given": "a successful call",
+     "when": "it returns",
+     "then": "the ticket's request count rises by one"
+    },
+    {
+     "id": "S-CORE-006-4",
+     "scenario": "No model named",
+     "given": "an empty model setting",
+     "when": "a call is made",
+     "then": "it fails before any request"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CORE-004",
+   "epic": "CORE",
+   "title": "Ticket state and counters",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-003"
+   ],
+   "requirements": [
+    "FR-008",
+    "FR-006"
+   ],
+   "objective": "States and counters live on the issue and only the app changes them.",
+   "target_files": [
+    "src/state.ts",
+    "tests/state.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "issue labels and the counter comment"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "define states and allowed transitions",
+    "read and write one counter comment"
+   ],
+   "output_contract": {
+    "outputs": [
+     "updated labels and comment"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-004-1",
+     "scenario": "Legal move",
+     "given": "a ready ticket",
+     "when": "it starts",
+     "then": "its state is working"
+    },
+    {
+     "id": "S-CORE-004-2",
+     "scenario": "Illegal move",
+     "given": "a released ticket",
+     "when": "a move to working is asked",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-CORE-004-3",
+     "scenario": "Forged counters",
+     "given": "a counter comment by another account",
+     "when": "counters are read",
+     "then": "it is ignored"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CORE-005",
+   "epic": "CORE",
+   "title": "Trusted accounts filter",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-002"
+   ],
+   "requirements": [
+    "FR-001"
+   ],
+   "objective": "Only the owner's and listed agents' text is ever read.",
+   "target_files": [
+    "src/trust.ts",
+    "agents.json",
+    "tests/trust.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "issue, comments, account list"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "filter by author",
+    "expose only trusted text"
+   ],
+   "output_contract": {
+    "outputs": [
+     "trusted text"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-005-1",
+     "scenario": "Stranger item",
+     "given": "an issue by an unlisted account",
+     "when": "it is read",
+     "then": "it is marked ignored and not built"
+    },
+    {
+     "id": "S-CORE-005-2",
+     "scenario": "Stranger comment",
+     "given": "a trusted issue with a stranger's comment",
+     "when": "a prompt is built",
+     "then": "the comment is absent"
+    },
+    {
+     "id": "S-CORE-005-3",
+     "scenario": "List change",
+     "given": "an account removed from the list",
+     "when": "it files an item",
+     "then": "the item is ignored"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "IN-004",
+   "epic": "INTAKE",
+   "title": "Import a backlog file into issues",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-003"
+   ],
+   "requirements": [
+    "FR-002"
+   ],
+   "objective": "A script creates issues from a backlog file, re-runnably and within GitHub limits.",
+   "target_files": [
+    "src/import.ts",
+    ".github/workflows/import.yml",
+    "tests/import.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "backlog JSON"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "create at most 60 per run",
+    "honour retry-after",
+    "skip ids that exist",
+    "link blockers"
+   ],
+   "output_contract": {
+    "outputs": [
+     "issues and an id map"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-IN-004-1",
+     "scenario": "Re-run",
+     "given": "an imported backlog",
+     "when": "import runs again",
+     "then": "no new issues"
+    },
+    {
+     "id": "S-IN-004-2",
+     "scenario": "Large",
+     "given": "more than 60 new tickets",
+     "when": "import runs",
+     "then": "it stops at 60 and continues in a later run"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "RDY-001",
+   "epic": "READY",
+   "title": "Script readiness checks",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-003",
+    "CORE-002"
+   ],
+   "requirements": [
+    "FR-003"
+   ],
+   "objective": "Deterministic checks before any model sees a ticket.",
+   "target_files": [
+    "src/ready/script.ts",
+    "tests/ready-script.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "ticket, repo tree, spec ids"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "check format, blockers closed, changed files exist, new files declared, requirement ids exist"
+   ],
+   "output_contract": {
+    "outputs": [
+     "pass or list of failures"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RDY-001-1",
+     "scenario": "Missing file",
+     "given": "a ticket naming a file to change that does not exist",
+     "when": "checks run",
+     "then": "it fails naming the file"
+    },
+    {
+     "id": "S-RDY-001-2",
+     "scenario": "New file",
+     "given": "a ticket declaring a new file",
+     "when": "checks run",
+     "then": "it passes"
+    },
+    {
+     "id": "S-RDY-001-3",
+     "scenario": "Open blocker",
+     "given": "a ticket blocked by an open one",
+     "when": "checks run",
+     "then": "it is not ready and is not repaired"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "MRG-001",
+   "epic": "MERGE",
+   "title": "Classify sensitive changes",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-002"
+   ],
+   "requirements": [
+    "FR-009"
+   ],
+   "objective": "A script decides whether a diff waits for the owner.",
+   "target_files": [
+    "src/merge/classify.ts",
+    "tests/classify.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "diff and config"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "match rules, workflows, secrets, changed or deleted tests, test settings, package scripts, data formats, release settings"
+   ],
+   "output_contract": {
+    "outputs": [
+     "sensitive with reasons, or not"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-MRG-001-1",
+     "scenario": "Changed test",
+     "given": "a diff editing an existing test",
+     "when": "it is classified",
+     "then": "sensitive"
+    },
+    {
+     "id": "S-MRG-001-2",
+     "scenario": "Deleted test",
+     "given": "a diff deleting a test",
+     "when": "it is classified",
+     "then": "sensitive"
+    },
+    {
+     "id": "S-MRG-001-3",
+     "scenario": "New test",
+     "given": "a diff adding only a new test",
+     "when": "it is classified",
+     "then": "not sensitive"
+    },
+    {
+     "id": "S-MRG-001-4",
+     "scenario": "Data format",
+     "given": "a diff touching a declared data path",
+     "when": "it is classified",
+     "then": "sensitive"
+    },
+    {
+     "id": "S-MRG-001-5",
+     "scenario": "Rename",
+     "given": "a test renamed",
+     "when": "it is classified",
+     "then": "sensitive"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "IN-001",
+   "epic": "INTAKE",
+   "title": "Intake of new items",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-004",
+    "CORE-005"
+   ],
+   "requirements": [
+    "FR-001"
+   ],
+   "objective": "New trusted items enter the inbox.",
+   "target_files": [
+    "src/intake.ts",
+    ".github/workflows/intake.yml",
+    "tests/intake.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "issue opened event"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "check author",
+    "label inbox or ignored"
+   ],
+   "output_contract": {
+    "outputs": [
+     "labelled issue"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-IN-001-1",
+     "scenario": "Agent item",
+     "given": "an item by a listed agent",
+     "when": "it is opened",
+     "then": "it is in inbox"
+    },
+    {
+     "id": "S-IN-001-2",
+     "scenario": "Old issue unaudited",
+     "given": "an existing issue whose area has no confirmed spec",
+     "when": "intake sees it",
+     "then": "it is not made ready"
+    },
+    {
+     "id": "S-IN-001-3",
+     "scenario": "Old issue audited",
+     "given": "an existing issue whose area is audited",
+     "when": "intake sees it",
+     "then": "it enters the inbox"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "RDY-002",
+   "epic": "READY",
+   "title": "AI readiness check and one repair",
+   "status": "PENDING",
+   "depends_on": [
+    "RDY-001",
+    "CORE-006"
+   ],
+   "requirements": [
+    "FR-003"
+   ],
+   "objective": "One check against the spec, one repair, then the architect.",
+   "target_files": [
+    "src/ready/ai.ts",
+    "prompts/ready.md",
+    "tests/ready-ai.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "ticket and spec section"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "one check request",
+    "if failed, one repair request and re-run all checks"
+   ],
+   "output_contract": {
+    "outputs": [
+     "ready or hold-architect"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RDY-002-1",
+     "scenario": "Contradiction",
+     "given": "a ticket contradicting the spec",
+     "when": "it is checked",
+     "then": "it is not ready"
+    },
+    {
+     "id": "S-RDY-002-2",
+     "scenario": "Repair works",
+     "given": "a repairable format slip",
+     "when": "repair runs",
+     "then": "it becomes ready"
+    },
+    {
+     "id": "S-RDY-002-3",
+     "scenario": "Repair fails",
+     "given": "a ticket still failing after repair",
+     "when": "checks run",
+     "then": "it is hold-architect and is not repaired again"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "RUN-001",
+   "epic": "RUN",
+   "title": "Pick the next ticket",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-004",
+    "RDY-001"
+   ],
+   "requirements": [
+    "FR-004",
+    "FR-008"
+   ],
+   "objective": "One ticket per repo, in the agreed order.",
+   "target_files": [
+    "src/scheduler.ts",
+    ".github/workflows/tick.yml",
+    "tests/scheduler.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "ready tickets"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "order by owner priority, data loss or access, wrong numbers, blocked task, annoyance, cosmetic",
+    "skip dependents of stuck tickets",
+    "one concurrency group per repo"
+   ],
+   "output_contract": {
+    "outputs": [
+     "one ticket set working"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUN-001-1",
+     "scenario": "Order",
+     "given": "a data-loss and a cosmetic ticket",
+     "when": "the scheduler runs",
+     "then": "data loss is taken"
+    },
+    {
+     "id": "S-RUN-001-2",
+     "scenario": "Owner priority",
+     "given": "an owner-prioritised cosmetic ticket",
+     "when": "it runs",
+     "then": "that one is taken first"
+    },
+    {
+     "id": "S-RUN-001-3",
+     "scenario": "Busy",
+     "given": "a ticket already working",
+     "when": "it runs again",
+     "then": "nothing starts"
+    },
+    {
+     "id": "S-RUN-001-4",
+     "scenario": "Stuck blocker",
+     "given": "a ticket depending on a for-architect one",
+     "when": "it runs",
+     "then": "another independent ticket is taken"
+    },
+    {
+     "id": "S-RUN-001-5",
+     "scenario": "Waiting owner",
+     "given": "a ticket waiting for approval",
+     "when": "it runs",
+     "then": "an independent ticket is taken"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "OBS-001",
+   "epic": "STATUS",
+   "title": "Owner notifications",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-004"
+   ],
+   "requirements": [
+    "FR-014"
+   ],
+   "objective": "Each thing that needs the owner produces a GitHub notification.",
+   "target_files": [
+    "src/notify.ts",
+    "tests/notify.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "state change"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "mention the owner once with the reason and link"
+   ],
+   "output_contract": {
+    "outputs": [
+     "comment"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-OBS-001-1",
+     "scenario": "Once",
+     "given": "a ticket entering waiting-owner",
+     "when": "it is processed twice",
+     "then": "one notification"
+    },
+    {
+     "id": "S-OBS-001-2",
+     "scenario": "Quota",
+     "given": "a quota wait",
+     "when": "it happens",
+     "then": "no notification"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "OBS-002",
+   "epic": "STATUS",
+   "title": "Board across repos",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-004",
+    "SET-002"
+   ],
+   "requirements": [
+    "FR-015"
+   ],
+   "objective": "One board shows state and history.",
+   "target_files": [
+    "src/board.ts",
+    ".github/workflows/board.yml",
+    "tests/board.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "state change"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "add the issue to the board",
+    "set its status"
+   ],
+   "output_contract": {
+    "outputs": [
+     "board item"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-OBS-002-1",
+     "scenario": "Mirror",
+     "given": "a ticket changes state",
+     "when": "sync runs",
+     "then": "the board shows it"
+    },
+    {
+     "id": "S-OBS-002-2",
+     "scenario": "Token scope",
+     "given": "the board job",
+     "when": "its environment is inspected",
+     "then": "the board token is in no other job"
+    },
+    {
+     "id": "S-OBS-002-3",
+     "scenario": "Board down",
+     "given": "a failing board write",
+     "when": "sync runs",
+     "then": "the ticket still progresses and the failure is logged"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "OBS-003",
+   "epic": "STATUS",
+   "title": "Permanent ticket summary",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-004"
+   ],
+   "requirements": [
+    "FR-015"
+   ],
+   "objective": "Cost and outcome stay on each ticket.",
+   "target_files": [
+    "src/summary.ts",
+    "tests/summary.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "counters and timestamps"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "write requests, fix tries, rejections, duration and outcome to the counter comment"
+   ],
+   "output_contract": {
+    "outputs": [
+     "summary"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-OBS-003-1",
+     "scenario": "Released",
+     "given": "a released ticket",
+     "when": "it closes",
+     "then": "the summary lists all five"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "IN-002",
+   "epic": "INTAKE",
+   "title": "Close and link duplicates",
+   "status": "PENDING",
+   "depends_on": [
+    "IN-001",
+    "CORE-006"
+   ],
+   "requirements": [
+    "FR-002"
+   ],
+   "objective": "A duplicate finding is closed and linked.",
+   "target_files": [
+    "src/duplicates.ts",
+    "tests/duplicates.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "new finding and open tickets"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "compare titles and text by script",
+    "one model call only for near matches",
+    "close and link"
+   ],
+   "output_contract": {
+    "outputs": [
+     "closed duplicate"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-IN-002-1",
+     "scenario": "Exact repeat",
+     "given": "a finding equal to an open one",
+     "when": "intake runs",
+     "then": "it is closed with a link and no model call"
+    },
+    {
+     "id": "S-IN-002-2",
+     "scenario": "Different",
+     "given": "a finding about another problem",
+     "when": "intake runs",
+     "then": "it stays open"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "IN-003",
+   "epic": "INTAKE",
+   "title": "Turn a finding into a ticket",
+   "status": "PENDING",
+   "depends_on": [
+    "IN-001",
+    "CORE-003",
+    "CORE-006"
+   ],
+   "requirements": [
+    "FR-002"
+   ],
+   "objective": "A finding becomes a strict ticket without the owner.",
+   "target_files": [
+    "src/prepare.ts",
+    "prompts/prepare.md",
+    "tests/prepare.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "finding, module spec, file list"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "send one request",
+    "validate the output against the format",
+    "set severity"
+   ],
+   "output_contract": {
+    "outputs": [
+     "ticket in place of the finding, original text kept"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-IN-003-1",
+     "scenario": "Bug",
+     "given": "a finding that breaks a spec requirement",
+     "when": "it is prepared",
+     "then": "the ticket names the requirement, files and scenarios"
+    },
+    {
+     "id": "S-IN-003-2",
+     "scenario": "Uncovered",
+     "given": "a finding asking for behaviour the spec lacks",
+     "when": "it is prepared",
+     "then": "it is set hold-architect"
+    },
+    {
+     "id": "S-IN-003-3",
+     "scenario": "Bad output",
+     "given": "a response that fails the format",
+     "when": "it is checked",
+     "then": "the ticket is held, not guessed"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "RUN-002",
+   "epic": "RUN",
+   "title": "Coder: one request, whole files",
+   "status": "PENDING",
+   "depends_on": [
+    "RUN-001",
+    "CORE-006"
+   ],
+   "requirements": [
+    "FR-005"
+   ],
+   "objective": "Ticket and listed files in, changed files out.",
+   "target_files": [
+    "src/coder.ts",
+    "prompts/code.md",
+    "tests/coder.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "ticket, listed files, failure log or owner comment"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "build the prompt from trusted text",
+    "one request",
+    "parse whole files"
+   ],
+   "output_contract": {
+    "outputs": [
+     "file set"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUN-002-1",
+     "scenario": "Outside list",
+     "given": "a response touching an unlisted file",
+     "when": "it is parsed",
+     "then": "the attempt fails"
+    },
+    {
+     "id": "S-RUN-002-2",
+     "scenario": "Truncated",
+     "given": "a cut-off response",
+     "when": "it is parsed",
+     "then": "the attempt fails and no file is written"
+    },
+    {
+     "id": "S-RUN-002-3",
+     "scenario": "No execution",
+     "given": "the coder job",
+     "when": "its environment is inspected",
+     "then": "it holds only the model key and runs no repo code"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CTL-001",
+   "epic": "CONTROL",
+   "title": "Pause and resume buttons",
+   "status": "PENDING",
+   "depends_on": [
+    "RUN-001"
+   ],
+   "requirements": [
+    "FR-013"
+   ],
+   "objective": "One repo can be paused; the ticket in work finishes.",
+   "target_files": [
+    ".github/workflows/pause.yml",
+    ".github/workflows/resume.yml",
+    "src/control/pause.ts",
+    "tests/pause.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "button press"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "set the paused flag",
+    "scheduler honours it"
+   ],
+   "output_contract": {
+    "outputs": [
+     "flag"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CTL-001-1",
+     "scenario": "Finish",
+     "given": "a ticket in work",
+     "when": "pause is pressed",
+     "then": "it finishes and no new one starts"
+    },
+    {
+     "id": "S-CTL-001-2",
+     "scenario": "Resume",
+     "given": "a paused repo",
+     "when": "resume is pressed",
+     "then": "the scheduler runs"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CTL-003",
+   "epic": "CONTROL",
+   "title": "Resume after quota",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-006",
+    "RUN-001"
+   ],
+   "requirements": [
+    "FR-012"
+   ],
+   "objective": "Waiting tickets continue on their own.",
+   "target_files": [
+    "src/control/quota.ts",
+    ".github/workflows/tick.yml",
+    "tests/quota.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "waiting-quota tickets"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "hourly run resumes the step that stopped"
+   ],
+   "output_contract": {
+    "outputs": [
+     "continued ticket"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CTL-003-1",
+     "scenario": "Reset",
+     "given": "a waiting ticket and free quota",
+     "when": "the hourly run starts",
+     "then": "the same step continues"
+    },
+    {
+     "id": "S-CTL-003-2",
+     "scenario": "Still empty",
+     "given": "no quota",
+     "when": "it runs",
+     "then": "it waits again with no notification"
+    },
+    {
+     "id": "S-CTL-003-3",
+     "scenario": "Stopped",
+     "given": "a stopped repo",
+     "when": "it runs",
+     "then": "nothing resumes"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "RUN-003",
+   "epic": "RUN",
+   "title": "Publish the change as a pull request",
+   "status": "PENDING",
+   "depends_on": [
+    "RUN-002",
+    "SET-002"
+   ],
+   "requirements": [
+    "FR-005"
+   ],
+   "objective": "The app writes files to a branch and opens a pull request.",
+   "target_files": [
+    "src/publish.ts",
+    ".github/workflows/build-ticket.yml",
+    "tests/publish.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "file set"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "branch per ticket",
+    "commit",
+    "open or update one pull request linked to the issue"
+   ],
+   "output_contract": {
+    "outputs": [
+     "pull request"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUN-003-1",
+     "scenario": "First attempt",
+     "given": "a file set",
+     "when": "publish runs",
+     "then": "one pull request exists and its checks start"
+    },
+    {
+     "id": "S-RUN-003-2",
+     "scenario": "Retry",
+     "given": "a second attempt",
+     "when": "publish runs",
+     "then": "the same pull request is updated"
+    },
+    {
+     "id": "S-RUN-003-3",
+     "scenario": "Secrets split",
+     "given": "the publish job",
+     "when": "its environment is inspected",
+     "then": "it has no model key"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REL-004",
+   "epic": "RELEASE",
+   "title": "Urgent ticket for live breakage",
+   "status": "PENDING",
+   "depends_on": [
+    "IN-003",
+    "RUN-001"
+   ],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "A broken release found later jumps the queue.",
+   "target_files": [
+    "src/release/urgent.ts",
+    "tests/urgent.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "finding linked to a released change"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "mark urgent",
+    "put at the front",
+    "do not revert"
+   ],
+   "output_contract": {
+    "outputs": [
+     "urgent ticket"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-004-1",
+     "scenario": "Front",
+     "given": "a finding that live is broken",
+     "when": "intake runs",
+     "then": "its ticket is taken next and nothing is reverted"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CHK-001",
+   "epic": "CHECK",
+   "title": "Checks without secrets",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-002",
+    "RUN-003"
+   ],
+   "requirements": [
+    "FR-006"
+   ],
+   "objective": "Repo tests, types and lint run in a job holding no secret.",
+   "target_files": [
+    "src/check.ts",
+    ".github/workflows/check.yml",
+    "tests/check.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "pull request"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "run the configured commands",
+    "capture the log"
+   ],
+   "output_contract": {
+    "outputs": [
+     "pass or failure log"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CHK-001-1",
+     "scenario": "No secrets",
+     "given": "the check job",
+     "when": "its environment is inspected",
+     "then": "no key or token with write access is present"
+    },
+    {
+     "id": "S-CHK-001-2",
+     "scenario": "Scenario ids",
+     "given": "a ticket scenario with no test carrying its id",
+     "when": "checks run",
+     "then": "they fail naming the id"
+    },
+    {
+     "id": "S-CHK-001-3",
+     "scenario": "Failure log",
+     "given": "a failing test",
+     "when": "checks run",
+     "then": "the log is kept for the coder"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CHK-002",
+   "epic": "CHECK",
+   "title": "Three fix tries then stop",
+   "status": "PENDING",
+   "depends_on": [
+    "CHK-001",
+    "CORE-004"
+   ],
+   "requirements": [
+    "FR-006",
+    "FR-008"
+   ],
+   "objective": "Failed checks go back to the coder at most three times.",
+   "target_files": [
+    "src/fix.ts",
+    "tests/fix.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "failure log, counters"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "count",
+    "rerun coder",
+    "after the third stop and notify"
+   ],
+   "output_contract": {
+    "outputs": [
+     "retry or for-architect"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CHK-002-1",
+     "scenario": "Third try",
+     "given": "a ticket with two fix tries",
+     "when": "checks fail",
+     "then": "the coder runs once more"
+    },
+    {
+     "id": "S-CHK-002-2",
+     "scenario": "Exhausted",
+     "given": "three fix tries used",
+     "when": "checks fail",
+     "then": "the ticket stops, goes to owner and architect, and is not a rejection"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CHK-003",
+   "epic": "CHECK",
+   "title": "Licence and personal data scan",
+   "status": "PENDING",
+   "depends_on": [
+    "CHK-001"
+   ],
+   "requirements": [
+    "FR-009"
+   ],
+   "objective": "Block restrictive licences and personal data or secrets.",
+   "target_files": [
+    "src/scan/licence.ts",
+    "src/scan/personal.ts",
+    "tests/scan.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "diff and dependency list"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "allow only permissive licences",
+    "scan the diff for e-mail, phone, address and key patterns"
+   ],
+   "output_contract": {
+    "outputs": [
+     "pass, block or wait-owner"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CHK-003-1",
+     "scenario": "Copyleft",
+     "given": "a new GPL dependency",
+     "when": "the scan runs",
+     "then": "the change waits for the owner"
+    },
+    {
+     "id": "S-CHK-003-2",
+     "scenario": "Unknown licence",
+     "given": "a dependency with no licence",
+     "when": "it runs",
+     "then": "the change waits for the owner"
+    },
+    {
+     "id": "S-CHK-003-3",
+     "scenario": "Personal data",
+     "given": "a real-looking phone number in a test",
+     "when": "it runs",
+     "then": "the change is blocked and returned to the coder"
+    },
+    {
+     "id": "S-CHK-003-4",
+     "scenario": "Install scripts",
+     "given": "a new dependency with install scripts",
+     "when": "dependencies install",
+     "then": "the scripts are not run"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REV-001",
+   "epic": "REVIEW",
+   "title": "AI review and rejection count",
+   "status": "PENDING",
+   "depends_on": [
+    "CHK-001",
+    "CORE-006"
+   ],
+   "requirements": [
+    "FR-007",
+    "FR-008"
+   ],
+   "objective": "One model judges each change; two rejections escalate.",
+   "target_files": [
+    "src/review.ts",
+    "prompts/review.md",
+    "tests/review.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "diff, ticket"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "one request",
+    "accept or reject with reasons",
+    "count",
+    "escalate at two"
+   ],
+   "output_contract": {
+    "outputs": [
+     "verdict"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REV-001-1",
+     "scenario": "Reject",
+     "given": "a change that misses a scenario",
+     "when": "review runs",
+     "then": "it is rejected and counted"
+    },
+    {
+     "id": "S-REV-001-2",
+     "scenario": "Second",
+     "given": "a ticket with one rejection",
+     "when": "it is rejected",
+     "then": "it is for-architect"
+    },
+    {
+     "id": "S-REV-001-3",
+     "scenario": "Personal data",
+     "given": "a diff publishing personal data",
+     "when": "review runs",
+     "then": "it is rejected"
+    },
+    {
+     "id": "S-REV-001-4",
+     "scenario": "Unreadable verdict",
+     "given": "a response that is neither accept nor reject",
+     "when": "it is parsed",
+     "then": "the change is not accepted"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "MRG-002",
+   "epic": "MERGE",
+   "title": "Merge or ask the owner",
+   "status": "PENDING",
+   "depends_on": [
+    "MRG-001",
+    "REV-001",
+    "CHK-003"
+   ],
+   "requirements": [
+    "FR-009",
+    "FR-008"
+   ],
+   "objective": "Accepted ordinary changes merge; others wait; a decline is a rejection.",
+   "target_files": [
+    "src/merge/gate.ts",
+    ".github/workflows/merge.yml",
+    "tests/gate.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "verdict, checks, classification"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "merge or request owner review",
+    "on decline pass the comment to the coder and count"
+   ],
+   "output_contract": {
+    "outputs": [
+     "merged, waiting-owner or retry"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-MRG-002-1",
+     "scenario": "Ordinary",
+     "given": "an accepted ordinary change",
+     "when": "the gate runs",
+     "then": "it merges"
+    },
+    {
+     "id": "S-MRG-002-2",
+     "scenario": "Sensitive",
+     "given": "a sensitive change",
+     "when": "the gate runs",
+     "then": "the owner is asked and nothing merges"
+    },
+    {
+     "id": "S-MRG-002-3",
+     "scenario": "Declined",
+     "given": "a waiting change",
+     "when": "the owner declines with a comment",
+     "then": "the coder retries with it and a rejection is counted"
+    },
+    {
+     "id": "S-MRG-002-4",
+     "scenario": "Stale",
+     "given": "main moved since the checks",
+     "when": "the gate runs",
+     "then": "checks rerun before merge"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REL-001",
+   "epic": "RELEASE",
+   "title": "Build and preview",
+   "status": "PENDING",
+   "depends_on": [
+    "MRG-002",
+    "SET-003"
+   ],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "A merged change is built without secrets and put on a preview.",
+   "target_files": [
+    "src/release/preview.ts",
+    ".github/workflows/release.yml",
+    "tests/preview.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "merge commit"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "build in a job without secrets",
+    "deploy the artifact to a Cloudflare Preview"
+   ],
+   "output_contract": {
+    "outputs": [
+     "preview address"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-001-1",
+     "scenario": "Separate jobs",
+     "given": "the build job",
+     "when": "its environment is inspected",
+     "then": "it has no Cloudflare token"
+    },
+    {
+     "id": "S-REL-001-2",
+     "scenario": "Build fails",
+     "given": "a merge that does not build",
+     "when": "release runs",
+     "then": "it is treated as a failed preview"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REL-002",
+   "epic": "RELEASE",
+   "title": "Browser checks and go live",
+   "status": "PENDING",
+   "depends_on": [
+    "REL-001"
+   ],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "Playwright on the preview decides the production deploy.",
+   "target_files": [
+    "src/release/promote.ts",
+    "tests/promote.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "preview address"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "run the repo's Playwright tests",
+    "deploy to production if they pass",
+    "close the ticket"
+   ],
+   "output_contract": {
+    "outputs": [
+     "live release"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-002-1",
+     "scenario": "Pass",
+     "given": "passing browser checks",
+     "when": "release continues",
+     "then": "production is updated and the ticket is released"
+    },
+    {
+     "id": "S-REL-002-2",
+     "scenario": "No tests",
+     "given": "a repo with no browser tests",
+     "when": "the line starts",
+     "then": "it refuses the repo"
+    },
+    {
+     "id": "S-REL-002-3",
+     "scenario": "Production deploy fails",
+     "given": "passing checks and a failing deploy",
+     "when": "release runs",
+     "then": "the owner is notified and the ticket is not marked released"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REL-003",
+   "epic": "RELEASE",
+   "title": "Revert a failed preview",
+   "status": "PENDING",
+   "depends_on": [
+    "REL-002",
+    "CORE-004"
+   ],
+   "requirements": [
+    "FR-011",
+    "FR-008"
+   ],
+   "objective": "The merge is undone, counted and retried.",
+   "target_files": [
+    "src/release/revert.ts",
+    "tests/revert.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "failed preview result"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "exact revert of the merge",
+    "merge it without owner approval only if it is exact",
+    "count",
+    "set ready"
+   ],
+   "output_contract": {
+    "outputs": [
+     "main restored"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-003-1",
+     "scenario": "Revert",
+     "given": "failing browser checks",
+     "when": "release handles it",
+     "then": "the merge is reverted, one rejection counted and the ticket is ready"
+    },
+    {
+     "id": "S-REL-003-2",
+     "scenario": "Not exact",
+     "given": "a revert that conflicts",
+     "when": "it is attempted",
+     "then": "the owner is notified and releases are held"
+    },
+    {
+     "id": "S-REL-003-3",
+     "scenario": "Second failure",
+     "given": "a ticket with one rejection",
+     "when": "its preview fails",
+     "then": "it is reverted and for-architect"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "CTL-002",
+   "epic": "CONTROL",
+   "title": "Stop everything button",
+   "status": "PENDING",
+   "depends_on": [
+    "CTL-001",
+    "REL-002"
+   ],
+   "requirements": [
+    "FR-013"
+   ],
+   "objective": "One action stops every repo at once.",
+   "target_files": [
+    ".github/workflows/stop.yml",
+    "repos.json",
+    "src/control/stop.ts",
+    "tests/stop.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "button press"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "set stopped on every listed repo",
+    "cancel runs",
+    "every job re-checks before writing or deploying"
+   ],
+   "output_contract": {
+    "outputs": [
+     "all stopped"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CTL-002-1",
+     "scenario": "Halt",
+     "given": "a ticket mid-run",
+     "when": "stop is pressed",
+     "then": "the run is cancelled and nothing more is written"
+    },
+    {
+     "id": "S-CTL-002-2",
+     "scenario": "Held release",
+     "given": "a merged, unreleased change",
+     "when": "stop is pressed",
+     "then": "it is not released until restart"
+    },
+    {
+     "id": "S-CTL-002-3",
+     "scenario": "Unreachable repo",
+     "given": "one repo that cannot be updated",
+     "when": "stop runs",
+     "then": "the others stop and the owner is told which failed"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REP-001",
+   "epic": "ROLLOUT",
+   "title": "Repo setup and eligibility",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-002",
+    "CTL-001",
+    "REL-002"
+   ],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "A repo joins with caller workflows and is refused without tests and preview.",
+   "target_files": [
+    "templates/caller/",
+    "src/setup.ts",
+    "tests/setup.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "a public web app repo"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "add callers pinned to a release",
+    "validate config, tests, preview, secrets",
+    "add to the repo list"
+   ],
+   "output_contract": {
+    "outputs": [
+     "enabled repo or a list of missing things"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REP-001-1",
+     "scenario": "Private",
+     "given": "a private repo",
+     "when": "setup runs",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-REP-001-2",
+     "scenario": "No preview",
+     "given": "a repo without a preview command",
+     "when": "setup runs",
+     "then": "it is refused and the list names it"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "REP-002",
+   "epic": "ROLLOUT",
+   "title": "Tagged releases of the line",
+   "status": "PENDING",
+   "depends_on": [
+    "CORE-001",
+    "REP-001"
+   ],
+   "requirements": [
+    "FR-005"
+   ],
+   "objective": "Product repos run a fixed version of the line.",
+   "target_files": [
+    ".github/workflows/release-line.yml",
+    "docs/internals.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "a tested commit"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "tag a release",
+    "callers name the tag",
+    "scripts are fetched at the same tag"
+   ],
+   "output_contract": {
+    "outputs": [
+     "version tag"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REP-002-1",
+     "scenario": "Pinned",
+     "given": "a repo on v1.0",
+     "when": "the template's main changes",
+     "then": "its runs are unchanged"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "DOC-001",
+   "epic": "DOCS",
+   "title": "Owner's runbook",
+   "status": "PENDING",
+   "depends_on": [
+    "REP-001",
+    "CTL-002"
+   ],
+   "requirements": [
+    "FR-013",
+    "FR-014"
+   ],
+   "objective": "One page: set up a repo, pause, stop, handle stuck tickets.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "the finished line"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "write each task as numbered steps"
+   ],
+   "output_contract": {
+    "outputs": [
+     "runbook"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOC-001-1",
+     "scenario": "Stuck ticket",
+     "given": "a for-architect ticket",
+     "when": "the owner follows the runbook",
+     "then": "they know the next step"
+    }
+   ],
+   "verification_steps": [
+    "owner reads it and performs a pause and a stop"
+   ]
+  },
+  {
+   "ticket_id": "DOC-002",
+   "epic": "DOCS",
+   "title": "How the line works inside",
+   "status": "PENDING",
+   "depends_on": [
+    "REP-002"
+   ],
+   "requirements": [
+    "FR-005"
+   ],
+   "objective": "A readable description of the parts and their flow.",
+   "target_files": [
+    "docs/internals.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "the finished line"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "describe each component, state and secret boundary"
+   ],
+   "output_contract": {
+    "outputs": [
+     "document"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOC-002-1",
+     "scenario": "Complete",
+     "given": "the component list in 02_ARCH",
+     "when": "the document is checked",
+     "then": "every component is described"
+    }
+   ],
+   "verification_steps": [
+    "script compares component names"
+   ]
+  },
+  {
+   "ticket_id": "PIL-002",
+   "epic": "PILOT",
+   "title": "Set up the pilot repo",
+   "status": "PENDING",
+   "depends_on": [
+    "PIL-001",
+    "REP-001",
+    "REP-002"
+   ],
+   "requirements": [
+    "FR-010"
+   ],
+   "objective": "The pilot app has tests, preview, production and the line enabled.",
+   "target_files": [
+    "pilot-repo/"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "approved app spec"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "create the public repo",
+    "skeleton with tests and Playwright",
+    "Cloudflare preview and production",
+    "enable the line"
+   ],
+   "output_contract": {
+    "outputs": [
+     "eligible repo"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-002-1",
+     "scenario": "Eligible",
+     "given": "the pilot repo",
+     "when": "setup runs",
+     "then": "nothing is missing"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "PIL-003",
+   "epic": "PILOT",
+   "title": "Dry run of one ticket",
+   "status": "PENDING",
+   "depends_on": [
+    "PIL-002",
+    "CTL-002",
+    "CTL-003",
+    "OBS-001",
+    "OBS-002",
+    "OBS-003",
+    "REL-003",
+    "MRG-002",
+    "IN-002",
+    "IN-003",
+    "IN-004",
+    "RDY-002",
+    "CHK-002",
+    "REL-004"
+   ],
+   "requirements": [
+    "FR-001"
+   ],
+   "objective": "One finding travels from intake to live, and each failure path is exercised once.",
+   "target_files": [
+    "docs/pilot-report.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "a test finding"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "run one ticket",
+    "force a failed preview, a sensitive change, a pause and a stop"
+   ],
+   "output_contract": {
+    "outputs": [
+     "dry run record"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-003-1",
+     "scenario": "Happy path",
+     "given": "a finding from a listed agent",
+     "when": "the line runs",
+     "then": "it is live without the owner"
+    },
+    {
+     "id": "S-PIL-003-2",
+     "scenario": "Failure paths",
+     "given": "the four forced cases",
+     "when": "they run",
+     "then": "each behaves as its requirement says"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  },
+  {
+   "ticket_id": "PIL-004",
+   "epic": "PILOT",
+   "title": "Antigravity live testers on the pilot",
+   "status": "PENDING",
+   "depends_on": [
+    "PIL-002"
+   ],
+   "requirements": [
+    "FR-001",
+    "FR-002"
+   ],
+   "objective": "Scheduled testers test the live app and file findings the line accepts.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    "src/**"
+   ],
+   "input_contract": {
+    "inputs": [
+     "live app address and a tester brief"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "write the brief",
+    "schedule the agents",
+    "add their account to the list"
+   ],
+   "output_contract": {
+    "outputs": [
+     "findings"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-004-1",
+     "scenario": "Accepted",
+     "given": "a tester files a finding",
+     "when": "intake runs",
+     "then": "it enters the inbox"
+    },
+    {
+     "id": "S-PIL-004-2",
+     "scenario": "Black box",
+     "given": "the brief",
+     "when": "it is read",
+     "then": "it gives no code access"
+    }
+   ],
+   "verification_steps": [
+    "one real finding arrives"
+   ]
+  },
+  {
+   "ticket_id": "PIL-005",
+   "epic": "PILOT",
+   "title": "Run twenty tickets and judge",
+   "status": "PENDING",
+   "depends_on": [
+    "PIL-003",
+    "PIL-004",
+    "DOC-001",
+    "DOC-002"
+   ],
+   "requirements": [
+    "FR-015"
+   ],
+   "objective": "Decide whether version 1 is done.",
+   "target_files": [
+    "docs/pilot-report.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md"
+   ],
+   "input_contract": {
+    "inputs": [
+     "ticket summaries"
+    ],
+    "preconditions": [
+     "all depends_on tickets done"
+    ]
+   },
+   "execution_steps": [
+    "run twenty tickets",
+    "count those finished without the owner",
+    "check nothing broken is live"
+   ],
+   "output_contract": {
+    "outputs": [
+     "pass or fail with numbers"
+    ],
+    "state_changes": []
+   },
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-005-1",
+     "scenario": "Pass",
+     "given": "twenty finished tickets",
+     "when": "they are counted",
+     "then": "at least 14 needed no owner beyond sensitive approvals and nothing broken is live"
+    },
+    {
+     "id": "S-PIL-005-2",
+     "scenario": "Fail",
+     "given": "fewer than 14",
+     "when": "they are counted",
+     "then": "the report lists why each needed the owner"
+    }
+   ],
+   "verification_steps": [
+    "run the tests named by the scenario ids"
+   ]
+  }
+ ]
+}

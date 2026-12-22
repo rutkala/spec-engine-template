@@ -1,6 +1,6 @@
 # Assembly line: Architecture (arc42 + C4)
 
-Gate 2 (PLAN), complete draft, awaiting owner approval. Requirements: `01_SRS.md`. No code.
+Gate 2 (PLAN), approved by the owner 2026-12-22. Requirements: `01_SRS.md`. No code.
 **ADR** = decided by the owner. **P** = proposed by the architect; approving this document approves it.
 
 ## 1. Introduction and goals
