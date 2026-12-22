@@ -1,0 +1,12 @@
+{
+  "module": "Building",
+  "repo": "myhouseproject/my-house",
+  "root_issue": 197,
+  "clone": "/path/to/my-house",
+  "app_dir": "app",
+  "scope_regex": "app/src/(types/(floorplan|model)|kernel)/|app/src/engine/rules\\.ts",
+  "test_scope_regex": "src/(types/(floorplan|model)|kernel)/",
+  "test_reports": ["audit-out/vitest.json"],
+  "spec": "/path/to/my-house/.spec-engine/brownfield/building/spec.md",
+  "out": "audit-out"
+}
