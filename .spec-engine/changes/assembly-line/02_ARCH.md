@@ -30,6 +30,7 @@ flowchart LR
 - **ADR-1 (A-02, owner, 2026-12-22):** own one-shot script: ticket and its files in, whole change out, one request. Consequences: predictable 3 to 6 requests per ticket; every ticket must name its files; we maintain the script.
 - **ADR-2 (A-04, owner, 2026-12-22):** Cloudflare hosts preview and live. Consequences: built-in preview addresses; each repo needs a Cloudflare token as a secret.
 - **ADR-3 (A-08, owner, 2026-12-22):** a GitHub App for code and pull requests, plus a classic token with project scope used only for the board. Consequences: two credentials; the broad token never reaches the coder.
+- **ADR-4 (A-06, owner, 2026-12-22):** the line's scripts are TypeScript. Consequences: same language as the web apps; needs a build step; the existing Python audit scripts stay as they are.
 
 ## Open decisions
 | Id | Decision |
@@ -37,7 +38,6 @@ flowchart LR
 | A-01 | Ranking of quality goals |
 | A-03 | Which models do coding, checking and review (depends on the real quota) |
 | A-05 | Language and stack of the new pilot app |
-| A-06 | Language of the line's scripts |
 | A-07 | How browser checks are run |
 | A-09 | How repos get the line (copied from the template or shared workflows) |
 | A-10 | How the global stop and per-repo pause are set |
