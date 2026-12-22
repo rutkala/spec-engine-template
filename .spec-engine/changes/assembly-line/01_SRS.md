@@ -55,7 +55,7 @@ Public GitHub repos. Live testing by Antigravity scheduled agents.
 - No assumptions: open points become atomic questions with options.
 
 ### 2.6 User documentation
-U-30
+An owner's runbook (set up a repo, pause, stop, handle stuck tickets) and a description of how the line works inside (U-30).
 
 ### 2.7 Assumptions and dependencies
 - Confirmed assumptions: none.
@@ -106,7 +106,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-30 | Documentation the owner needs |
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
 | U-33 | Licensing or legal requirements |
 | U-34 | How long run logs are kept |
