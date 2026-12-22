@@ -6,7 +6,8 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 ## 1. Introduction
 - **Product:** the assembly line, the build part of Spec Engine (layer 4 in README).
 - **Purpose (confirmed):** builds `ASSEMBLY_LINE` products from approved specs. Scripts first, AI only where a script cannot do the job, cheap models for coding (about 80% of the work).
-- **Home (confirmed):** `rutkala/spec-engine-template`; meant to run on other repos.
+- **Home (confirmed):** `rutkala/spec-engine-template`; version 1 must work on all of the owner's public repos (U-01, answered 2026-12-22).
+- **Out of scope (v1):** private repos.
 
 ## 2. Overall description
 ### 2.3 Users
@@ -27,7 +28,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 ## 3. Open items
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-01 | Which repos version 1 must work on |
 | U-02 | Which product types version 1 must build (software, data platform, other) |
 | U-03 | Who or what may put work into the line (owner, testers, Muse, strangers on public repos) |
 | U-04 | What makes a ticket eligible to start |
