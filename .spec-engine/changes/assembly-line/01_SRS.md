@@ -21,7 +21,7 @@ What and why only. `U-nn` marks an `[UNRESOLVED]` point that only the owner answ
 | :--- | :--- |
 | Ticket | One atomic unit of work, held as a GitHub Issue in a strict format |
 | Ready | A ticket that passed the checks in FR-003 |
-| Rejection | A failed AI review or a failed preview check (FR-008) |
+| Rejection | A failed AI review, a failed preview check or a declined sensitive change (FR-008) |
 | Fix try | One new attempt by the coder after another failed check (FR-006) |
 | Preview | A private copy of the product used for checks before release |
 | Sensitive change | A change listed in FR-009 |
@@ -78,7 +78,7 @@ All are priority Must unless the owner says otherwise (U-31).
 **FR-006 Fix failed checks.** Rule: the coder gets three fix tries; then the ticket stops and goes to the owner and architect (U-19). These failures are not rejections (U-08).
 **FR-007 Review.** Rule: an AI review of each change. A failed review is a rejection (U-08).
 **FR-008 Escalate.** Rule: after two rejections the ticket is labelled `for-architect` and leaves the line. The line continues with tickets that do not depend on it (U-09).
-**FR-009 Merge.** Rule: changes that pass checks merge without the owner, except changes to rules, workflows, secrets, existing tests (changed or deleted), test settings, stored data formats and release settings, which wait for the owner. New tests merge (U-06, U-13). Edge: the owner declines a waiting change U-24.
+**FR-009 Merge.** Rule: changes that pass checks merge without the owner, except changes to rules, workflows, secrets, existing tests (changed or deleted), test settings, stored data formats and release settings, which wait for the owner. New tests merge (U-06, U-13). Edge: if the owner declines a waiting change, the coder retries with the owner's comment and it counts as a rejection (U-24).
 **FR-010 Preview and release.** Rule: a merged change goes to a preview; if browser checks pass, it is released to live automatically (U-07). Edge: breakage found after release U-26; a repo with no preview or tests U-27.
 **FR-011 Undo a failed preview.** Rule: the merged change is undone automatically and the ticket is retried (U-18). A failed preview check is a rejection (U-08).
 **FR-012 Quota.** Rule: when the free quota runs out, the line waits and resumes by itself, without a notification (U-11).
@@ -107,7 +107,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
 | U-21 | Duplicate findings |
-| U-24 | The owner declines a sensitive change |
 | U-26 | A released change is found to be broken |
 | U-27 | A repo lacks tests or a preview |
 | U-28 | Pause or stop while a ticket is in work |
