@@ -24,6 +24,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - Every new ask expands into a full module/feature with its own backlog. It is never shrunk.
 - No assumptions: open points become atomic questions with options.
 - The backlog file is turned into GitHub Issues by a script, in a strict format.
+- The line merges changes that pass checks without the owner, except changes to sensitive files (test setup, workflows, rules, secrets), which wait for the owner (U-06, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line.
 
 ## 3. Open items
@@ -32,14 +33,13 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | U-02 | Which product types version 1 must build (software, data platform, other) |
 | U-04 | What makes a ticket eligible to start |
 | U-05 | How many tickets may be in work at once |
-| U-06 | Which changes merge without the owner |
 | U-07 | What happens after merge (staging, production, rollback) |
 | U-08 | What counts as one rejection |
 | U-09 | What happens to tickets that depend on a `for-architect` ticket |
 | U-10 | How and when the owner is told something needs them |
 | U-11 | Behaviour when the free quota runs out |
 | U-12 | How the owner pauses or stops the line |
-| U-13 | Files the line may never change |
+| U-13 | Exact list of sensitive files, and whether any may never be changed by the line |
 | U-14 | What status and history the owner can see |
 | U-15 | How live-testing findings become work again |
 | U-16 | How existing issues not in the strict format are treated |
