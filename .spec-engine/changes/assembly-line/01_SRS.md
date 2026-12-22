@@ -96,7 +96,7 @@ All are priority Must (U-31).
 U-33
 
 ### 3.5 Data
-Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Retention of logs: U-34.
+Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Run logs may expire, but a summary of cost and outcome stays on each ticket forever (U-34).
 
 ## 4. Verification and acceptance
 - v1 is done when twenty tickets have gone through the line on one repo (U-17). They run on a new small web app (U-35), which needs its own spec. Pass: at least 14 of 20 finish without the owner, and nothing broken is left live (U-36).
@@ -107,7 +107,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
 | U-33 | Licensing or legal requirements |
-| U-34 | How long run logs are kept |
 
 Gate 2 stays locked until this table is empty and the owner approves.
 
