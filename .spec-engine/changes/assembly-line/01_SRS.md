@@ -88,7 +88,7 @@ All are priority Must unless the owner says otherwise (U-31).
 
 ### 3.3 Quality of service
 - **Performance:** speed targets U-29.
-- **Security and privacy:** strangers' items are not built (U-03). Whether their text may reach the coder at all: U-32. Secrets changes wait for the owner (U-13).
+- **Security and privacy:** strangers' items are not built (U-03). Their comments and text never reach the coder; it reads only text from the owner and the owner's agents (U-32). Secrets changes wait for the owner (U-13).
 - **Reliability:** resumes after quota (FR-012); undoes failed previews (FR-011).
 - **Maintainability and portability:** runs on any of the owner's public web app repos (U-01, U-02).
 
@@ -110,7 +110,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | U-29 | Speed targets |
 | U-30 | Documentation the owner needs |
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
-| U-32 | Strangers' comments and text reaching the coder |
 | U-33 | Licensing or legal requirements |
 | U-34 | How long run logs are kept |
 | U-35 | Which repo the twenty tickets run on |
