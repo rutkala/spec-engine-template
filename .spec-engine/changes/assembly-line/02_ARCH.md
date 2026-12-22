@@ -1,0 +1,43 @@
+# Assembly line: Architecture (arc42 + C4)
+
+Gate 2 (PLAN), in progress. Requirements: `01_SRS.md`. No code.
+`A-nn` marks an open architecture decision. Sections are filled as decisions are made.
+
+## 1. Goals
+Build, check and release tickets without the owner (FR-001..015). Top quality goals, ranking not yet confirmed (A-01): safety of unattended merges, staying inside the free quota, recoverability.
+
+## 2. Constraints
+From the SRS: GitHub Actions, Gemini API free tier only, public web app repos, one ticket per repo at a time.
+
+Found while planning (checked 2026-12-22):
+- **Free quota is small.** Google publishes no numbers; they are shown per project at aistudio.google.com/rate-limit and daily ones reset at midnight Pacific ([docs](https://ai.google.dev/gemini-api/docs/rate-limits)). Third-party readings from Sep/Oct 2026, not official: Flash models about 20 requests a day, Flash-Lite about 500 ([source](https://www.aifreeapi.com/en/posts/google-gemini-api-free-tier)). The owner's real numbers: not yet seen.
+- **Consequence:** an agent that loops (many requests per ticket) would finish about one ticket a day or fewer on Flash. A script that makes one request per step (readiness check, code, each fix, review: 3 to 6 per ticket) fits about 3 to 6.
+- Events made with the default Actions token do not start other workflows, so stages need explicit dispatch or an app token (flow review C7).
+- The default Actions token cannot write to a user-level Project board (FR-015), so a stored app or personal token is needed.
+
+## 3. Context (C4 level 1)
+```mermaid
+flowchart LR
+  Owner -->|answers, approves, pauses| Line[Assembly line]
+  Agents[Muse, live testers] -->|findings| Line
+  Line <-->|issues, board, pull requests| GitHub
+  Line <-->|prompts, code| Gemini[Gemini API free tier]
+  Line -->|preview, release| App[Product web app]
+  Agents -->|test| App
+```
+
+## Open decisions
+| Id | Decision |
+| :--- | :--- |
+| A-01 | Ranking of quality goals |
+| A-02 | How the coder works: own one-request-per-step script, or an existing coding agent (depends on the real quota) |
+| A-03 | Which models do coding, checking and review (depends on the real quota) |
+| A-04 | Hosting for preview and live |
+| A-05 | Language and stack of the new pilot app |
+| A-06 | Language of the line's scripts |
+| A-07 | How browser checks are run |
+| A-08 | Identity the line uses on GitHub (app or personal token) |
+| A-09 | How repos get the line (copied from the template or shared workflows) |
+| A-10 | How the global stop and per-repo pause are set |
+
+The list grows as sections are written. Sections 4 to 12 and C4 levels 2 and 3 are not written yet.
