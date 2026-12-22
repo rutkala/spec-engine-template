@@ -68,7 +68,7 @@ An owner's runbook (set up a repo, pause, stop, handle stuck tickets) and a desc
 - **Software:** GitHub Issues and Projects; Gemini API; Antigravity.
 
 ### 3.2 Functional requirements
-All are priority Must unless the owner says otherwise (U-31).
+All are priority Must (U-31).
 
 **FR-001 Take in work.** Role: owner, owner's agents. Trigger: a new item. Rule: only their items may be built (U-03). Existing issues become ready only after the audit of their area (U-16). Edge: items from anyone else are not started.
 **FR-002 Prepare tickets.** Trigger: a tester finding. Rule: the line turns it into a ready ticket without the owner (U-15). The backlog is turned into Issues by a script, in a strict format. Edge: behaviour the spec does not cover is held for a conversation with the architect (U-20); a duplicate finding is closed and linked to the original (U-21).
@@ -106,7 +106,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-31 | Priorities of FR-001 to FR-015, if not all Must |
 | U-33 | Licensing or legal requirements |
 | U-34 | How long run logs are kept |
 
