@@ -71,7 +71,7 @@ U-30
 All are priority Must unless the owner says otherwise (U-31).
 
 **FR-001 Take in work.** Role: owner, owner's agents. Trigger: a new item. Rule: only their items may be built (U-03). Existing issues become ready only after the audit of their area (U-16). Edge: items from anyone else are not started.
-**FR-002 Prepare tickets.** Trigger: a tester finding. Rule: the line turns it into a ready ticket without the owner (U-15). The backlog is turned into Issues by a script, in a strict format. Edge: behaviour the spec does not cover is held for a conversation with the architect (U-20); duplicate findings U-21.
+**FR-002 Prepare tickets.** Trigger: a tester finding. Rule: the line turns it into a ready ticket without the owner (U-15). The backlog is turned into Issues by a script, in a strict format. Edge: behaviour the spec does not cover is held for a conversation with the architect (U-20); a duplicate finding is closed and linked to the original (U-21).
 **FR-003 Check readiness.** Rule: strict format, blocking tickets closed, named files exist, traces to a spec requirement, and one AI check against the spec (U-04). Edge: the line repairs a failing ticket once; if it still fails, it waits for the architect (U-22).
 **FR-004 Choose the next ticket.** Rule: one ticket per repo at a time (U-05). Order: the owner's priority first, then data loss or access, wrong numbers, blocked task, annoyance, cosmetic (U-23).
 **FR-005 Code the ticket.** Rule: within the constraints in 2.5.
@@ -106,7 +106,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-21 | Duplicate findings |
 | U-29 | Speed targets |
 | U-30 | Documentation the owner needs |
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
