@@ -42,7 +42,7 @@ Take work in, prepare tickets, check readiness, code, check, review, merge, prev
 | Role | Goals | May | May not |
 | :--- | :--- | :--- | :--- |
 | Owner (Radek) | Ship without supervising | Answer questions, approve gates and sensitive changes, pause, stop | |
-| Owner's agents (Muse, live testers; full list U-25) | Report problems and wishes | Have their items built without the owner's approval (U-03) | |
+| Owner's agents (a list the owner maintains, starting with Muse and the live testers, U-25) | Report problems and wishes | Have their items built without the owner's approval (U-03) | |
 | Anyone else | | | Have their items started by the line (U-03) |
 
 ### 2.4 Operating environment
@@ -108,7 +108,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | :--- | :--- |
 | U-21 | Duplicate findings |
 | U-24 | The owner declines a sensitive change |
-| U-25 | Which agents count as the owner's agents |
 | U-26 | A released change is found to be broken |
 | U-27 | A repo lacks tests or a preview |
 | U-28 | Pause or stop while a ticket is in work |
