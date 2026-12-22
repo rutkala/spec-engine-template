@@ -1,6 +1,6 @@
 # Assembly line: Software Requirements Specification (ISO/IEC/IEEE 29148)
 
-Gate 1 (SPECIFY), in progress. No code. Root `.spec-engine/` files stay blank (master template), so this product's spec lives here.
+Gate 1 (SPECIFY), complete, awaiting owner approval. No code. Root `.spec-engine/` files stay blank (master template), so this product's spec lives here.
 What and why only. `U-nn` marks an `[UNRESOLVED]` point that only the owner answers. `(U-nn)` after a statement names the answer it comes from (all dated 2026-12-22).
 
 ## 1. Introduction
@@ -72,7 +72,7 @@ All are priority Must (U-31).
 
 **FR-001 Take in work.** Role: owner, owner's agents. Trigger: a new item. Rule: only their items may be built (U-03). Existing issues become ready only after the audit of their area (U-16). Edge: items from anyone else are not started.
 **FR-002 Prepare tickets.** Trigger: a tester finding. Rule: the line turns it into a ready ticket without the owner (U-15). The backlog is turned into Issues by a script, in a strict format. Edge: behaviour the spec does not cover is held for a conversation with the architect (U-20); a duplicate finding is closed and linked to the original (U-21).
-**FR-003 Check readiness.** Rule: strict format, blocking tickets closed, named files exist, traces to a spec requirement, and one AI check against the spec (U-04). Edge: the line repairs a failing ticket once; if it still fails, it waits for the architect (U-22).
+**FR-003 Check readiness.** Rule: strict format, blocking tickets closed, files the ticket says it will change exist (new files are declared as new), traces to a spec requirement, and one AI check against the spec (U-04). Edge: the line repairs a failing ticket once; if it still fails, it waits for the architect (U-22).
 **FR-004 Choose the next ticket.** Rule: one ticket per repo at a time (U-05). Order: the owner's priority first, then data loss or access, wrong numbers, blocked task, annoyance, cosmetic (U-23).
 **FR-005 Code the ticket.** Rule: within the constraints in 2.5.
 **FR-006 Fix failed checks.** Rule: the coder gets three fix tries; then the ticket stops and goes to the owner and architect (U-19). These failures are not rejections (U-08).
@@ -93,7 +93,7 @@ All are priority Must (U-31).
 - **Maintainability and portability:** runs on any of the owner's public web app repos (U-01, U-02).
 
 ### 3.4 Compliance
-The line blocks changes that would publish personal data, and dependencies with restrictive licences (U-33). Which licences: U-39.
+The line blocks changes that would publish personal data, and dependencies with restrictive licences (U-33). Only permissive licences (MIT, Apache, BSD and similar) pass on their own; any other or unknown licence waits for the owner (U-39).
 
 ### 3.5 Data
 Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Run logs may expire, but a summary of cost and outcome stays on each ticket forever (U-34).
@@ -103,12 +103,7 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 - Each FR is verified by a scenario with an id that a test refers to (flow review C5).
 
 ## 5. Open items
-
-| Id | [UNRESOLVED] point |
-| :--- | :--- |
-| U-39 | Which dependency licences count as restrictive |
-
-Gate 2 stays locked until this table is empty and the owner approves.
+None. Gate 2 unlocks when the owner approves.
 
 ## 6. Inputs to Gate 2 (not requirements)
 The flow review: stages 0-6 and corrections C1-C10.
