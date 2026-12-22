@@ -93,7 +93,7 @@ All are priority Must (U-31).
 - **Maintainability and portability:** runs on any of the owner's public web app repos (U-01, U-02).
 
 ### 3.4 Compliance
-U-33
+The line blocks changes that would publish personal data, and dependencies with restrictive licences (U-33). Which licences: U-39.
 
 ### 3.5 Data
 Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Run logs may expire, but a summary of cost and outcome stays on each ticket forever (U-34).
@@ -106,7 +106,9 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-33 | Licensing or legal requirements |
+| U-37 | Whether approving a sensitive change counts against "finishes without the owner" |
+| U-38 | A stop lands after merge but before release |
+| U-39 | Which dependency licences count as restrictive |
 
 Gate 2 stays locked until this table is empty and the owner approves.
 
