@@ -35,13 +35,13 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - The owner can pause one repo, and can stop the whole line with one action (U-12, answered 2026-12-22).
 - Existing issues become ready for the line after the audit of their area (U-16, answered 2026-12-22).
 - The line itself turns a tester's finding into a ready ticket, without the owner (U-15, answered 2026-12-22).
+- A ticket starts only after script checks (strict format, blocking tickets closed, named files exist, traces to a spec requirement) and one AI check against the spec (U-04, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line. Only a failed AI review or a failed preview check counts as a rejection; the coder may fix other failed checks first (U-08, answered 2026-12-22).
 - The coder gets three tries to fix failed checks; after that the ticket stops and goes to the owner and architect (U-19, answered 2026-12-22).
 
 ## 3. Open items
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-04 | What makes a ticket eligible to start |
 | U-13 | Exact list of sensitive files, and whether any may never be changed by the line |
 | U-14 | What status and history the owner can see |
 | U-17 | What must be shown for version 1 to count as done |
