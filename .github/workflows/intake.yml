@@ -1,0 +1,47 @@
+# Shared workflow. A product repo calls it pinned to a release of the line.
+name: intake
+on:
+  workflow_call:
+    inputs:
+      line-ref:
+        description: Release of the line to run (same as the one in "uses")
+        required: true
+        type: string
+      issue:
+        required: true
+        type: number
+    secrets:
+      APP_ID:
+        required: true
+      APP_PRIVATE_KEY:
+        required: true
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rutkala/spec-engine-template
+          ref: ${{ inputs.line-ref }}
+          path: .line
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: .line
+      - run: node .line/dist/src/index.js intake "$ISSUE"
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          APP_LOGIN: ${{ steps.app.outputs.app-slug }}[bot]
+          LINE_ACCOUNTS: .line/agents.json
+          LINE_PAUSED: ${{ vars.LINE_PAUSED }}
+          LINE_STOPPED: ${{ vars.LINE_STOPPED }}
+          ISSUE: ${{ inputs.issue }}

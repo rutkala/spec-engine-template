@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": ".assembly/config.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["commands", "dataPaths", "releaseFiles", "testPaths", "lineEnabledAt", "auditedAreas"],
+  "properties": {
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["test", "preview", "e2e"],
+      "properties": {
+        "test": { "type": "string" },
+        "preview": { "type": "string" },
+        "e2e": { "type": "string" },
+        "typecheck": { "type": "string" },
+        "lint": { "type": "string" },
+        "build": { "type": "string" }
+      }
+    },
+    "dataPaths": { "type": "array", "items": { "type": "string" } },
+    "releaseFiles": { "type": "array", "items": { "type": "string" } },
+    "testPaths": { "type": "array", "items": { "type": "string" } },
+    "lineEnabledAt": { "type": "string", "format": "date-time" },
+    "auditedAreas": { "type": "array", "items": { "type": "string" } }
+  }
+}
