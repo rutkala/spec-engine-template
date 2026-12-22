@@ -26,11 +26,13 @@ flowchart LR
   Agents -->|test| App
 ```
 
+## 9. Decisions
+- **ADR-1 (A-02, owner, 2026-12-22):** own one-shot script: ticket and its files in, whole change out, one request. Consequences: predictable 3 to 6 requests per ticket; every ticket must name its files; we maintain the script.
+
 ## Open decisions
 | Id | Decision |
 | :--- | :--- |
 | A-01 | Ranking of quality goals |
-| A-02 | How the coder works: own one-request-per-step script, or an existing coding agent (depends on the real quota) |
 | A-03 | Which models do coding, checking and review (depends on the real quota) |
 | A-04 | Hosting for preview and live |
 | A-05 | Language and stack of the new pilot app |
