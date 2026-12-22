@@ -82,7 +82,7 @@ All are priority Must (U-31).
 **FR-010 Preview and release.** Rule: a merged change goes to a preview; if browser checks pass, it is released to live automatically (U-07). Edge: breakage found after release becomes an urgent fix ticket at the front of the queue, without undoing (U-26); the line does not run on a repo without tests and a preview; setting them up is architect work (U-27).
 **FR-011 Undo a failed preview.** Rule: the merged change is undone automatically and the ticket is retried (U-18). A failed preview check is a rejection (U-08).
 **FR-012 Quota.** Rule: when the free quota runs out, the line waits and resumes by itself, without a notification (U-11).
-**FR-013 Pause and stop.** Rule: the owner can pause one repo, and stop the whole line with one action (U-12). Edge: a pause lets the ticket in work finish; a stop halts it at once (U-28).
+**FR-013 Pause and stop.** Rule: the owner can pause one repo, and stop the whole line with one action (U-12). Edge: a pause lets the ticket in work finish; a stop halts it at once (U-28). A change merged but not yet released when a stop lands is held until the owner restarts (U-38).
 **FR-014 Notify.** Rule: GitHub notification each time something needs the owner (U-10).
 **FR-015 Show status.** Rule: one GitHub Project board across repos (U-14).
 
@@ -106,7 +106,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-38 | A stop lands after merge but before release |
 | U-39 | Which dependency licences count as restrictive |
 
 Gate 2 stays locked until this table is empty and the owner approves.
