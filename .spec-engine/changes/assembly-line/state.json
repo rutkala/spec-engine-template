@@ -1,7 +1,7 @@
 {
   "change_id": "assembly-line",
-  "current_gate": "SPECIFY",
+  "current_gate": "PLAN",
   "code_generation_allowed": false,
   "unresolved_items_count": 0,
-  "user_approved": false
+  "specify_approved": "2026-12-22"
 }

@@ -1,6 +1,6 @@
 # Assembly line: Software Requirements Specification (ISO/IEC/IEEE 29148)
 
-Gate 1 (SPECIFY), complete, awaiting owner approval. No code. Root `.spec-engine/` files stay blank (master template), so this product's spec lives here.
+Gate 1 (SPECIFY), complete, approved by the owner 2026-12-22. No code. Root `.spec-engine/` files stay blank (master template), so this product's spec lives here.
 What and why only. `U-nn` marks an `[UNRESOLVED]` point that only the owner answers. `(U-nn)` after a statement names the answer it comes from (all dated 2026-12-22).
 
 ## 1. Introduction
@@ -103,7 +103,7 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 - Each FR is verified by a scenario with an id that a test refers to (flow review C5).
 
 ## 5. Open items
-None. Gate 2 unlocks when the owner approves.
+None. Approved; Gate 2 is in progress.
 
 ## 6. Inputs to Gate 2 (not requirements)
 The flow review: stages 0-6 and corrections C1-C10.
