@@ -26,6 +26,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - The backlog file is turned into GitHub Issues by a script, in a strict format.
 - The line merges changes that pass checks without the owner, except changes to sensitive files (test setup, workflows, rules, secrets), which wait for the owner (U-06, answered 2026-12-22).
 - A merged change goes to a preview copy first and is released to live automatically if browser checks pass (U-07, answered 2026-12-22).
+- If browser checks fail on the preview, the merged change is undone automatically and its ticket is retried (U-18, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line.
 
 ## 3. Open items
@@ -44,7 +45,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | U-15 | How live-testing findings become work again |
 | U-16 | How existing issues not in the strict format are treated |
 | U-17 | What must be shown for version 1 to count as done |
-| U-18 | What happens when the preview checks fail after a merge |
 
 The list grows as answers raise new points. Gate 2 stays locked until it is empty and the owner approves.
 
