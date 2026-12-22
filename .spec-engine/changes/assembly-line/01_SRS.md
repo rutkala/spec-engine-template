@@ -30,6 +30,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - If browser checks fail on the preview, the merged change is undone automatically and its ticket is retried (U-18, answered 2026-12-22).
 - Only one ticket per repo is in work at a time (U-05, answered 2026-12-22).
 - While a ticket waits for the owner, the line continues with tickets that do not depend on it (U-09, answered 2026-12-22).
+- The owner gets a GitHub notification each time something needs them (U-10, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line. Only a failed AI review or a failed preview check counts as a rejection; the coder may fix other failed checks first (U-08, answered 2026-12-22).
 - The coder gets three tries to fix failed checks; after that the ticket stops and goes to the owner and architect (U-19, answered 2026-12-22).
 
@@ -37,7 +38,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
 | U-04 | What makes a ticket eligible to start |
-| U-10 | How and when the owner is told something needs them |
 | U-11 | Behaviour when the free quota runs out |
 | U-12 | How the owner pauses or stops the line |
 | U-13 | Exact list of sensitive files, and whether any may never be changed by the line |
