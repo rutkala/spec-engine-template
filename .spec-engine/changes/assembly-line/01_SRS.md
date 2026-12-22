@@ -79,7 +79,7 @@ All are priority Must unless the owner says otherwise (U-31).
 **FR-007 Review.** Rule: an AI review of each change. A failed review is a rejection (U-08).
 **FR-008 Escalate.** Rule: after two rejections the ticket is labelled `for-architect` and leaves the line. The line continues with tickets that do not depend on it (U-09).
 **FR-009 Merge.** Rule: changes that pass checks merge without the owner, except changes to rules, workflows, secrets, existing tests (changed or deleted), test settings, stored data formats and release settings, which wait for the owner. New tests merge (U-06, U-13). Edge: if the owner declines a waiting change, the coder retries with the owner's comment and it counts as a rejection (U-24).
-**FR-010 Preview and release.** Rule: a merged change goes to a preview; if browser checks pass, it is released to live automatically (U-07). Edge: breakage found after release U-26; a repo with no preview or tests U-27.
+**FR-010 Preview and release.** Rule: a merged change goes to a preview; if browser checks pass, it is released to live automatically (U-07). Edge: breakage found after release U-26; the line does not run on a repo without tests and a preview; setting them up is architect work (U-27).
 **FR-011 Undo a failed preview.** Rule: the merged change is undone automatically and the ticket is retried (U-18). A failed preview check is a rejection (U-08).
 **FR-012 Quota.** Rule: when the free quota runs out, the line waits and resumes by itself, without a notification (U-11).
 **FR-013 Pause and stop.** Rule: the owner can pause one repo, and stop the whole line with one action (U-12). Edge: a pause lets the ticket in work finish; a stop halts it at once (U-28).
@@ -108,7 +108,6 @@ Entities: repo, ticket, finding, change, check result, rejection count, fix try 
 | :--- | :--- |
 | U-21 | Duplicate findings |
 | U-26 | A released change is found to be broken |
-| U-27 | A repo lacks tests or a preview |
 | U-29 | Speed targets |
 | U-30 | Documentation the owner needs |
 | U-31 | Priorities of FR-001 to FR-015, if not all Must |
