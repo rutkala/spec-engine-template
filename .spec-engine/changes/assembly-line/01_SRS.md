@@ -99,14 +99,13 @@ The line blocks changes that would publish personal data, and dependencies with 
 Entities: repo, ticket, finding, change, check result, rejection count, fix try count. A ticket keeps its history on the board and the Issue. Run logs may expire, but a summary of cost and outcome stays on each ticket forever (U-34).
 
 ## 4. Verification and acceptance
-- v1 is done when twenty tickets have gone through the line on one repo (U-17). They run on a new small web app (U-35), which needs its own spec. Pass: at least 14 of 20 finish without the owner, and nothing broken is left live (U-36).
+- v1 is done when twenty tickets have gone through the line on one repo (U-17). They run on a new small web app (U-35), which needs its own spec. Pass: at least 14 of 20 finish without the owner, and nothing broken is left live (U-36). Approving a sensitive change does not count as needing the owner (U-37).
 - Each FR is verified by a scenario with an id that a test refers to (flow review C5).
 
 ## 5. Open items
 
 | Id | [UNRESOLVED] point |
 | :--- | :--- |
-| U-37 | Whether approving a sensitive change counts against "finishes without the owner" |
 | U-38 | A stop lands after merge but before release |
 | U-39 | Which dependency licences count as restrictive |
 
