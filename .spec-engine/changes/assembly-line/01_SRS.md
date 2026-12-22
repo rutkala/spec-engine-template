@@ -28,6 +28,7 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 - A merged change goes to a preview copy first and is released to live automatically if browser checks pass (U-07, answered 2026-12-22).
 - If browser checks fail on the preview, the merged change is undone automatically and its ticket is retried (U-18, answered 2026-12-22).
 - After two rejections a ticket is labelled `for-architect` and leaves the line. Only a failed AI review or a failed preview check counts as a rejection; the coder may fix other failed checks first (U-08, answered 2026-12-22).
+- The coder gets three tries to fix failed checks; after that the ticket stops and goes to the owner and architect (U-19, answered 2026-12-22).
 
 ## 3. Open items
 | Id | [UNRESOLVED] point |
@@ -44,7 +45,6 @@ What and why only. Items marked `U-nn` are `[UNRESOLVED]`: only the owner answer
 | U-15 | How live-testing findings become work again |
 | U-16 | How existing issues not in the strict format are treated |
 | U-17 | What must be shown for version 1 to count as done |
-| U-19 | How many times the coder may try to fix failed checks before the ticket stops |
 
 The list grows as answers raise new points. Gate 2 stays locked until it is empty and the owner approves.
 
