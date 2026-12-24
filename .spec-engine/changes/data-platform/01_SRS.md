@@ -1,0 +1,31 @@
+# Assembly line for data platforms: requirements (change to `../assembly-line/01_SRS.md`)
+
+Gate 1 (SPECIFY), complete, approved by the owner 2026-12-24. What and why only. Requirements of the assembly line not named here stay as they are.
+
+## 1. Purpose
+The line also builds data platforms, not only web apps, so that the zohelo data platform backlog can be built by it
+(owner, 23 Dec 2026). The line's own coder writes the code (FR-005 unchanged); the architect designs and builds the
+line and writes no product code (owner, 23 Dec 2026).
+
+## 2. Changes to the approved requirements
+- **Scope (replaces "web apps only", U-02):** public web apps and data platforms.
+- **Preview for a data change (extends FR-010):** the change is proven on a separate test storage before it merges.
+  Code the coder wrote never runs where it can reach production data or production credentials (owner, 24 Dec 2026).
+
+## 3. New functional requirements
+**DFR-001 Separate test storage.** A data change runs against test storage only. Edge: if the test storage is not
+available, the ticket waits; it is never proven against production instead.
+**DFR-002 Scenario checks.** Each scenario of a ticket has an automatic check that the line runs before review
+(owner, 24 Dec 2026: small tests come back for this).
+**DFR-003 Data checks before merge.** The data quality checks that a production build runs also run before merge.
+Reason: on 24 Dec 2026 a production build failed on a check that nothing ran earlier.
+**DFR-004 Cost stop.** The line's runs count against the platform's storage request limit and stop where the
+platform stops (owner, 23 Dec 2026: 900,000 per cycle).
+**DFR-005 Test data.** The test storage holds a small fixed sample for each source, so the same change is always checked against the same input (owner, 24 Dec 2026). Known limit: a source that changes its format is not caught before production.
+**DFR-006 Release of a data change.** After merge the line runs the affected source in production at once and checks the result (owner, 24 Dec 2026). A failed run is treated as a failed release (FR-010, FR-011).
+**DFR-007 Tickets with no code** (run a job, change a setting; 9 of the 61 proposed zohelo tickets). The line does them after the owner approves each one (owner, 24 Dec 2026). Without approval the ticket waits.
+**DFR-008 Undo.** Reverting code does not restore data that a change already deleted or rewrote, so a change that deletes or rewrites stored data never merges alone: it waits for the owner (owner, 24 Dec 2026; extends FR-009).
+
+## 4. Open items
+
+None.
