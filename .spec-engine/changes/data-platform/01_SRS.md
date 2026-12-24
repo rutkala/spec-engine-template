@@ -1,6 +1,6 @@
 # Assembly line for data platforms: requirements (change to `../assembly-line/01_SRS.md`)
 
-Gate 1 (SPECIFY), complete, not yet approved. What and why only. Requirements of the assembly line not named here stay as they are.
+Gate 1 (SPECIFY), complete, approved by the owner 2026-12-24. What and why only. Requirements of the assembly line not named here stay as they are.
 
 ## 1. Purpose
 The line also builds data platforms, not only web apps, so that the zohelo data platform backlog can be built by it
@@ -28,4 +28,4 @@ platform stops (owner, 23 Dec 2026: 900,000 per cycle).
 
 ## 4. Open items
 
-None. Waiting for the owner's approval of this document.
+None.
