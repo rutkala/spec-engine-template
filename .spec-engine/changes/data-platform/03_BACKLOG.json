@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "assembly-line: data platforms",
+  "execution_rules": {
+    "order": "DAG_DEPENDENCY_ORDER",
+    "max_tickets_per_session": 1,
+    "require_gherkin_pass_before_next": true
+  },
+  "tickets": [
+    {
+      "ticket_id": "DPL-001",
+      "epic": "DATA_PLATFORM",
+      "title": "Prove the temporary test store on one source",
+      "status": "PENDING",
+      "depends_on": [],
+      "requirements": [
+        "DFR-001"
+      ],
+      "objective": "zohelo's loader and dbt build for one source run against a throwaway S3 store and Iceberg catalog with no secrets.",
+      "target_files": [
+        "spikes/local-store/"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-001-1",
+          "given": "a runner with no secrets",
+          "when": "the source's sample is loaded and its Silver model built",
+          "then": "the tables exist in the local catalog"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-002",
+      "epic": "DATA_PLATFORM",
+      "title": "Repo config for a data product",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-001"
+      ],
+      "requirements": [
+        "DFR-001",
+        "DFR-007"
+      ],
+      "objective": "The config names the kind, check commands, store settings, path-to-source map, deleting paths and allow list.",
+      "target_files": [
+        "src/config.ts",
+        "schema/config.schema.json",
+        "tests/config.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-002-1",
+          "given": "a data config with a missing field",
+          "when": "it is loaded",
+          "then": "it is refused and the field is named"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-003",
+      "epic": "DATA_PLATFORM",
+      "title": "Sample rules and the ready check",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-002"
+      ],
+      "requirements": [
+        "DFR-005",
+        "FR-003"
+      ],
+      "objective": "A ticket touching a source without a sample is marked for the owner to merge.",
+      "target_files": [
+        "src/ready/script.ts",
+        "tests/ready-script.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-003-1",
+          "given": "a ticket for a source with no sample",
+          "when": "readiness is checked",
+          "then": "it is ready and marked owner-merge"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-004",
+      "epic": "DATA_PLATFORM",
+      "title": "Check job with the test store",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-002",
+        "CHK-001"
+      ],
+      "requirements": [
+        "DFR-002",
+        "DFR-003",
+        "DFR-004"
+      ],
+      "objective": "The checker starts the store, runs repo checks, scenario checks and data checks with no secrets.",
+      "target_files": [
+        ".github/workflows/check-data.yml",
+        "src/check/data.ts",
+        "tests/check-data.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-004-1",
+          "given": "a change that breaks a data test on the samples",
+          "when": "the check job runs",
+          "then": "it fails and names the test"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-005",
+      "epic": "DATA_PLATFORM",
+      "title": "Ask the owner when data would be lost",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-004"
+      ],
+      "requirements": [
+        "DFR-008"
+      ],
+      "objective": "Compare main and the change on the same samples; lost or changed stored data waits for the owner.",
+      "target_files": [
+        "src/merge/dataloss.ts",
+        "tests/dataloss.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-005-1",
+          "given": "a change that drops a column",
+          "when": "the runs are compared",
+          "then": "the merge waits for the owner"
+        },
+        {
+          "id": "S-DPL-005-2",
+          "given": "a comparison that cannot run",
+          "when": "the merge is classified",
+          "then": "the merge waits for the owner"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-006",
+      "epic": "DATA_PLATFORM",
+      "title": "Release by running the source",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-004",
+        "REL-003",
+        "SET-002"
+      ],
+      "requirements": [
+        "DFR-006",
+        "FR-011"
+      ],
+      "objective": "After merge start the source's production run, read the result, revert on failure.",
+      "target_files": [
+        "src/release/source.ts",
+        "tests/release-source.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-006-1",
+          "given": "a merged change",
+          "when": "the source run fails",
+          "then": "the merge is reverted and the ticket is retried"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-007",
+      "epic": "DATA_PLATFORM",
+      "title": "Run no-code tickets after approval",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-002",
+        "SET-002"
+      ],
+      "requirements": [
+        "DFR-007"
+      ],
+      "objective": "Start an allow-listed workflow once the owner approves the ticket.",
+      "target_files": [
+        "src/runner.ts",
+        "tests/runner.test.ts"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-007-1",
+          "given": "a run ticket without approval",
+          "when": "the line reaches it",
+          "then": "nothing starts and the owner is asked"
+        },
+        {
+          "id": "S-DPL-007-2",
+          "given": "a workflow not on the list",
+          "when": "the ticket is checked",
+          "then": "it stays the owner's task"
+        }
+      ]
+    },
+    {
+      "ticket_id": "DPL-008",
+      "epic": "DATA_PLATFORM",
+      "title": "zohelo-data setup for the line",
+      "status": "PENDING",
+      "depends_on": [
+        "DPL-001"
+      ],
+      "requirements": [
+        "DFR-001",
+        "DFR-002"
+      ],
+      "objective": "Product changes the owner approves: accept a local plain-HTTP store, allow the line's checks, add config and the first samples.",
+      "target_files": [
+        "zohelo/zohelo-data: warehouse/profiles.yml, AGENTS.md, .assembly/"
+      ],
+      "forbidden_files": [
+        ".spec-engine/changes/assembly-line/**"
+      ],
+      "acceptance_criteria_gherkin": [
+        {
+          "id": "S-DPL-008-1",
+          "given": "the merged setup",
+          "when": "the check job runs on zohelo-data",
+          "then": "it passes on main"
+        }
+      ]
+    }
+  ]
+}
