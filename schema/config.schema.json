@@ -5,14 +5,17 @@
   "additionalProperties": false,
   "required": ["commands", "dataPaths", "releaseFiles", "testPaths", "lineEnabledAt", "auditedAreas"],
   "properties": {
+    "kind": { "enum": ["web", "data"] },
     "commands": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["test", "preview", "e2e"],
+      "required": ["test"],
       "properties": {
         "test": { "type": "string" },
         "preview": { "type": "string" },
         "e2e": { "type": "string" },
+        "scenario": { "type": "string" },
+        "data": { "type": "string" },
         "typecheck": { "type": "string" },
         "lint": { "type": "string" },
         "build": { "type": "string" }
@@ -22,6 +25,22 @@
     "releaseFiles": { "type": "array", "items": { "type": "string" } },
     "testPaths": { "type": "array", "items": { "type": "string" } },
     "lineEnabledAt": { "type": "string", "format": "date-time" },
-    "auditedAreas": { "type": "array", "items": { "type": "string" } }
+    "auditedAreas": { "type": "array", "items": { "type": "string" } },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["storeEnv", "sourcePaths", "deletingPaths", "allowedWorkflows"],
+      "properties": {
+        "storeEnv": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } },
+        "sourcePaths": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "<source>" } },
+        "deletingPaths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "allowedWorkflows": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  },
+  "if": { "required": ["kind"], "properties": { "kind": { "const": "data" } } },
+  "then": { "required": ["data"], "properties": { "commands": { "required": ["scenario", "data"] } } },
+  "else": {
+    "properties": { "data": false, "commands": { "required": ["preview", "e2e"], "properties": { "scenario": false, "data": false } } }
   }
 }

@@ -36,7 +36,7 @@
       "ticket_id": "DPL-002",
       "epic": "DATA_PLATFORM",
       "title": "Repo config for a data product",
-      "status": "PENDING",
+      "status": "DONE",
       "depends_on": [
         "DPL-001"
       ],
