@@ -22,7 +22,7 @@ available, the ticket waits; it is never proven against production instead.
 Reason: on 24 Dec 2026 a production build failed on a check that nothing ran earlier.
 **DFR-004 Cost stop.** The line's runs count against the platform's storage request limit and stop where the
 platform stops (owner, 23 Dec 2026: 900,000 per cycle).
-**DFR-005 Test data.** `[DP-U-01]`
+**DFR-005 Test data.** The test storage holds a small fixed sample for each source, so the same change is always checked against the same input (owner, 24 Dec 2026). Known limit: a source that changes its format is not caught before production.
 **DFR-006 Release of a data change.** `[DP-U-02]`
 **DFR-007 Tickets with no code** (run a job, change a setting; 9 of the 61 proposed zohelo tickets). `[DP-U-03]`
 **DFR-008 Undo.** Reverting code does not restore data that a change already deleted or rewrote. `[DP-U-04]`
@@ -31,7 +31,6 @@ platform stops (owner, 23 Dec 2026: 900,000 per cycle).
 
 | Id | Question | Options |
 | :--- | :--- | :--- |
-| DP-U-01 | What data is in the test storage? | A) a small fixed sample per source; B) a fresh copy of the newest real files for the ticket's source; C) made-up data |
 | DP-U-02 | What happens in production after a data change merges? | A) the next scheduled run uses it and the line reverts if that run fails; B) the line runs the affected source at once; C) it waits for the owner |
 | DP-U-03 | Who does a ticket with no code? | A) the line, after the owner approves; B) the line by itself when nothing is deleted; C) the owner |
 | DP-U-04 | May a change that deletes or rewrites stored data merge alone? | A) no, it waits for the owner; B) yes, when a restore was tried on test storage; C) yes |
