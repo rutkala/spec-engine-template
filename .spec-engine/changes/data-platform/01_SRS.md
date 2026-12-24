@@ -24,12 +24,11 @@ Reason: on 24 Dec 2026 a production build failed on a check that nothing ran ear
 platform stops (owner, 23 Dec 2026: 900,000 per cycle).
 **DFR-005 Test data.** The test storage holds a small fixed sample for each source, so the same change is always checked against the same input (owner, 24 Dec 2026). Known limit: a source that changes its format is not caught before production.
 **DFR-006 Release of a data change.** After merge the line runs the affected source in production at once and checks the result (owner, 24 Dec 2026). A failed run is treated as a failed release (FR-010, FR-011).
-**DFR-007 Tickets with no code** (run a job, change a setting; 9 of the 61 proposed zohelo tickets). `[DP-U-03]`
+**DFR-007 Tickets with no code** (run a job, change a setting; 9 of the 61 proposed zohelo tickets). The line does them after the owner approves each one (owner, 24 Dec 2026). Without approval the ticket waits.
 **DFR-008 Undo.** Reverting code does not restore data that a change already deleted or rewrote. `[DP-U-04]`
 
 ## 4. Open items
 
 | Id | Question | Options |
 | :--- | :--- | :--- |
-| DP-U-03 | Who does a ticket with no code? | A) the line, after the owner approves; B) the line by itself when nothing is deleted; C) the owner |
 | DP-U-04 | May a change that deletes or rewrites stored data merge alone? | A) no, it waits for the owner; B) yes, when a restore was tried on test storage; C) yes |
