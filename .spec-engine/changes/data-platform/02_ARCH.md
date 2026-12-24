@@ -1,6 +1,6 @@
 # Assembly line for data platforms: architecture (change to `../assembly-line/02_ARCH.md`)
 
-Gate 2 (PLAN), proposed, not approved. Requirements: `01_SRS.md`. Everything the assembly line's architecture says
+Gate 2 (PLAN), approved by the owner 2026-12-24. Requirements: `01_SRS.md`. Everything the assembly line's architecture says
 stays unless named here. **P** = proposed by the architect; approving this document approves it.
 
 ## 1. The test storage (DFR-001, DFR-005)

@@ -1,7 +1,10 @@
 {
   "change_id": "data-platform",
-  "current_gate": "PLAN",
-  "code_generation_allowed": false,
+  "current_gate": "IMPLEMENT",
+  "code_generation_allowed": true,
   "unresolved_items_count": 0,
-  "specify_approved": "2026-12-24"
+  "specify_approved": "2026-12-24",
+  "plan_approved": "2026-12-24",
+  "tasks_approved": "2026-12-24",
+  "active_ticket_id": "DPL-001"
 }
