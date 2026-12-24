@@ -6,7 +6,7 @@ export STORAGE_ENDPOINT_URL=http://127.0.0.1:9000
 export STORAGE_WRITE_ACCESS_KEY=test STORAGE_WRITE_SECRET_KEY=testtest
 export STORAGE_LANDING_BUCKET_NAME=landing STORAGE_LAKEHOUSE_BUCKET_NAME=lake
 export STORAGE_LAKEHOUSE_CATALOG_NAME=local STORAGE_LAKEHOUSE_CATALOG_URL=http://127.0.0.1:8181
-export STORAGE_LAKEHOUSE_CATALOG_WRITE_TOKEN=unused DO_NOT_TRACK=1
+export STORAGE_LAKEHOUSE_CATALOG_WRITE_TOKEN=unused DO_NOT_TRACK=1 PLATFORM_ACCOUNT_ID=local
 
 moto_server -H 127.0.0.1 -p 9000 >/tmp/moto.log 2>&1 &
 docker run -d --name catalog --network host \
@@ -31,7 +31,7 @@ S=nbp_interest_rates
 for a in landing.extract landing.verify bronze.load bronze.verify; do
   echo "== $a"; python run.py activity --source $S --activity $a
 done
-echo "== dbt build"; python run.py activity --source $S --activity silver_gold.build --filter nbp_policy_rates
+echo "== dbt build"; python -c "import sys; from warehouse import build; sys.exit(build.main('nbp_policy_rates'))"
 echo "== result"
 python - <<'PY'
 from ingestion.common.r2 import catalog
