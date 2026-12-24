@@ -1,0 +1,25 @@
+# DPL-001 spike. No secrets: reads the public data repo and uses a throwaway store.
+name: spike-local-store
+on:
+  push:
+    paths: [spikes/local-store/**, .github/workflows/spike-local-store.yml]
+permissions:
+  contents: read
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zohelo/zohelo-data
+          path: data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r data/requirements.txt
+      - run: pip install -q "moto[server]==5.2.7" -c data/requirements.txt || pip install -q "moto[server]==5.2.7"
+      - run: ../spikes/local-store/run.sh
+        working-directory: data
