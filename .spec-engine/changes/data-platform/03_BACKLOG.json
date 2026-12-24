@@ -11,7 +11,7 @@
       "ticket_id": "DPL-001",
       "epic": "DATA_PLATFORM",
       "title": "Prove the temporary test store on one source",
-      "status": "PENDING",
+      "status": "DONE",
       "depends_on": [],
       "requirements": [
         "DFR-001"
