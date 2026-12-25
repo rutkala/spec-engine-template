@@ -26,3 +26,22 @@ test('S-RDY-001-3 an open blocker means not ready and nothing to repair', () => 
 test('paths outside the repo are refused', () => {
   assert.equal(checkReady(body({ create: ['../x'] }), facts).ready, false);
 });
+
+const sourcePaths = ['src/sources/<source>.yaml', 'src/load/<source>/**'];
+const sampled: RepoFacts = { ...facts, fileExists: () => false, hasSample: (s) => s === 'has_one' };
+const check = (create: string[]) => checkReady(body({ change: [], create }), sampled, sourcePaths);
+
+test('S-DPL-003-1 a ticket for a source with no sample is ready and marked for the owner to merge', () => {
+  const r = check(['src/sources/no_sample.yaml', 'src/load/no_sample/load.py']);
+  assert.equal(r.ready, true);
+  assert.deepEqual(r.noSample, ['no_sample']);
+});
+
+test('every touched source needs its own sample', () => {
+  assert.deepEqual(check(['src/load/has_one/a.py']).noSample, []);
+  assert.deepEqual(check(['src/load/has_one/a.py', 'src/load/b/a.py', 'src/sources/a.yaml']).noSample, ['a', 'b']);
+});
+
+test('a file outside every source path names no source', () => {
+  assert.deepEqual(check(['src/common/x.py']).noSample, []);
+});
