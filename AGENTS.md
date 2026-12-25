@@ -46,7 +46,7 @@ A prototype gives the owner the evidence to answer one `[UNRESOLVED]` item of th
 1. **Written first, in the gate file:** the question, what a yes and a no look like, and a time limit.
 2. **Gate separation holds (rule 2 above):** a Gate 1 prototype shows *what* only (sample rows, a profile of real inputs). A prototype that shows *how* (a page, a tool or service trial) belongs to Gate 2.
 3. **Architect only, in a separate thread** (the framework's `README.md`, working rules).
-4. **It ends** when the question is answered. If the time limit passes first, the owner chooses: stop, accept the risk, or ask a new question (rule 3 above: never a default).
+4. **It ends** when the question is answered. If the time limit passes first, the owner is asked as rule 3 above requires. The options: stop, accept the risk, or ask a new question.
 5. **Only evidence crosses over:** the answer, sample rows, a page the owner accepted. Prototype code is thrown away: no ticket lists a prototype file.
 6. **Never on production storage.**
 
