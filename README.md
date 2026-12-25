@@ -25,6 +25,26 @@ Every new idea starts with a product card like this one.
 
 **Meeting mode (layers 1+2):** Muse sits in on the Google AI Mode session as a partner: it reads the tab and gives the owner its questions and context. It never types into Google itself. It uses a separate browser profile with only Google signed in.
 
+## Development lifecycle
+One flow for every product. The assembly line is layer 4 only. What each layer hands over is in the handoff line above; the gate files are under Files.
+
+| Layer | Gate | Owner |
+| :--- | :--- | :--- |
+| 2. Ideation (layer 1 sits in) | none | leads the session |
+| 3. Architect: product card | none | approves the card |
+| 3. Architect | 0 `CONSTITUTION` | approves once per product |
+| 3. Architect | 1 `SPECIFY` | approves each change at zero unresolved items |
+| 3. Architect | 2 `PLAN` | approves each change at zero unresolved items |
+| 3. Architect | 3 `TASKS` | approves the tickets of each change |
+| 4. Assembly | 4 `IMPLEMENT` | `AGENTS.md` rule 5 and the assembly line's spec (FR-009) differ: not decided |
+| 5. Testers | none | not needed |
+
+- **Prototyping phase:** inside gates 1 and 2, never a gate of its own. The owner looks at a table or a page and says yes or no. Rules: `AGENTS.md` 3c.
+- **The way back:** what testers find comes back. A fault in something the spec covers returns to layer 4 as a ticket. Anything new returns to layer 3 for a product card.
+- **Existing products** enter the same flow through brownfield mode (`AGENTS.md` 3b).
+- **`CONVERSATIONAL` mode:** same gates; the build is with the architect, not in layer 4 (`AGENTS.md` 3a).
+- **Not in the rules yet:** the owner's approval of the product card and of Gate 0. `AGENTS.md` and the state file do not ask for them.
+
 ## Working rules with the architect
 - Discussion, critique and architecture happen in chat, with no separate threads.
 - Separate threads only for prototypes or work the chat can't do (reading a repo, using the browser). Never one thread per issue.

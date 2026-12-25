@@ -19,6 +19,7 @@ This contract overrides default platform scaffolding behaviors and applies ident
 5. **Single-Ticket Execution:** In `IMPLEMENT`, execute **only** the active `active_ticket_id` in `.spec-engine/03_BACKLOG.json`. Do not touch `forbidden_files` or advance to the next ticket until all Gherkin acceptance criteria pass and the user approves.
 
 ## 3. Gate Sequence (Spec-Kit Pipeline)
+The gates sit inside the development lifecycle in the framework's `README.md` (layers, handoffs, the way back after release).
 - **Gate 0 — `CONSTITUTION`:** Non-negotiable governance rules in `.spec-engine/00_PIPELINE_STATE.json`.
 - **Gate 1 — `SPECIFY`:** Populate `.spec-engine/01_SRS_ISO29148.md` completely (business & functional requirements only; zero tech stack or UI styling). Gate 1 unlocks Gate 2 **only** when `unresolved_items_count == 0` AND the user explicitly approves.
 - **Gate 2 — `PLAN`:** Populate `.spec-engine/02_ARCH_ARC42_C4.md` completely (all 12 Arc42 sections + C4 Levels 1–3 + tech stack + UI visual/state contract). Gate 2 unlocks Gate 3 **only** when `unresolved_items_count == 0` AND the user explicitly approves.
@@ -39,6 +40,17 @@ Derived, not stored: it applies whenever a module has no baseline spec yet. Outp
 6. **Characterization tests** for observed behaviour without a test; a script checks that every `observed` requirement id maps to a test id.
 7. **ANALYZE gate:** spec vs inventory vs tests vs issues. Output is a gap list, not fixes. Fixes become normal changes.
 Open questions stay open. The audit never shrinks a module to a "slice".
+
+## 3c. Prototyping Phase (inside `SPECIFY` and `PLAN`, never a gate)
+A prototype gives the owner the evidence to answer one `[UNRESOLVED]` item of the active gate. The item stays `[UNRESOLVED]`, and the gate stays shut, until the owner's answer is written in the gate file. A ticket of an approved backlog is not a prototype. Rule 4 (Build Lock) is unchanged by this section.
+1. **Written first, in the gate file:** the question, what a yes and a no look like, and a time limit.
+2. **Gate separation holds (rule 2 above):** a Gate 1 prototype shows *what* only (sample rows, a profile of real inputs). A prototype that shows *how* (a page, a tool or service trial) belongs to Gate 2.
+3. **Architect only, in a separate thread** (the framework's `README.md`, working rules).
+4. **It ends** when the question is answered. If the time limit passes first, the owner chooses: stop, accept the risk, or ask a new question (rule 3 above: never a default).
+5. **Only evidence crosses over:** the answer, sample rows, a page the owner accepted. Prototype code is thrown away: no ticket lists a prototype file.
+6. **Never on production storage.**
+
+Open, and only the owner decides (rule 3 above): whether prototype code is exempt from rule 4; whether a page may come before Gate 1 closes; when a prototype is required.
 
 ## 4. Required Response Header
 Begin every response with:
