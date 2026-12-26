@@ -53,8 +53,8 @@ One GitHub Actions workflow, started several times for one issue. All starts are
 3. **Technical review, then architectural review**, by script.
    - Technical: every scenario has its check, which runs and fails before the coding. The tables, tools and packages it names exist or are declared. It is under the size limit for a lower model.
    - Architectural: it changes only files inside the module the design names, and adds no tool, key or data format the design does not name.
-4. **Coding, then the pull request tests.** A lower model codes. Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request, in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
-5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner.
+4. **Coding, then the pull request tests.** A lower model codes. Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request (on the first 20 issues an AI also reads it and only writes findings), in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
+5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner. A failed deploy to UAT is undone automatically and costs one fix try.
 
 **Rework.** A failed review sends the issue to rework. After two reworks, counted across all reviews, it is marked "to architect". A reworked issue starts again at the formal review. A rework may correct the format and names, never the requirement, the scenarios or their checks.
 
@@ -85,9 +85,9 @@ The line itself cannot build itself. The architect builds it and the owner appro
 
 ## Not proven or not decided
 
-- Whether strict rules make a lower model good enough. The pass mark measures it: 20 issues, at least 14 without the owner.
+- Whether strict rules make a lower model good enough. The pass mark measures it: 20 issues, at least 14 without the owner. An issue is finished when it is on UAT with all tests passed.
 - The coder through the Antigravity API, and how testers sign in to UAT and report. Both are tried before the line depends on them.
-- For the owner, before the first release: what counts as a finished issue for the pass mark; whether a script may later release alone; whether the line builds what the personal guide asks for without the owner's approval; whether an AI may also read each pull request and only write findings.
-- For the architect: what happens when a deploy to UAT fails; a UAT for data products.
+- For the owner, before the first release: whether a script may later release alone; whether the line builds what the personal guide asks for without the owner's approval.
+- For the architect: a UAT for data products.
 
 The approved specifications in `.spec-engine/changes/` predate this file. Until each is changed through its own gates, they stay as they are; where they differ, nothing new is built on the differing part.
