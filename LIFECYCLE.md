@@ -81,7 +81,7 @@ For the first product the owner says yes to each release after opening UAT; a sc
 
 ## Exception
 
-The line itself cannot build itself. The architect builds it and the owner approves each change.
+The line itself cannot build itself. The architect builds it and the owner approves each change. For the line's own documents (its files in `.spec-engine/changes/`) the architect merges and reports, and the owner can overrule (owner, 26 Dec 2026). Code, workflows, money, keys, production and what a product must do still wait for the owner.
 
 ## Not proven or not decided
 

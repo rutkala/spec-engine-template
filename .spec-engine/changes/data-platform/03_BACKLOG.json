@@ -95,7 +95,7 @@
       "ticket_id": "DPL-004",
       "epic": "DATA_PLATFORM",
       "title": "Check job with the test store",
-      "status": "PENDING",
+      "status": "REPLACED",
       "depends_on": [
         "DPL-002",
         "CHK-001"
@@ -121,13 +121,14 @@
           "when": "the check job runs",
           "then": "it fails and names the test"
         }
-      ]
+      ],
+      "replaced_by": "DAT-002"
     },
     {
       "ticket_id": "DPL-005",
       "epic": "DATA_PLATFORM",
       "title": "Ask the owner when data would be lost",
-      "status": "PENDING",
+      "status": "REPLACED",
       "depends_on": [
         "DPL-004"
       ],
@@ -155,13 +156,14 @@
           "when": "the merge is classified",
           "then": "the merge waits for the owner"
         }
-      ]
+      ],
+      "replaced_by": "DAT-003"
     },
     {
       "ticket_id": "DPL-006",
       "epic": "DATA_PLATFORM",
       "title": "Release by running the source",
-      "status": "PENDING",
+      "status": "REPLACED",
       "depends_on": [
         "DPL-004",
         "REL-003",
@@ -186,13 +188,14 @@
           "when": "the source run fails",
           "then": "the merge is reverted and the ticket is retried"
         }
-      ]
+      ],
+      "replaced_by": "DAT-004"
     },
     {
       "ticket_id": "DPL-007",
       "epic": "DATA_PLATFORM",
       "title": "Run no-code tickets after approval",
-      "status": "PENDING",
+      "status": "REPLACED",
       "depends_on": [
         "DPL-002",
         "SET-002"
@@ -221,13 +224,14 @@
           "when": "the ticket is checked",
           "then": "it stays the owner's task"
         }
-      ]
+      ],
+      "replaced_by": "DAT-005"
     },
     {
       "ticket_id": "DPL-008",
       "epic": "DATA_PLATFORM",
       "title": "zohelo-data setup for the line",
-      "status": "PENDING",
+      "status": "REPLACED",
       "depends_on": [
         "DPL-001"
       ],
@@ -249,7 +253,8 @@
           "when": "the check job runs on zohelo-data",
           "then": "it passes on main"
         }
-      ]
+      ],
+      "replaced_by": "DAT-006"
     }
   ]
 }

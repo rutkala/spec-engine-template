@@ -12,7 +12,7 @@
    "ticket_id": "SET-001",
    "epic": "SETUP",
    "title": "Owner: record the real free quota",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [],
    "requirements": [
     "FR-012"
@@ -61,13 +61,14 @@
    ],
    "verification_steps": [
     "owner confirms"
-   ]
+   ],
+   "replaced_by": "LSET-001"
   },
   {
    "ticket_id": "SET-002",
    "epic": "SETUP",
    "title": "Owner: create the GitHub App and board token",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [],
    "requirements": [
     "FR-009",
@@ -118,13 +119,14 @@
    ],
    "verification_steps": [
     "a manual workflow run prints the app identity and reads the board"
-   ]
+   ],
+   "replaced_by": "LSET-002"
   },
   {
    "ticket_id": "SET-003",
    "epic": "SETUP",
    "title": "Owner: create the Cloudflare token",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [],
    "requirements": [
     "FR-010"
@@ -165,7 +167,8 @@
    ],
    "verification_steps": [
     "a manual workflow deploys a hello preview"
-   ]
+   ],
+   "replaced_by": "LSET-003"
   },
   {
    "ticket_id": "CORE-001",
@@ -230,7 +233,7 @@
    "ticket_id": "PIL-001",
    "epic": "PILOT",
    "title": "Owner and architect: specify the pilot app",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [],
    "requirements": [
     "FR-004"
@@ -271,7 +274,8 @@
    ],
    "verification_steps": [
     "owner approves each gate"
-   ]
+   ],
+   "replaced_by": "PIL-101"
   },
   {
    "ticket_id": "CORE-002",
@@ -405,7 +409,7 @@
    "ticket_id": "CORE-006",
    "epic": "CORE",
    "title": "Model client with quota handling",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-001",
     "SET-001"
@@ -473,7 +477,8 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "COD-001"
   },
   {
    "ticket_id": "CORE-004",
@@ -882,7 +887,7 @@
    "ticket_id": "RDY-002",
    "epic": "READY",
    "title": "AI readiness check and one repair",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "RDY-001",
     "CORE-006"
@@ -943,7 +948,8 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "REV-101"
   },
   {
    "ticket_id": "RUN-001",
@@ -1089,7 +1095,7 @@
    "ticket_id": "OBS-002",
    "epic": "STATUS",
    "title": "Board across repos",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-004",
     "SET-002"
@@ -1150,7 +1156,8 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "OBS-101"
   },
   {
    "ticket_id": "OBS-003",
@@ -1206,7 +1213,7 @@
    "ticket_id": "IN-002",
    "epic": "INTAKE",
    "title": "Close and link duplicates",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "IN-001",
     "CORE-006"
@@ -1260,13 +1267,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "DOO-002"
   },
   {
    "ticket_id": "IN-003",
    "epic": "INTAKE",
    "title": "Turn a finding into a ticket",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "IN-001",
     "CORE-003",
@@ -1329,13 +1337,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "DOO-002"
   },
   {
    "ticket_id": "RUN-002",
    "epic": "RUN",
    "title": "Coder: one request, whole files",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "RUN-001",
     "CORE-006"
@@ -1397,7 +1406,8 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "COD-002"
   },
   {
    "ticket_id": "CTL-001",
@@ -1463,7 +1473,7 @@
    "ticket_id": "CTL-003",
    "epic": "CONTROL",
    "title": "Resume after quota",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-006",
     "RUN-001"
@@ -1523,13 +1533,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "CTL-101"
   },
   {
    "ticket_id": "RUN-003",
    "epic": "RUN",
    "title": "Publish the change as a pull request",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "RUN-002",
     "SET-002"
@@ -1591,13 +1602,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "COD-004"
   },
   {
    "ticket_id": "REL-004",
    "epic": "RELEASE",
    "title": "Urgent ticket for live breakage",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "IN-003",
     "RUN-001"
@@ -1644,13 +1656,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "REL-103"
   },
   {
    "ticket_id": "CHK-001",
    "epic": "CHECK",
    "title": "Checks without secrets",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-002",
     "RUN-003"
@@ -1711,13 +1724,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "TST-001"
   },
   {
    "ticket_id": "CHK-002",
    "epic": "CHECK",
    "title": "Three fix tries then stop",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CHK-001",
     "CORE-004"
@@ -1772,13 +1786,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "TST-004"
   },
   {
    "ticket_id": "CHK-003",
    "epic": "CHECK",
    "title": "Licence and personal data scan",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CHK-001"
    ],
@@ -1845,13 +1860,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "TST-003"
   },
   {
    "ticket_id": "REV-001",
    "epic": "REVIEW",
    "title": "AI review and rejection count",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CHK-001",
     "CORE-006"
@@ -1922,13 +1938,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "OBS-102"
   },
   {
    "ticket_id": "MRG-002",
    "epic": "MERGE",
    "title": "Merge or ask the owner",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "MRG-001",
     "REV-001",
@@ -1998,13 +2015,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "MRG-102"
   },
   {
    "ticket_id": "REL-001",
    "epic": "RELEASE",
    "title": "Build and preview",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "MRG-002",
     "SET-003"
@@ -2058,13 +2076,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "UAT-001"
   },
   {
    "ticket_id": "REL-002",
    "epic": "RELEASE",
    "title": "Browser checks and go live",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "REL-001"
    ],
@@ -2124,13 +2143,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "UAT-001"
   },
   {
    "ticket_id": "REL-003",
    "epic": "RELEASE",
    "title": "Revert a failed preview",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "REL-002",
     "CORE-004"
@@ -2193,13 +2213,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "UAT-002"
   },
   {
    "ticket_id": "CTL-002",
    "epic": "CONTROL",
    "title": "Stop everything button",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CTL-001",
     "REL-002"
@@ -2262,13 +2283,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "CTL-102"
   },
   {
    "ticket_id": "REP-001",
    "epic": "ROLLOUT",
    "title": "Repo setup and eligibility",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-002",
     "CTL-001",
@@ -2324,13 +2346,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "RUL-002"
   },
   {
    "ticket_id": "REP-002",
    "epic": "ROLLOUT",
    "title": "Tagged releases of the line",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "CORE-001",
     "REP-001"
@@ -2377,13 +2400,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "REP-102"
   },
   {
    "ticket_id": "DOC-001",
    "epic": "DOCS",
    "title": "Owner's runbook",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "REP-001",
     "CTL-002"
@@ -2428,13 +2452,14 @@
    ],
    "verification_steps": [
     "owner reads it and performs a pause and a stop"
-   ]
+   ],
+   "replaced_by": "DOC-101"
   },
   {
    "ticket_id": "DOC-002",
    "epic": "DOCS",
    "title": "How the line works inside",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "REP-002"
    ],
@@ -2477,13 +2502,14 @@
    ],
    "verification_steps": [
     "script compares component names"
-   ]
+   ],
+   "replaced_by": "DOC-101"
   },
   {
    "ticket_id": "PIL-002",
    "epic": "PILOT",
    "title": "Set up the pilot repo",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "PIL-001",
     "REP-001",
@@ -2531,13 +2557,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "PIL-102"
   },
   {
    "ticket_id": "PIL-003",
    "epic": "PILOT",
    "title": "Dry run of one ticket",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "PIL-002",
     "CTL-002",
@@ -2601,13 +2628,14 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "PIL-103"
   },
   {
    "ticket_id": "PIL-004",
    "epic": "PILOT",
    "title": "Antigravity live testers on the pilot",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "PIL-002"
    ],
@@ -2659,13 +2687,14 @@
    ],
    "verification_steps": [
     "one real finding arrives"
-   ]
+   ],
+   "replaced_by": "DOO-003"
   },
   {
    "ticket_id": "PIL-005",
    "epic": "PILOT",
    "title": "Run twenty tickets and judge",
-   "status": "PENDING",
+   "status": "REPLACED",
    "depends_on": [
     "PIL-003",
     "PIL-004",
@@ -2720,7 +2749,8 @@
    ],
    "verification_steps": [
     "run the tests named by the scenario ids"
-   ]
+   ],
+   "replaced_by": "PIL-104"
   }
  ]
 }
