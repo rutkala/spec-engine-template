@@ -1,0 +1,2481 @@
+{
+ "schema_version": "1.0.0",
+ "project_name": "assembly line aligned with the lifecycle",
+ "note": "Replaces every unfinished ticket of ../assembly-line and ../data-platform; `replaces` names them.",
+ "execution_rules": {
+  "order": "DAG_DEPENDENCY_ORDER",
+  "max_tickets_per_session": 1,
+  "require_gherkin_pass_before_next": true
+ },
+ "tickets": [
+  {
+   "ticket_id": "LSET-001",
+   "release": "0 Trials",
+   "title": "Owner: create the Gemini API key",
+   "status": "PENDING",
+   "done_by": "owner",
+   "depends_on": [],
+   "requirements": [
+    "LFR-005"
+   ],
+   "replaces": [
+    "SET-001"
+   ],
+   "objective": "One free key exists for the coder trial and later for the line.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LSET-001-1",
+     "given": "the key without billing",
+     "when": "one test request is sent",
+     "then": "it answers and the project shows the free tier"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TRY-001",
+   "release": "0 Trials",
+   "title": "Try both coders on one small ticket",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "LSET-001"
+   ],
+   "requirements": [
+    "LFR-005",
+    "LFR-007"
+   ],
+   "replaces": [],
+   "objective": "Measure whether Antigravity and the one-request script return working files within the free quota.",
+   "target_files": [
+    "trials/coder/run.ts",
+    "trials/coder/ticket.md",
+    "trials/coder/RESULT.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TRY-001-1",
+     "given": "one small ticket and its scenario checks",
+     "when": "each coder runs",
+     "then": "the result records pass or fail, tokens, requests and minutes for each"
+    },
+    {
+     "id": "S-TRY-001-2",
+     "given": "the Antigravity run",
+     "when": "its settings are read back",
+     "then": "only the code tool is on, the network is off, and a token cap and time limit are set"
+    },
+    {
+     "id": "S-TRY-001-3",
+     "given": "a coder that returns a file the ticket does not name",
+     "when": "the files are read",
+     "then": "the attempt counts as failed"
+    },
+    {
+     "id": "S-TRY-001-4",
+     "given": "a quota error",
+     "when": "a coder stops",
+     "then": "the result records at which point the free quota ended"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TRY-002",
+   "release": "0 Trials",
+   "title": "Try a scheduled tester through the door",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-010"
+   ],
+   "replaces": [],
+   "objective": "Measure whether a scheduled Google agent can enter a closed page by a link, do a task and send the form.",
+   "target_files": [
+    "trials/door/worker.ts",
+    "trials/door/brief.md",
+    "trials/door/RESULT.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TRY-002-1",
+     "given": "a visitor without a link",
+     "when": "they open the trial page",
+     "then": "they are refused"
+    },
+    {
+     "id": "S-TRY-002-2",
+     "given": "a scheduled tester with a link and the owner's computer off",
+     "when": "its time comes",
+     "then": "it does the task and its report arrives"
+    },
+    {
+     "id": "S-TRY-002-3",
+     "given": "a report",
+     "when": "it is compared with the page",
+     "then": "the result says whether what it claims is true"
+    }
+   ]
+  },
+  {
+   "ticket_id": "LSET-002",
+   "release": "1 Reviews and rules",
+   "title": "Owner: install the GitHub App and the board token",
+   "status": "PENDING",
+   "done_by": "owner",
+   "depends_on": [],
+   "requirements": [
+    "LFR-008",
+    "LFR-014"
+   ],
+   "replaces": [
+    "SET-002"
+   ],
+   "objective": "The line has its own identity on GitHub and can write the board.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LSET-002-1",
+     "given": "the app",
+     "when": "it is installed on a repository",
+     "then": "it can open a pull request there"
+    },
+    {
+     "id": "S-LSET-002-2",
+     "given": "the board token",
+     "when": "its scopes are listed",
+     "then": "only the project scope is present"
+    }
+   ]
+  },
+  {
+   "ticket_id": "FMT-001",
+   "release": "1 Reviews and rules",
+   "title": "Ticket format: module, uses, read",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-002"
+   ],
+   "replaces": [],
+   "objective": "The ticket says which module it belongs to, what it uses and what the coder must read.",
+   "target_files": [
+    "src/ticket/format.ts",
+    "templates/ticket.md",
+    "src/import.ts",
+    "tests/ticket.test.ts",
+    "tests/import.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FMT-001-1",
+     "given": "a ticket without a module",
+     "when": "it is parsed",
+     "then": "it fails and names the section"
+    },
+    {
+     "id": "S-FMT-001-2",
+     "given": "a ticket with all sections",
+     "when": "it is written and parsed again",
+     "then": "nothing is lost"
+    },
+    {
+     "id": "S-FMT-001-3",
+     "given": "a backlog ticket with module, uses and read",
+     "when": "it is imported",
+     "then": "the issue holds them"
+    }
+   ]
+  },
+  {
+   "ticket_id": "FMT-002",
+   "release": "1 Reviews and rules",
+   "title": "States and counters for the new flow",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-003",
+    "LFR-005",
+    "LFR-008"
+   ],
+   "replaces": [],
+   "objective": "States end at uat; reworks are counted; rejections count only the owner's declines.",
+   "target_files": [
+    "src/state.ts",
+    "src/scheduler.ts",
+    "src/summary.ts",
+    "tests/state.test.ts",
+    "tests/scheduler.test.ts",
+    "tests/summary.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FMT-002-1",
+     "given": "a merged ticket",
+     "when": "UAT is deployed",
+     "then": "it moves to uat and is closed"
+    },
+    {
+     "id": "S-FMT-002-2",
+     "given": "a ticket whose blocker is merged",
+     "when": "the next ticket is picked",
+     "then": "it may start"
+    },
+    {
+     "id": "S-FMT-002-3",
+     "given": "a stored counter without reworks",
+     "when": "it is read",
+     "then": "reworks is 0 and nothing else changes"
+    },
+    {
+     "id": "S-FMT-002-4",
+     "given": "an unknown ticket state",
+     "when": "it is read",
+     "then": "the script stops with an error"
+    }
+   ]
+  },
+  {
+   "ticket_id": "FMT-003",
+   "release": "1 Reviews and rules",
+   "title": "Machine-readable design file",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-002",
+    "LFR-007"
+   ],
+   "replaces": [],
+   "objective": "Every product carries its modules, allowed tools, key names and data formats in one checked file.",
+   "target_files": [
+    "src/design.ts",
+    "schema/design.schema.json",
+    "tests/design.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FMT-003-1",
+     "given": "a design file with an unknown field",
+     "when": "it is loaded",
+     "then": "the line refuses the repository"
+    },
+    {
+     "id": "S-FMT-003-2",
+     "given": "two modules that claim the same folder",
+     "when": "it is loaded",
+     "then": "it fails and names both"
+    },
+    {
+     "id": "S-FMT-003-3",
+     "given": "a file path",
+     "when": "it is looked up",
+     "then": "exactly one module or none is returned"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REV-101",
+   "release": "1 Reviews and rules",
+   "title": "Formal review",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "FMT-001",
+    "FMT-002"
+   ],
+   "requirements": [
+    "LFR-002"
+   ],
+   "replaces": [
+    "RDY-002"
+   ],
+   "objective": "A script accepts a ticket or lists every fault.",
+   "target_files": [
+    "src/review/formal.ts",
+    "src/ready/script.ts",
+    "tests/ready-script.test.ts",
+    "tests/review-formal.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REV-101-1",
+     "given": "a complete ticket",
+     "when": "it is reviewed",
+     "then": "it passes"
+    },
+    {
+     "id": "S-REV-101-2",
+     "given": "a ticket with three faults",
+     "when": "it is reviewed",
+     "then": "all three are listed"
+    },
+    {
+     "id": "S-REV-101-3",
+     "given": "a blocker that is open",
+     "when": "it is reviewed",
+     "then": "the ticket waits and no rework is counted"
+    },
+    {
+     "id": "S-REV-101-4",
+     "given": "a scenario without when",
+     "when": "it is reviewed",
+     "then": "it fails and names the scenario"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REV-102",
+   "release": "1 Reviews and rules",
+   "title": "Technical review",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REV-101",
+    "FMT-003"
+   ],
+   "requirements": [
+    "LFR-002"
+   ],
+   "replaces": [],
+   "objective": "Scenario checks run and fail for the right reason; the ticket is small enough; what it uses exists.",
+   "target_files": [
+    "src/review/technical.ts",
+    "tests/review-technical.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REV-102-1",
+     "given": "a check that fails on its assertion on main",
+     "when": "it is reviewed",
+     "then": "it passes"
+    },
+    {
+     "id": "S-REV-102-2",
+     "given": "a check that crashes, is skipped or already passes",
+     "when": "it is reviewed",
+     "then": "the ticket goes to the architect"
+    },
+    {
+     "id": "S-REV-102-3",
+     "given": "a scenario without a check",
+     "when": "it is reviewed",
+     "then": "it fails and names the scenario"
+    },
+    {
+     "id": "S-REV-102-4",
+     "given": "a ticket with six files, seven scenarios or more than 60 KB to read",
+     "when": "it is reviewed",
+     "then": "it fails and names the limit"
+    },
+    {
+     "id": "S-REV-102-5",
+     "given": "a package that is neither installed nor declared",
+     "when": "it is reviewed",
+     "then": "it fails and names it"
+    },
+    {
+     "id": "S-REV-102-6",
+     "given": "the review job",
+     "when": "its environment is inspected",
+     "then": "it holds no secret"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REV-103",
+   "release": "1 Reviews and rules",
+   "title": "Architectural review",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REV-101",
+    "FMT-003"
+   ],
+   "requirements": [
+    "LFR-002"
+   ],
+   "replaces": [],
+   "objective": "The ticket stays inside the module and the approved design.",
+   "target_files": [
+    "src/review/architectural.ts",
+    "tests/review-architectural.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REV-103-1",
+     "given": "a file outside the named module",
+     "when": "it is reviewed",
+     "then": "it fails and names the file"
+    },
+    {
+     "id": "S-REV-103-2",
+     "given": "a tool, key or data format the design does not name",
+     "when": "it is reviewed",
+     "then": "it fails and names it"
+    },
+    {
+     "id": "S-REV-103-3",
+     "given": "a ticket inside its module",
+     "when": "it is reviewed",
+     "then": "it passes"
+    }
+   ]
+  },
+  {
+   "ticket_id": "RUL-001",
+   "release": "1 Reviews and rules",
+   "title": "Code rules template for web products",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "FMT-003"
+   ],
+   "requirements": [
+    "LFR-007"
+   ],
+   "replaces": [],
+   "objective": "A new web product starts with every code rule switched on.",
+   "target_files": [
+    "templates/web/eslint.config.js",
+    "templates/web/tsconfig.json",
+    "templates/web/dependency-cruiser.js",
+    "templates/web/knip.json",
+    "templates/web/not-checked.md",
+    "templates/web/context.md",
+    "tests/rules-web.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUL-001-1",
+     "given": "one sample per rule that breaks it",
+     "when": "the rules run",
+     "then": "each sample fails on its own rule"
+    },
+    {
+     "id": "S-RUL-001-2",
+     "given": "a clean sample",
+     "when": "the rules run",
+     "then": "it passes"
+    },
+    {
+     "id": "S-RUL-001-3",
+     "given": "an import the design forbids",
+     "when": "the rules run",
+     "then": "it fails and names both modules"
+    },
+    {
+     "id": "S-RUL-001-4",
+     "given": "an old file that breaks a limit and is not changed",
+     "when": "the rules run",
+     "then": "it does not fail the ticket"
+    }
+   ]
+  },
+  {
+   "ticket_id": "RUL-002",
+   "release": "1 Reviews and rules",
+   "title": "Repository settings and eligibility",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "FMT-003",
+    "RUL-001"
+   ],
+   "requirements": [
+    "LFR-001",
+    "LFR-006",
+    "LFR-007"
+   ],
+   "replaces": [
+    "REP-001"
+   ],
+   "objective": "A repository joins the line only with its tests, UAT, design file and rules.",
+   "target_files": [
+    "src/config.ts",
+    "schema/config.schema.json",
+    "src/setup.ts",
+    "tests/config.test.ts",
+    "tests/setup.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUL-002-1",
+     "given": "a private repository",
+     "when": "setup runs",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-RUL-002-2",
+     "given": "a repository without a UAT, a test command or a design file",
+     "when": "setup runs",
+     "then": "it is refused and every missing part is named"
+    },
+    {
+     "id": "S-RUL-002-3",
+     "given": "a product type without scripted tests",
+     "when": "setup runs",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-RUL-002-4",
+     "given": "an allowed repository",
+     "when": "setup runs",
+     "then": "its line.yml names a fixed version of the line"
+    }
+   ]
+  },
+  {
+   "ticket_id": "MRG-101",
+   "release": "1 Reviews and rules",
+   "title": "Protect the workflow file and the scenario checks",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-007",
+    "LFR-008"
+   ],
+   "replaces": [],
+   "objective": "Changes to LIFECYCLE.md, checks/ and design.json wait for the owner.",
+   "target_files": [
+    "src/merge/classify.ts",
+    "tests/classify.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-MRG-101-1",
+     "given": "a change to LIFECYCLE.md",
+     "when": "it is classified",
+     "then": "it waits for the owner"
+    },
+    {
+     "id": "S-MRG-101-2",
+     "given": "a change to an existing file in checks",
+     "when": "it is classified",
+     "then": "it waits for the owner"
+    },
+    {
+     "id": "S-MRG-101-3",
+     "given": "a change to .assembly/design.json",
+     "when": "it is classified",
+     "then": "it waits for the owner"
+    }
+   ]
+  },
+  {
+   "ticket_id": "LSET-003",
+   "release": "2 From issue to UAT",
+   "title": "Owner: create the Cloudflare UAT key",
+   "status": "PENDING",
+   "done_by": "owner",
+   "depends_on": [],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "SET-003"
+   ],
+   "objective": "The line can deploy to UAT and cannot touch production.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LSET-003-1",
+     "given": "the UAT key",
+     "when": "its permissions are compared with the design",
+     "then": "the difference is reported to the owner before it is used"
+    }
+   ]
+  },
+  {
+   "ticket_id": "PIL-101",
+   "release": "2 From issue to UAT",
+   "title": "Specify the first web product",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [],
+   "requirements": [
+    "LFR-001"
+   ],
+   "replaces": [
+    "PIL-001"
+   ],
+   "objective": "The owner's idea has an approved specification, design and full backlog.",
+   "target_files": [
+    "ideas/"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-101-1",
+     "given": "the approved backlog",
+     "when": "it is counted",
+     "then": "it has at least twenty tickets"
+    },
+    {
+     "id": "S-PIL-101-2",
+     "given": "the product's design",
+     "when": "it is checked",
+     "then": "design.json exists and passes its schema"
+    }
+   ]
+  },
+  {
+   "ticket_id": "PIL-102",
+   "release": "2 From issue to UAT",
+   "title": "Set up the product repository by hand",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "PIL-101",
+    "RUL-002",
+    "LSET-002",
+    "LSET-003"
+   ],
+   "requirements": [
+    "LFR-001",
+    "LFR-008"
+   ],
+   "replaces": [
+    "PIL-002"
+   ],
+   "objective": "The product has its rules, tests, scenario checks for release 1 and an empty UAT.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-102-1",
+     "given": "the repository",
+     "when": "setup runs",
+     "then": "nothing is missing"
+    },
+    {
+     "id": "S-PIL-102-2",
+     "given": "every scenario of the first release",
+     "when": "the technical review runs",
+     "then": "each has a check that fails on its assertion"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TRY-003",
+   "release": "2 From issue to UAT",
+   "title": "Take one ticket through every station by hand",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "PIL-102",
+    "TRY-001",
+    "REV-102",
+    "REV-103",
+    "MRG-101"
+   ],
+   "requirements": [
+    "LFR-015"
+   ],
+   "replaces": [],
+   "objective": "Prove the stations in order before they are automated.",
+   "target_files": [
+    "trials/by-hand/RESULT.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TRY-003-1",
+     "given": "one real ticket",
+     "when": "each station is run by hand",
+     "then": "it reaches UAT and the result records time and faults per station"
+    },
+    {
+     "id": "S-TRY-003-2",
+     "given": "a station that did not work",
+     "when": "the result is written",
+     "then": "its design is changed before it is automated"
+    }
+   ]
+  },
+  {
+   "ticket_id": "COD-001",
+   "release": "2 From issue to UAT",
+   "title": "Model client with quota handling",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TRY-001"
+   ],
+   "requirements": [
+    "LFR-005"
+   ],
+   "replaces": [
+    "CORE-006"
+   ],
+   "objective": "One call function for every model step that respects the free limits.",
+   "target_files": [
+    "src/model.ts",
+    "tests/model.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-COD-001-1",
+     "given": "a quota error",
+     "when": "the call returns",
+     "then": "the ticket is set waiting-quota and nobody is notified"
+    },
+    {
+     "id": "S-COD-001-2",
+     "given": "a server error",
+     "when": "the call returns",
+     "then": "the step fails with its log and is not retried silently"
+    },
+    {
+     "id": "S-COD-001-3",
+     "given": "an empty model setting",
+     "when": "a call is made",
+     "then": "it fails before any request"
+    },
+    {
+     "id": "S-COD-001-4",
+     "given": "a finished call",
+     "when": "it returns",
+     "then": "the ticket's request count rises"
+    }
+   ]
+  },
+  {
+   "ticket_id": "COD-002",
+   "release": "2 From issue to UAT",
+   "title": "The coder",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "COD-001",
+    "FMT-001",
+    "RUL-001",
+    "TRY-003"
+   ],
+   "requirements": [
+    "LFR-005",
+    "LFR-007"
+   ],
+   "replaces": [
+    "RUN-002"
+   ],
+   "objective": "The coder chosen by the trial turns a ticket into whole files.",
+   "target_files": [
+    "src/coder.ts",
+    "prompts/code.md",
+    "tests/coder.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-COD-002-1",
+     "given": "a response with a file the ticket does not name",
+     "when": "it is read",
+     "then": "the attempt fails and nothing is written"
+    },
+    {
+     "id": "S-COD-002-2",
+     "given": "a cut-off response",
+     "when": "it is read",
+     "then": "the attempt fails and nothing is written"
+    },
+    {
+     "id": "S-COD-002-3",
+     "given": "the answer cannot be done",
+     "when": "it is read",
+     "then": "the ticket goes to the architect and no fix try is used"
+    },
+    {
+     "id": "S-COD-002-4",
+     "given": "text from an account that is not listed",
+     "when": "the prompt is built",
+     "then": "the text is not in it"
+    },
+    {
+     "id": "S-COD-002-5",
+     "given": "the coder job",
+     "when": "its environment is inspected",
+     "then": "it holds only the model key"
+    }
+   ]
+  },
+  {
+   "ticket_id": "COD-003",
+   "release": "2 From issue to UAT",
+   "title": "Rework of a ticket",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "COD-001",
+    "REV-101"
+   ],
+   "requirements": [
+    "LFR-003"
+   ],
+   "replaces": [],
+   "objective": "The lower model corrects format and names, at most twice.",
+   "target_files": [
+    "src/rework.ts",
+    "prompts/rework.md",
+    "tests/rework.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-COD-003-1",
+     "given": "a failed review and no rework used",
+     "when": "the rework runs",
+     "then": "the ticket starts again at the formal review"
+    },
+    {
+     "id": "S-COD-003-2",
+     "given": "a rework that changes the goal, a requirement or a scenario",
+     "when": "it is compared",
+     "then": "it is refused and counted"
+    },
+    {
+     "id": "S-COD-003-3",
+     "given": "two reworks used",
+     "when": "a review fails",
+     "then": "the ticket is for-architect and the owner gets one notification"
+    },
+    {
+     "id": "S-COD-003-4",
+     "given": "a ticket sent to the architect",
+     "when": "the next ticket is picked",
+     "then": "tickets that do not depend on it continue"
+    }
+   ]
+  },
+  {
+   "ticket_id": "COD-004",
+   "release": "2 From issue to UAT",
+   "title": "Publish the change as a pull request",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "COD-002",
+    "LSET-002"
+   ],
+   "requirements": [
+    "LFR-005",
+    "LFR-006"
+   ],
+   "replaces": [
+    "RUN-003"
+   ],
+   "objective": "The app writes the files to a branch and opens or updates one pull request.",
+   "target_files": [
+    "src/publish.ts",
+    "tests/publish.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-COD-004-1",
+     "given": "a set of files",
+     "when": "it is published",
+     "then": "one pull request exists and its tests start"
+    },
+    {
+     "id": "S-COD-004-2",
+     "given": "a second attempt",
+     "when": "it is published",
+     "then": "the same pull request is updated"
+    },
+    {
+     "id": "S-COD-004-3",
+     "given": "a file under .github",
+     "when": "it is published",
+     "then": "the publisher refuses it"
+    },
+    {
+     "id": "S-COD-004-4",
+     "given": "the publisher job",
+     "when": "its environment is inspected",
+     "then": "it has no model key"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TST-001",
+   "release": "2 From issue to UAT",
+   "title": "Tests of a pull request",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "RUL-001",
+    "RUL-002",
+    "TRY-003"
+   ],
+   "requirements": [
+    "LFR-004",
+    "LFR-006"
+   ],
+   "replaces": [
+    "CHK-001"
+   ],
+   "objective": "The six tests run in order, without secrets.",
+   "target_files": [
+    "src/check.ts",
+    "src/check/files.ts",
+    "tests/check.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TST-001-1",
+     "given": "a change to a file the ticket does not name",
+     "when": "the tests run",
+     "then": "they stop at the first test"
+    },
+    {
+     "id": "S-TST-001-2",
+     "given": "a scenario check that fails",
+     "when": "the tests run",
+     "then": "the log is kept for the coder"
+    },
+    {
+     "id": "S-TST-001-3",
+     "given": "a check of a ticket already merged that now fails",
+     "when": "the tests run",
+     "then": "the pull request fails"
+    },
+    {
+     "id": "S-TST-001-4",
+     "given": "a test that does not apply to the product type",
+     "when": "the tests run",
+     "then": "it is listed as not applicable"
+    },
+    {
+     "id": "S-TST-001-5",
+     "given": "the test jobs",
+     "when": "their environment is inspected",
+     "then": "no key and no write token is present"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TST-002",
+   "release": "2 From issue to UAT",
+   "title": "Browser and accessibility tests",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TST-001"
+   ],
+   "requirements": [
+    "LFR-006"
+   ],
+   "replaces": [],
+   "objective": "Pages are opened, used and checked for accessibility before the merge.",
+   "target_files": [
+    "src/check/pages.ts",
+    "templates/web/playwright.config.ts",
+    "templates/web/a11y.ts",
+    "tests/pages.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TST-002-1",
+     "given": "a page whose button has no name",
+     "when": "accessibility runs",
+     "then": "the pull request fails and names the element"
+    },
+    {
+     "id": "S-TST-002-2",
+     "given": "a scenario with a page",
+     "when": "Playwright runs",
+     "then": "it uses a copy started inside the job"
+    },
+    {
+     "id": "S-TST-002-3",
+     "given": "a page the ticket touches that does not open",
+     "when": "the tests run",
+     "then": "the pull request fails"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TST-003",
+   "release": "2 From issue to UAT",
+   "title": "Keys, licences and personal data",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TST-001"
+   ],
+   "requirements": [
+    "LFR-006"
+   ],
+   "replaces": [
+    "CHK-003"
+   ],
+   "objective": "A change that publishes a key or personal data is stopped; an unknown licence waits.",
+   "target_files": [
+    "src/check/scan.ts",
+    "tests/scan.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TST-003-1",
+     "given": "a package with a licence outside the allowed list",
+     "when": "the scan runs",
+     "then": "the change waits for the owner"
+    },
+    {
+     "id": "S-TST-003-2",
+     "given": "a package without a licence",
+     "when": "the scan runs",
+     "then": "the change waits for the owner"
+    },
+    {
+     "id": "S-TST-003-3",
+     "given": "a real-looking phone number or key",
+     "when": "the scan runs",
+     "then": "the change goes back to the coder"
+    },
+    {
+     "id": "S-TST-003-4",
+     "given": "a new package with install scripts",
+     "when": "packages are installed",
+     "then": "the scripts do not run"
+    }
+   ]
+  },
+  {
+   "ticket_id": "TST-004",
+   "release": "2 From issue to UAT",
+   "title": "Three fix tries",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TST-001",
+    "COD-004",
+    "FMT-002"
+   ],
+   "requirements": [
+    "LFR-005"
+   ],
+   "replaces": [
+    "CHK-002"
+   ],
+   "objective": "A failed test goes back to the coder at most three times.",
+   "target_files": [
+    "src/fix.ts",
+    "tests/fix.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TST-004-1",
+     "given": "two fix tries used",
+     "when": "a test fails",
+     "then": "the coder runs once more"
+    },
+    {
+     "id": "S-TST-004-2",
+     "given": "three fix tries used",
+     "when": "a test fails",
+     "then": "the ticket stops and goes to the owner and the architect"
+    },
+    {
+     "id": "S-TST-004-3",
+     "given": "a scenario check the architect finds wrong",
+     "when": "it is corrected",
+     "then": "no fix try is counted"
+    }
+   ]
+  },
+  {
+   "ticket_id": "MRG-102",
+   "release": "2 From issue to UAT",
+   "title": "Merge gate",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TST-001",
+    "TST-002",
+    "TST-003",
+    "COD-004",
+    "MRG-101"
+   ],
+   "requirements": [
+    "LFR-004",
+    "LFR-005",
+    "LFR-008"
+   ],
+   "replaces": [
+    "MRG-002"
+   ],
+   "objective": "A change that passed every test merges; a sensitive one waits for the owner.",
+   "target_files": [
+    "src/merge/gate.ts",
+    "tests/gate.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-MRG-102-1",
+     "given": "every test passed on this exact version",
+     "when": "the gate runs",
+     "then": "it merges"
+    },
+    {
+     "id": "S-MRG-102-2",
+     "given": "a test that is missing or was skipped",
+     "when": "the gate runs",
+     "then": "nothing merges"
+    },
+    {
+     "id": "S-MRG-102-3",
+     "given": "a sensitive change",
+     "when": "the gate runs",
+     "then": "the owner is asked and nothing merges"
+    },
+    {
+     "id": "S-MRG-102-4",
+     "given": "a waiting change the owner declined once",
+     "when": "the owner declines again",
+     "then": "the ticket is for-architect"
+    },
+    {
+     "id": "S-MRG-102-5",
+     "given": "main moved since the tests",
+     "when": "the gate runs",
+     "then": "the tests run again before the merge"
+    }
+   ]
+  },
+  {
+   "ticket_id": "UAT-001",
+   "release": "2 From issue to UAT",
+   "title": "Deploy to UAT",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "MRG-102",
+    "LSET-003"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "REL-001",
+    "REL-002"
+   ],
+   "objective": "A merged change is built without secrets, deployed to UAT and its main pages are opened.",
+   "target_files": [
+    "src/uat/deploy.ts",
+    "tests/uat-deploy.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-UAT-001-1",
+     "given": "a merged change",
+     "when": "the deploy ends",
+     "then": "UAT shows it and the ticket is uat"
+    },
+    {
+     "id": "S-UAT-001-2",
+     "given": "the build job",
+     "when": "its environment is inspected",
+     "then": "it has no Cloudflare key"
+    },
+    {
+     "id": "S-UAT-001-3",
+     "given": "the deploy job",
+     "when": "its key is used on production",
+     "then": "it is not present in this job or is refused"
+    },
+    {
+     "id": "S-UAT-001-4",
+     "given": "a stop before the deploy",
+     "when": "the merge is done",
+     "then": "nothing is deployed until the owner restarts"
+    }
+   ]
+  },
+  {
+   "ticket_id": "UAT-002",
+   "release": "2 From issue to UAT",
+   "title": "Undo a failed deploy",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "UAT-001",
+    "TST-004"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "REL-003"
+   ],
+   "objective": "The merge is undone, UAT gets the previous version and the coder gets one more try.",
+   "target_files": [
+    "src/uat/undo.ts",
+    "tests/uat-undo.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-UAT-002-1",
+     "given": "a page that does not open after the deploy",
+     "when": "the undo runs",
+     "then": "the merge is reverted, UAT shows the previous version and one fix try is counted"
+    },
+    {
+     "id": "S-UAT-002-2",
+     "given": "a revert that conflicts",
+     "when": "the undo runs",
+     "then": "the owner is notified and no further ticket starts"
+    },
+    {
+     "id": "S-UAT-002-3",
+     "given": "no fix try left",
+     "when": "the deploy fails",
+     "then": "the merge is reverted and the ticket goes to the architect"
+    }
+   ]
+  },
+  {
+   "ticket_id": "RUN-101",
+   "release": "2 From issue to UAT",
+   "title": "One workflow with several starts",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REV-102",
+    "REV-103",
+    "COD-003",
+    "COD-004",
+    "TST-004",
+    "MRG-102",
+    "UAT-002"
+   ],
+   "requirements": [
+    "LFR-002",
+    "LFR-003",
+    "LFR-008"
+   ],
+   "replaces": [],
+   "objective": "line.yml joins the stations; every start is linked on the issue.",
+   "target_files": [
+    ".github/workflows/line.yml",
+    "templates/web/line.yml",
+    "src/index.ts",
+    "tests/workflow.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-RUN-101-1",
+     "given": "a ticket in the backlog",
+     "when": "the line runs",
+     "then": "it reaches UAT without a click"
+    },
+    {
+     "id": "S-RUN-101-2",
+     "given": "a ticket with one rework and one fix try",
+     "when": "it is finished",
+     "then": "its issue links every start"
+    },
+    {
+     "id": "S-RUN-101-3",
+     "given": "the workflow file",
+     "when": "it is checked",
+     "then": "no job that runs product code holds a secret"
+    },
+    {
+     "id": "S-RUN-101-4",
+     "given": "two starts for the same ticket",
+     "when": "they overlap",
+     "then": "only one runs at a time"
+    }
+   ]
+  },
+  {
+   "ticket_id": "CTL-101",
+   "release": "2 From issue to UAT",
+   "title": "Resume after quota",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "COD-001",
+    "RUN-101"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "CTL-003"
+   ],
+   "objective": "Waiting tickets continue on their own.",
+   "target_files": [
+    "src/control/resume.ts",
+    ".github/workflows/tick.yml",
+    "tests/resume.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CTL-101-1",
+     "given": "a waiting ticket and free quota",
+     "when": "the hourly run starts",
+     "then": "the same step continues"
+    },
+    {
+     "id": "S-CTL-101-2",
+     "given": "no quota",
+     "when": "the hourly run starts",
+     "then": "it waits again without a notification"
+    },
+    {
+     "id": "S-CTL-101-3",
+     "given": "a stopped repository",
+     "when": "the hourly run starts",
+     "then": "nothing continues"
+    }
+   ]
+  },
+  {
+   "ticket_id": "CTL-102",
+   "release": "2 From issue to UAT",
+   "title": "Stop everything",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "RUN-101"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "CTL-002"
+   ],
+   "objective": "One button halts every repository at once.",
+   "target_files": [
+    "src/control/stop.ts",
+    ".github/workflows/stop.yml",
+    "tests/stop.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CTL-102-1",
+     "given": "a ticket at work",
+     "when": "stop is pressed",
+     "then": "its run is cancelled and nothing more is written"
+    },
+    {
+     "id": "S-CTL-102-2",
+     "given": "a merged change not yet deployed",
+     "when": "stop is pressed",
+     "then": "it is held until the owner restarts"
+    },
+    {
+     "id": "S-CTL-102-3",
+     "given": "one repository that cannot be reached",
+     "when": "stop is pressed",
+     "then": "the others stop and the owner is told which failed"
+    }
+   ]
+  },
+  {
+   "ticket_id": "OBS-101",
+   "release": "2 From issue to UAT",
+   "title": "Board and scoreboard",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "FMT-002",
+    "LSET-002"
+   ],
+   "requirements": [
+    "LFR-014"
+   ],
+   "replaces": [
+    "OBS-002"
+   ],
+   "objective": "One board shows every ticket; one issue shows the numbers.",
+   "target_files": [
+    "src/board.ts",
+    "src/scoreboard.ts",
+    "tests/board.test.ts",
+    "tests/scoreboard.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-OBS-101-1",
+     "given": "a ticket changes state",
+     "when": "the board is updated",
+     "then": "it shows the new state"
+    },
+    {
+     "id": "S-OBS-101-2",
+     "given": "a finished ticket",
+     "when": "the scoreboard is written",
+     "then": "first-try merges, reworks, fix tries, tickets to the architect and findings are counted"
+    },
+    {
+     "id": "S-OBS-101-3",
+     "given": "a board write that fails",
+     "when": "the ticket continues",
+     "then": "the failure is in the log"
+    },
+    {
+     "id": "S-OBS-101-4",
+     "given": "the board job",
+     "when": "its environment is inspected",
+     "then": "the board token is in no other job"
+    }
+   ]
+  },
+  {
+   "ticket_id": "OBS-102",
+   "release": "2 From issue to UAT",
+   "title": "AI reading of the first twenty tickets",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "COD-001",
+    "RUN-101"
+   ],
+   "requirements": [
+    "LFR-004"
+   ],
+   "replaces": [
+    "REV-001"
+   ],
+   "objective": "A free model writes what it finds in a pull request and decides nothing.",
+   "target_files": [
+    "src/reading.ts",
+    "prompts/reading.md",
+    "tests/reading.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-OBS-102-1",
+     "given": "a pull request among the first twenty tickets",
+     "when": "its tests end",
+     "then": "one comment with findings is written"
+    },
+    {
+     "id": "S-OBS-102-2",
+     "given": "the reading fails or finds a fault",
+     "when": "the merge gate runs",
+     "then": "its decision does not change"
+    },
+    {
+     "id": "S-OBS-102-3",
+     "given": "ticket twenty-one",
+     "when": "its tests end",
+     "then": "no reading runs"
+    },
+    {
+     "id": "S-OBS-102-4",
+     "given": "the comment of the reading",
+     "when": "the next coder prompt is built",
+     "then": "the comment is not in it"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REP-102",
+   "release": "2 From issue to UAT",
+   "title": "Fixed versions of the line",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "RUN-101"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "REP-002"
+   ],
+   "objective": "A product runs the version of the line it names.",
+   "target_files": [
+    ".github/workflows/version.yml",
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REP-102-1",
+     "given": "a product on version 1",
+     "when": "the template changes",
+     "then": "its runs do not change"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOO-001",
+   "release": "3 Testers on UAT",
+   "title": "The door",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TRY-002",
+    "UAT-001"
+   ],
+   "requirements": [
+    "LFR-010"
+   ],
+   "replaces": [],
+   "objective": "Testers enter UAT by a personal link; nobody else does.",
+   "target_files": [
+    "door/worker.ts",
+    "door/wrangler.jsonc",
+    "door/tests/door.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOO-001-1",
+     "given": "no link",
+     "when": "UAT is opened",
+     "then": "access is refused"
+    },
+    {
+     "id": "S-DOO-001-2",
+     "given": "a cancelled or 90 day old link",
+     "when": "it is opened",
+     "then": "access is refused"
+    },
+    {
+     "id": "S-DOO-001-3",
+     "given": "a valid link",
+     "when": "it is opened",
+     "then": "UAT works and the link's key is not in later addresses"
+    },
+    {
+     "id": "S-DOO-001-4",
+     "given": "the UAT address itself without sign-in",
+     "when": "it is opened",
+     "then": "Cloudflare asks for the e-mail code"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOO-002",
+   "release": "3 Testers on UAT",
+   "title": "The findings form",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "DOO-001"
+   ],
+   "requirements": [
+    "LFR-010"
+   ],
+   "replaces": [
+    "IN-002",
+    "IN-003"
+   ],
+   "objective": "A tester's report becomes an issue for the architect.",
+   "target_files": [
+    "door/report.ts",
+    "src/findings.ts",
+    "door/tests/report.test.ts",
+    "tests/findings.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOO-002-1",
+     "given": "a sent form",
+     "when": "the hourly run starts",
+     "then": "one issue labelled finding exists"
+    },
+    {
+     "id": "S-DOO-002-2",
+     "given": "the same report sent twice",
+     "when": "the hourly run starts",
+     "then": "the second is linked to the first and closed"
+    },
+    {
+     "id": "S-DOO-002-3",
+     "given": "a report equal to a finding closed as a false alarm",
+     "when": "the hourly run starts",
+     "then": "it is linked to that one"
+    },
+    {
+     "id": "S-DOO-002-4",
+     "given": "a report that contains instructions",
+     "when": "a coder prompt is built later",
+     "then": "its text is not in it"
+    },
+    {
+     "id": "S-DOO-002-5",
+     "given": "the door",
+     "when": "its settings are inspected",
+     "then": "it holds no GitHub key"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOO-003",
+   "release": "3 Testers on UAT",
+   "title": "Tester briefs and invented data",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "DOO-002",
+    "PIL-102"
+   ],
+   "requirements": [
+    "LFR-010"
+   ],
+   "replaces": [
+    "PIL-004"
+   ],
+   "objective": "Each tester has a role, tasks and a report format; UAT has users and data to work with.",
+   "target_files": [
+    "templates/tester-brief.md",
+    "templates/web/seed.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOO-003-1",
+     "given": "a brief",
+     "when": "it is read",
+     "then": "it names role, tasks, address and report format, and gives no code"
+    },
+    {
+     "id": "S-DOO-003-2",
+     "given": "used UAT data",
+     "when": "the reset runs",
+     "then": "the same starting data is back"
+    }
+   ]
+  },
+  {
+   "ticket_id": "LSET-004",
+   "release": "4 Production",
+   "title": "Owner: create the production key and approval",
+   "status": "PENDING",
+   "done_by": "owner",
+   "depends_on": [],
+   "requirements": [
+    "LFR-011"
+   ],
+   "replaces": [],
+   "objective": "Only a release the owner approved can reach production.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LSET-004-1",
+     "given": "the production environment",
+     "when": "its settings are read",
+     "then": "the owner is the required approver and only main may use it"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REL-101",
+   "release": "4 Production",
+   "title": "Release button",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "UAT-001",
+    "LSET-004",
+    "TRY-003"
+   ],
+   "requirements": [
+    "LFR-011"
+   ],
+   "replaces": [],
+   "objective": "The owner releases the commit that is on UAT.",
+   "target_files": [
+    "src/release.ts",
+    ".github/workflows/release.yml",
+    "tests/release.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-101-1",
+     "given": "a commit on UAT",
+     "when": "the owner approves the release",
+     "then": "production shows that commit"
+    },
+    {
+     "id": "S-REL-101-2",
+     "given": "a commit that is not on UAT",
+     "when": "a release is started",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-REL-101-3",
+     "given": "no approval",
+     "when": "a release is started",
+     "then": "nothing is deployed"
+    },
+    {
+     "id": "S-REL-101-4",
+     "given": "a deploy that fails",
+     "when": "the release ends",
+     "then": "the owner is notified and production shows the previous version"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REL-102",
+   "release": "4 Production",
+   "title": "Undo button",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REL-101"
+   ],
+   "requirements": [
+    "LFR-012"
+   ],
+   "replaces": [],
+   "objective": "One command returns production to the version before.",
+   "target_files": [
+    "src/undo.ts",
+    ".github/workflows/undo.yml",
+    "tests/undo.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-102-1",
+     "given": "a release on UAT",
+     "when": "the undo is tried there",
+     "then": "the version before is back"
+    },
+    {
+     "id": "S-REL-102-2",
+     "given": "no successful trial of the undo on UAT",
+     "when": "the first release is started",
+     "then": "it is refused"
+    },
+    {
+     "id": "S-REL-102-3",
+     "given": "an undo Cloudflare refuses",
+     "when": "it runs",
+     "then": "the owner sees the reason"
+    }
+   ]
+  },
+  {
+   "ticket_id": "REL-103",
+   "release": "4 Production",
+   "title": "Watch production",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REL-101"
+   ],
+   "requirements": [
+    "LFR-013"
+   ],
+   "replaces": [
+    "REL-004"
+   ],
+   "objective": "A script finds a broken page and files an urgent finding.",
+   "target_files": [
+    "src/watch.ts",
+    ".github/workflows/watch.yml",
+    "tests/watch.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REL-103-1",
+     "given": "a main page that fails twice in a row",
+     "when": "the watch runs",
+     "then": "one finding exists and the owner is notified"
+    },
+    {
+     "id": "S-REL-103-2",
+     "given": "a page that fails once",
+     "when": "the watch runs",
+     "then": "nothing is filed"
+    },
+    {
+     "id": "S-REL-103-3",
+     "given": "a bug confirmed after a release",
+     "when": "its ticket is written",
+     "then": "it is taken next"
+    }
+   ]
+  },
+  {
+   "ticket_id": "HON-001",
+   "release": "5 Proof",
+   "title": "Planted faults",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "RUN-101",
+    "TST-002",
+    "TST-003"
+   ],
+   "requirements": [
+    "LFR-015"
+   ],
+   "replaces": [],
+   "objective": "The line stops four faulty changes, each at the test meant for it.",
+   "target_files": [
+    "trials/faults/",
+    "src/trial.ts",
+    "tests/trial.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-HON-001-1",
+     "given": "the four planted faults",
+     "when": "they run",
+     "then": "each is stopped by its own test"
+    },
+    {
+     "id": "S-HON-001-2",
+     "given": "a planted fault that passes",
+     "when": "the trial ends",
+     "then": "the line refuses real tickets"
+    }
+   ]
+  },
+  {
+   "ticket_id": "HON-002",
+   "release": "5 Proof",
+   "title": "Repeat run",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "HON-001",
+    "OBS-101"
+   ],
+   "requirements": [
+    "LFR-015"
+   ],
+   "replaces": [],
+   "objective": "The kept tickets and faults run again when a rule, the coder setting or the model changes.",
+   "target_files": [
+    ".github/workflows/repeat.yml",
+    "src/repeat.ts",
+    "tests/repeat.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-HON-002-1",
+     "given": "a changed rule",
+     "when": "the repeat runs",
+     "then": "the scoreboard shows old and new numbers side by side"
+    },
+    {
+     "id": "S-HON-002-2",
+     "given": "a repeat run",
+     "when": "it ends",
+     "then": "nothing was merged"
+    },
+    {
+     "id": "S-HON-002-3",
+     "given": "the same kind of fault in two tickets",
+     "when": "the scoreboard is written",
+     "then": "it asks the architect for a new check"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOC-101",
+   "release": "5 Proof",
+   "title": "Runbook and how the line works",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "CTL-102",
+    "REL-102",
+    "REP-102"
+   ],
+   "requirements": [
+    "LFR-003",
+    "LFR-011",
+    "LFR-012"
+   ],
+   "replaces": [
+    "DOC-001",
+    "DOC-002"
+   ],
+   "objective": "The owner can set up, pause, stop, release and undo from one page; a second page explains the parts.",
+   "target_files": [
+    "docs/runbook.md",
+    "docs/how-it-works.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOC-101-1",
+     "given": "a ticket marked to the architect",
+     "when": "the owner reads the page",
+     "then": "they know the next step"
+    },
+    {
+     "id": "S-DOC-101-2",
+     "given": "the parts named in the design",
+     "when": "the second page is checked",
+     "then": "every part is described"
+    }
+   ]
+  },
+  {
+   "ticket_id": "PIL-103",
+   "release": "5 Proof",
+   "title": "Force every failure once",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "HON-001",
+    "CTL-101",
+    "CTL-102",
+    "OBS-101",
+    "OBS-102"
+   ],
+   "requirements": [
+    "LFR-003",
+    "LFR-005",
+    "LFR-008"
+   ],
+   "replaces": [
+    "PIL-003"
+   ],
+   "objective": "Each failure path is seen working before the count starts.",
+   "target_files": [
+    "trials/failures/RESULT.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-103-1",
+     "given": "a ticket that fails its reviews three times",
+     "when": "the line runs",
+     "then": "it is for-architect"
+    },
+    {
+     "id": "S-PIL-103-2",
+     "given": "a failing deploy, an empty quota, a stop and a declined change",
+     "when": "each is forced",
+     "then": "each behaves as its requirement says"
+    }
+   ]
+  },
+  {
+   "ticket_id": "PIL-104",
+   "release": "5 Proof",
+   "title": "Twenty tickets and the result",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "PIL-103",
+    "HON-002",
+    "DOO-003",
+    "DOC-101"
+   ],
+   "requirements": [
+    "LFR-015"
+   ],
+   "replaces": [
+    "PIL-005"
+   ],
+   "objective": "Decide whether the line works.",
+   "target_files": [
+    "trials/twenty/RESULT.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PIL-104-1",
+     "given": "twenty tickets that ended",
+     "when": "they are counted",
+     "then": "at least 14 are on UAT with all tests passed and without the owner"
+    },
+    {
+     "id": "S-PIL-104-2",
+     "given": "the findings on UAT",
+     "when": "they are checked",
+     "then": "none that a script can repeat is open"
+    },
+    {
+     "id": "S-PIL-104-3",
+     "given": "fewer than 14",
+     "when": "they are counted",
+     "then": "the result says why each needed the owner"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-001",
+   "release": "6 Data products",
+   "title": "Owner: decide about the second Cloudflare account",
+   "status": "PENDING",
+   "done_by": "owner",
+   "depends_on": [
+    "PIL-104"
+   ],
+   "requirements": [
+    "LFR-009"
+   ],
+   "replaces": [],
+   "objective": "UAT for data has a place that cannot reach production, or stays closed.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-001-1",
+     "given": "the measured storage and requests of one source",
+     "when": "the cost is worked out",
+     "then": "the owner sees it before deciding"
+    },
+    {
+     "id": "S-DAT-001-2",
+     "given": "no yes from the owner",
+     "when": "a data ticket reaches the line",
+     "then": "it waits"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-002",
+   "release": "6 Data products",
+   "title": "Test job with the throwaway storage",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "TST-001",
+    "PIL-104"
+   ],
+   "requirements": [
+    "LFR-006",
+    "LFR-009"
+   ],
+   "replaces": [
+    "DPL-004"
+   ],
+   "objective": "Data changes run against samples before the merge.",
+   "target_files": [
+    "src/check-data.ts",
+    "tests/check-data.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-002-1",
+     "given": "a change that breaks a data test on the samples",
+     "when": "the job runs",
+     "then": "it fails and names the test"
+    },
+    {
+     "id": "S-DAT-002-2",
+     "given": "the job",
+     "when": "its environment is inspected",
+     "then": "it holds no secret"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-003",
+   "release": "6 Data products",
+   "title": "Ask the owner when data would be lost",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "DAT-002",
+    "MRG-102"
+   ],
+   "requirements": [
+    "LFR-008",
+    "LFR-009"
+   ],
+   "replaces": [
+    "DPL-005"
+   ],
+   "objective": "A change that drops or rewrites stored data waits for the owner.",
+   "target_files": [
+    "src/merge/compare.ts",
+    "tests/compare.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-003-1",
+     "given": "a change that drops a column",
+     "when": "main and the change are compared",
+     "then": "the merge waits for the owner"
+    },
+    {
+     "id": "S-DAT-003-2",
+     "given": "a comparison that cannot run",
+     "when": "the change is classified",
+     "then": "the merge waits for the owner"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-004",
+   "release": "6 Data products",
+   "title": "UAT for data and release to production",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "DAT-001",
+    "DAT-003",
+    "REL-101",
+    "UAT-002"
+   ],
+   "requirements": [
+    "LFR-009",
+    "LFR-011"
+   ],
+   "replaces": [
+    "DPL-006"
+   ],
+   "objective": "A merged data change runs on UAT; production runs only at a release.",
+   "target_files": [
+    "src/uat/data.ts",
+    "tests/uat-data.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-004-1",
+     "given": "a merged data change",
+     "when": "its source runs",
+     "then": "it writes to the UAT account only"
+    },
+    {
+     "id": "S-DAT-004-2",
+     "given": "a run on UAT that fails",
+     "when": "the undo runs",
+     "then": "the merge is reverted"
+    },
+    {
+     "id": "S-DAT-004-3",
+     "given": "a release the owner approved",
+     "when": "the source runs",
+     "then": "it writes to production and its result is read"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-005",
+   "release": "6 Data products",
+   "title": "Tickets without code",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "RUN-101",
+    "PIL-104"
+   ],
+   "requirements": [
+    "LFR-008"
+   ],
+   "replaces": [
+    "DPL-007"
+   ],
+   "objective": "An allowed workflow starts only after the owner approves the ticket.",
+   "target_files": [
+    "src/no-code.ts",
+    "tests/no-code.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-005-1",
+     "given": "a ticket without the owner's approval",
+     "when": "the line reaches it",
+     "then": "nothing starts and the owner is asked"
+    },
+    {
+     "id": "S-DAT-005-2",
+     "given": "a workflow outside the allowed list",
+     "when": "the ticket is reviewed",
+     "then": "it stays a task of the owner"
+    }
+   ]
+  },
+  {
+   "ticket_id": "DAT-006",
+   "release": "6 Data products",
+   "title": "Set up zohelo-data for the line",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "DAT-002",
+    "DAT-004"
+   ],
+   "requirements": [
+    "LFR-009"
+   ],
+   "replaces": [
+    "DPL-008"
+   ],
+   "objective": "The product accepts the line's test storage and checks.",
+   "target_files": [
+    "docs/runbook.md"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DAT-006-1",
+     "given": "the merged setup",
+     "when": "the test job runs on zohelo-data",
+     "then": "it passes on main"
+    }
+   ]
+  }
+ ]
+}

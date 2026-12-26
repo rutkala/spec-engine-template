@@ -1,9 +1,9 @@
 {
   "change_id": "line-lifecycle",
-  "current_gate": "PLAN",
-  "code_generation_allowed": false,
+  "current_gate": "IMPLEMENT",
+  "code_generation_allowed": true,
   "unresolved_items_count": 0,
   "specify_approved": "2026-12-26",
-  "plan_approved": null,
-  "tasks_approved": null
+  "plan_approved": "2026-12-26",
+  "tasks_approved": "2026-12-26"
 }

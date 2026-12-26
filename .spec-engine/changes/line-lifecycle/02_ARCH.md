@@ -1,6 +1,6 @@
 # Assembly line aligned with the lifecycle: architecture (change to `../assembly-line/02_ARCH.md` and `../data-platform/02_ARCH.md`)
 
-Gate 2 (PLAN), waits for the owner's approval. Requirements: `01_SRS.md`. What those two documents say stays unless named here.
+Gate 2 (PLAN), approved by the owner 2026-12-26. Requirements: `01_SRS.md`. What those two documents say stays unless named here.
 All decisions are the architect's (**L-n**), with the reason beside them. **[try]** = not proven; section 10 says how it is tried and what happens if it fails.
 
 ## 1. Weak points of this design
@@ -29,7 +29,7 @@ flowchart TB
 ```
 
 ## 3. One workflow, several starts (L-1)
-Each product has one file, `.github/workflows/line.yml`, which calls one shared workflow of the template at a pinned version. It replaces the planned `build-ticket`, `check`, `merge` and `release` workflows. `tick`, `import`, `intake`, `pause` and `resume` stay.
+Each product has one file, `.github/workflows/line.yml`, which calls one shared workflow of the template at a pinned version. It replaces the planned `build-ticket`, `check` and `merge` workflows. `tick`, `import`, `intake`, `pause` and `resume` stay. Separate files, not starts of this one: `release`, `undo`, `stop` and `repeat` start by the owner's button, `watch` by an hourly schedule.
 
 | Start | Trigger | Jobs, in order | Secrets |
 | :--- | :--- | :--- | :--- |
