@@ -12,7 +12,7 @@
    "ticket_id": "LSET-001",
    "release": "0 Trials",
    "title": "Owner: create the Gemini API key",
-   "status": "PENDING",
+   "status": "DONE",
    "done_by": "owner",
    "depends_on": [],
    "requirements": [
@@ -43,7 +43,7 @@
    "ticket_id": "TRY-001",
    "release": "0 Trials",
    "title": "Try both coders on one small ticket",
-   "status": "PENDING",
+   "status": "DONE",
    "done_by": "architect",
    "depends_on": [
     "LSET-001"

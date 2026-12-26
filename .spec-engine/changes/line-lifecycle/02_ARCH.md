@@ -4,7 +4,7 @@ Gate 2 (PLAN), approved by the owner 2026-12-26. Requirements: `01_SRS.md`. What
 All decisions are the architect's (**L-n**), with the reason beside them. **[try]** = not proven; section 10 says how it is tried and what happens if it fails.
 
 ## 1. Weak points of this design
-- Five things are untried: the Antigravity coder, the free quota per ticket, testers entering UAT, their findings form, and one workflow with several starts on a real repository.
+- Untried: the free quota over a full day of tickets, testers entering UAT, their findings form, and one workflow with several starts on a real repository.
 - The size limits for a ticket (L-5) are starting values, not measurements.
 - The reviews compare a ticket with files the architect writes. A mistake in those files passes every review.
 - UAT for data needs a second Cloudflare account and possibly money. Data tickets wait for the owner on that.
@@ -62,7 +62,7 @@ Each product has one file, `.github/workflows/line.yml`, which calls one shared 
 ## 5. The coder (LFR-005, LFR-007)
 **L-7. The coder is a setting with one contract:** in go the ticket, the files under `Files to change` and `Read`, the product's context page, the code rules, the scenario checks to satisfy and the last failure; out come whole files, or "cannot be done" with a reason. Two coders keep this contract:
 
-| | Antigravity agent (first to try, the owner's wish) **[try]** | Own script, one request (approved 22 Dec, fallback) |
+| | Antigravity agent (the owner's wish; passed its first trial on 26 Dec, `trials/coder/RESULT.md`) | Own script, one request (approved 22 Dec, fallback) |
 | :--- | :--- | :--- |
 | How | Gemini API, agent `antigravity-preview-09-2026`. Files go in inline (1 MB each, 2 MB together); changed files are read back from its environment | Plain Gemini model, whole files back |
 | Runs tests itself | Yes, in Google's sandbox | No |
@@ -71,7 +71,7 @@ Each product has one file, `.github/workflows/line.yml`, which calls one shared 
 
 Read 26 Dec from saved copies of [the agent](https://ai.google.dev/gemini-api/docs/antigravity-agent), [agents](https://ai.google.dev/gemini-api/docs/agents) and [environments](https://ai.google.dev/gemini-api/docs/agent-environment) pages. With the network off, the agent cannot install packages, so it may only be able to run part of the tests; the line's own tests decide in any case.
 
-**L-8. Choice by measurement.** Both coders get the same first ticket and the next two. The one with more tickets passing at the first try wins; on a tie, the one that uses less quota. If Antigravity cannot be locked down as above, it is not used.
+**L-8. Choice by measurement.** Both coders get the same first ticket and the next two. No model is named for the Antigravity agent, because naming one stopped it from starting. The one with more tickets passing at the first try wins; on a tie, the one that uses less quota. If Antigravity cannot be locked down as above, it is not used.
 
 **L-9. Code rules** (absorbs the proposal in template pull request 11). Each product type gets a template with the rules already switched on:
 
