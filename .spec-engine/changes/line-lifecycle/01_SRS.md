@@ -34,6 +34,7 @@ The architect writes every ticket, and before a release starts checks its ticket
 - The scripts of LFR-002 run over every ticket. Two parts wait for the line, because they need merged code: that the tickets it waits for are merged, and that its checks fail on the current code. A file that does not exist yet passes when a ticket it waits for creates it.
 - One AI session that did not write the tickets reads backlog and specification once and writes notes on tickets that ask for the wrong thing, contradict each other or can be read in two ways. It accepts and rejects nothing (P).
 - The backlog goes to the owner only when no script fails and the architect answered every note.
+- A ticket written or corrected later (a repeatable finding, a production bug, a ticket back from the architect) passes the same scripts against the backlog before it enters the line, without the AI reading. The owner approves it only when it changes the approved specification or design, or is on the list of changes that wait for the owner (P).
 
 On the line the three reviews stay, as a recheck by the same scripts. LFR-004 is unchanged: it is about pull requests.
 

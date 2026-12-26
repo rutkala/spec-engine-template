@@ -45,6 +45,7 @@ Everything made here is a document or a throwaway trial, never the product. Alwa
    - By script, over the whole backlog: the formal and architectural reviews, and every part of the technical review that needs no merged code. A script also traces every feature to its source.
    - Then (architect's proposal) one AI session that did not write the issues reads the backlog and the specification once. It looks for what a script cannot see: an issue that asks for the wrong thing, contradicts another one or can be read in two ways. It only writes notes; the architect answers each one.
    - The architect corrects the issues here. The backlog goes to the owner only when no script fails and no note is unanswered.
+   - Issues written or corrected later (a UAT finding, a production bug, an issue back from "to architect") pass the same scripts before they enter the line, without the AI reading. The owner approves them only when they change the approved specification or design, or are on the list of changes that wait for the owner (architect's proposal).
 
 A trial answers one design question. Its code is thrown away, no issue lists a trial file, and it never touches production storage.
 
