@@ -1,0 +1,23 @@
+not ok 2 - S-T-1-2 takes 10% off from 100.00 and rounds half up
+  ---
+  type: 'test'
+  location: './checks/T-1/basket.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '90.04' !== '90.05'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '90.05'
+  actual: '90.04'
+  operator: 'strictEqual'
+  stack: |-
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...

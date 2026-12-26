@@ -4,7 +4,8 @@ Gate 2 (PLAN), approved by the owner 2026-12-26. Requirements: `01_SRS.md`. What
 All decisions are the architect's (**L-n**), with the reason beside them. **[try]** = not proven; section 10 says how it is tried and what happens if it fails.
 
 ## 1. Weak points of this design
-- Five things are untried: the Antigravity coder, the free quota per ticket, testers entering UAT, their findings form, and one workflow with several starts on a real repository.
+- Untried: the free quota over a full day of tickets, testers entering UAT, their findings form, and one workflow with several starts on a real repository.
+- The coder levels rest on one small ticket. Real tickets are larger, and the numbers will move.
 - The size limits for a ticket (L-5) are starting values, not measurements.
 - The reviews compare a ticket with files the architect writes. A mistake in those files passes every review.
 - UAT for data needs a second Cloudflare account and possibly money. Data tickets wait for the owner on that.
@@ -12,13 +13,19 @@ All decisions are the architect's (**L-n**), with the reason beside them. **[try
 ## 2. The line in one picture
 ```mermaid
 flowchart TB
-  I[Issue from the backlog] --> F[Formal review]
-  F --> T[Technical review] --> A[Architectural review]
+  B[Whole backlog] --> BR[Same reviews by script, then one AI reading]
+  BR -->|faults| AR[Architect corrects] --> BR
+  BR -->|clean| OK[Owner approves the backlog] --> I
+  I[Issue from the backlog] --> F[Formal recheck]
+  F --> T[Technical recheck] --> A[Architectural recheck]
   F & T & A -->|fails| R[Rework by the lower model, at most 2] --> F
   R -->|third failure| X[To architect]
   A --> C[Coder] --> P[Pull request] --> K[Tests by script]
-  K -->|fails, at most 3 tries| C
-  K -->|still fails| X
+  K -->|fails: script 3 tries, Antigravity 2| C
+  K -->|still fails| CL[Claude]
+  CL -->|issue was wrong, corrected| F
+  CL -->|issue is hard, coded| P
+  CL -->|fails too| O
   K --> G{Waits for the owner?}
   G -->|no| M[Merge] --> U[Deploy to UAT]
   G -->|yes| O[Owner] -->|approves| M
@@ -45,9 +52,13 @@ Each product has one file, `.github/workflows/line.yml`, which calls one shared 
 ## 4. Reviews by script (LFR-002, LFR-003)
 **L-2. The approved design is also machine-readable.** Gate 2 of every product ends with `.assembly/design.json`: its modules (name, folders, which modules it may import), the tools and packages allowed, the names of keys, the tables and data formats. The architectural review compares the ticket with it. Reason: a script cannot compare a ticket with prose.
 
-**L-3. The ticket format gains three sections:** `Module` (one name from `design.json`), `Uses` (tables, tools, packages, keys) and `Read` (existing files the coder needs to see). `Blocked by` now means merged, not released.
+**L-3. The ticket format gains three sections:** `Module` (one name from `design.json`), `Uses` (tables, tools, packages, keys) and `Read` (existing files the coder needs to see). Every scenario also gets an `Example`: exact input and exact result. The formal review refuses a scenario without one, and the technical review looks for its result in the scenario's check. `Blocked by` now means merged, not released.
 
 **L-4. Scenario checks are written before the ticket starts**, in `checks/<ticket id>/`, one test per scenario, named with the scenario id. They use the product only from outside (page, HTTP, command, produced file), never its inner code. The technical review runs them on the main branch. Each must run and fail on its assertion; a check that crashes, is skipped or passes already fails the review and goes to the architect at once, because a rework may not touch checks. Checks of tickets not yet merged run nowhere else.
+
+**L-18. The reviews run twice, with the same scripts (LFR-017).** First over the whole backlog at the end of design, by one command; then on each ticket when it enters the line. Reason for the first: a fault found there is corrected once by the architect who still knows the design, and costs no rework and no coder tries. Reason for the second: merged tickets change the code. The second costs no tokens.
+- **Scenario checks are written per release, not for the whole backlog before approval.** The owner may still change the backlog, and early checks would be written twice. So the backlog review looks at the examples and the line looks at the checks.
+- **The AI reading** gets the specification, the backlog and the design, not the conversation that made them. Every note names the ticket and quotes the words. Reason: the trial ticket passed every rule we had and could still be read in two ways (`trials/coder/RESULT.md`). Not tried yet; the first product shows whether its notes are worth their tokens.
 
 **L-5. Size limit:** at most 5 changed or new files, 6 scenarios, and 60 KB of files for the coder to read. Starting values; the scoreboard shows whether to move them.
 
@@ -60,18 +71,28 @@ Each product has one file, `.github/workflows/line.yml`, which calls one shared 
 | Architectural | `matches` in `src/merge/classify.ts` | files inside the module; `Uses` inside `design.json` |
 
 ## 5. The coder (LFR-005, LFR-007)
-**L-7. The coder is a setting with one contract:** in go the ticket, the files under `Files to change` and `Read`, the product's context page, the code rules, the scenario checks to satisfy and the last failure; out come whole files, or "cannot be done" with a reason. Two coders keep this contract:
+**L-7. One contract for every coder:** in go the ticket, the files under `Files to change` and `Read`, the product's context page, the code rules, the scenario checks to satisfy, and after a failure the last answer and the failed checks; out come whole files, or "cannot be done" with a reason. The default environment is a GitHub Actions job. The coder writes files and does nothing else: installing, testing, committing and merging are scripts, which use no tokens.
 
-| | Antigravity agent (first to try, the owner's wish) **[try]** | Own script, one request (approved 22 Dec, fallback) |
-| :--- | :--- | :--- |
-| How | Gemini API, agent `antigravity-preview-09-2026`. Files go in inline (1 MB each, 2 MB together); changed files are read back from its environment | Plain Gemini model, whole files back |
-| Runs tests itself | Yes, in Google's sandbox | No |
-| Limits | Free tier exists without published numbers; the owner's table shows 100 requests a day and 100,000 tokens a minute. Google says one run typically uses 100,000 to 3 million tokens | The owner's table: 20 a day (Flash class) or 500 a day (Flash-Lite) |
-| Locked down | Only the code tool switched on, network off, a token cap and a time limit per run, no key of ours inside | Holds only the model key |
+**L-8. Three levels (LFR-016), measured on one small ticket** (`trials/coder/RESULT.md`):
 
-Read 26 Dec from saved copies of [the agent](https://ai.google.dev/gemini-api/docs/antigravity-agent), [agents](https://ai.google.dev/gemini-api/docs/agents) and [environments](https://ai.google.dev/gemini-api/docs/agent-environment) pages. With the network off, the agent cannot install packages, so it may only be able to run part of the tests; the line's own tests decide in any case.
+| | 1. Our script | 2. Antigravity agent | 3. Claude |
+| :--- | :--- | :--- | :--- |
+| How | One Gemini request per try, whole files back | Agent `antigravity-preview-09-2026`; files go in inline, changed files are read back | A Claude session of the owner's subscription, on the ticket's branch |
+| Model | Tries 1 and 2: `gemini-3.5-flash-lite`. Try 3: `gemini-3.8-flash`, thinking low | Default; naming `gemini-3.8-flash` stopped it from starting | Chosen by the architect |
+| Runs the checks itself | No | Yes, in Google's sandbox | Yes |
+| Tokens measured | about 1,500 a first try, 2,250 a repair | 47,448 and 140,950 | not measured |
+| Free limits, from the owner's table | 500 requests a day (Flash-Lite), 20 (Flash) | 100 requests a day, 100,000 tokens a minute | the subscription |
+| Locked down | Holds only the model key | Only the code tool, network off, token cap, time limit, no key of ours | May change only the ticket's files; same tests and merge gate |
 
-**L-8. Choice by measurement.** Both coders get the same first ticket and the next two. The one with more tickets passing at the first try wins; on a tie, the one that uses less quota. If Antigravity cannot be locked down as above, it is not used.
+- **Why try 3 changes the model:** the cheap model repeated its own mistake in 10 of 10 repairs when the ticket was unclear. The stronger one repaired it in 2 of 2.
+- **Why every scenario needs an example:** with an example of the exact result in the ticket, the same cheap model repaired the same mistake in 9 of 10.
+- **Why thinking is low:** in single runs the stronger model used 5,175 to 11,819 tokens at its default and about 1,550 at low, and passed. Its paid price doubles on 1 January 2027 ([prices](https://ai.google.dev/gemini-api/docs/pricing)).
+- **Why no ticket starts at level 2:** all three tries of level 1 cost about 6,000 tokens, one Antigravity run at least 47,000. Guessing which ticket is hard saves nothing until the scoreboard shows otherwise.
+- **A busy model** (error 503, seen in 4 of 22 requests of one run) is asked again after a wait. It uses no try and no tokens.
+- **Level 3 [try]** starts by hand at first: the ticket is marked `for-architect` and Claude is started on it. No schedule looks for such tickets, because an empty look also uses the subscription. How to start it without a person is decided after the first real case.
+- **Weak point:** at level 3 Claude wrote the checks and may write the code. So the checks may not change in that pull request; a wrong check goes back through the reviews with its ticket.
+
+With the network off, the Antigravity agent cannot install packages, so it may only be able to run part of the tests; the line's own tests decide in any case.
 
 **L-9. Code rules** (absorbs the proposal in template pull request 11). Each product type gets a template with the rules already switched on:
 
@@ -123,7 +144,7 @@ The architect closes a finding with a reason, sends it back to design, or writes
 
 ## 9. State, scoreboard and honesty (LFR-014, LFR-015)
 - **States:** `inbox` (in review) > `ready` > `working` > `merged` > `uat` (closed, counts as finished). Side states: `waiting-owner`, `waiting-quota`, `for-architect`, `ignored`. `hold-architect` joins `for-architect`; `released` becomes a label of the release, not of the ticket.
-- **Counters** gain `reworks`; `rejections` now counts only the owner's declines.
+- **Counters** gain `reworks`, `level`, `tries at this level` and `tokens`; `rejections` now counts only the owner's declines.
 - **Scoreboard:** one issue in the template, rewritten by script after each ticket, with the numbers of LFR-014 per product, model and rule version.
 - **Planted faults,** kept in `trials/`: a change outside the named files; a weakened test; a feature that ignores one scenario; a package with a forbidden licence together with a planted fake key. Each must be stopped by the test that is meant to stop it.
 - **Repeat run:** one button runs the planted faults and the kept tickets on a throwaway branch. It runs when a rule, the coder setting or the model changes. It never merges.
@@ -133,7 +154,7 @@ In this order, each by hand and thrown away. Nothing that depends on a trial is 
 
 | Trial | Passes when | If it fails | Needs from the owner |
 | :--- | :--- | :--- | :--- |
-| 1. Coder | One small ticket comes back as working files from each coder, within the free quota | Antigravity fails: own script. Both fail: the owner is asked about money | A Gemini API key |
+| 1. Coder (done 26 Dec) | One small ticket comes back as working files from each coder, within the free quota | Antigravity fails: own script. Both fail: the owner is asked about money | A Gemini API key |
 | 2. Door and tester | A scheduled tester enters UAT with its computer off, does a task and sends the form | The scripted browser tests stay, a person tests UAT, and the design returns to the owner | One scheduled agent in his Google account |
 | 3. One ticket through every station by hand | It reaches UAT | The failing station is redesigned | GitHub App, Cloudflare keys |
 
@@ -150,6 +171,8 @@ In this order, each by hand and thrown away. Nothing that depends on a trial is 
 | LFR-002, LFR-003 | section 4 |
 | LFR-004, LFR-006 | section 6 |
 | LFR-005 | L-7, section 9 |
+| LFR-016 | L-7, L-8, section 9 |
+| LFR-017 | L-18 |
 | LFR-007 | L-7, L-9 |
 | LFR-008 | L-11, section 3 |
 | LFR-009 | L-14 |

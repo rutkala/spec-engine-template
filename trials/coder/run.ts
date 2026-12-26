@@ -10,13 +10,18 @@ const BASE = process.env['GEMINI_BASE'] ?? 'https://generativelanguage.googleapi
 const KEY = process.env['GEMINI_API_KEY'] ?? '';
 const HERE = import.meta.dirname;
 const TOKEN_CAP = 300_000;
-const MINUTES = 10;
+const MINUTES = 12;
 const POLL_MS = Number(process.env['POLL_MS'] ?? 10_000);
 
 const [coder, model, out] = process.argv.slice(2);
 if (!KEY || !model || !out || (coder !== 'antigravity' && coder !== 'script')) {
   console.error('usage: GEMINI_API_KEY=... node run.ts <antigravity|script> <model> <output folder>');
   process.exit(1);
+}
+
+if (model === 'measure') {
+  await import('./measure.ts');
+  process.exit(0);
 }
 
 const read = (path: string) => readFileSync(join(HERE, path), 'utf8');
@@ -71,7 +76,8 @@ Return the whole content of every file you change or create. Allowed paths: ${al
 async function antigravity(): Promise<{ answer: Answer; raw: Interaction; settings: unknown }> {
   const settings = {
     agent: 'antigravity-preview-09-2026',
-    agent_config: { type: 'antigravity', model, max_total_tokens: TOKEN_CAP },
+    // Naming gemini-3.8-flash leaves the run in_progress for ever (probe of 26 Dec 2026), so `default` names no model.
+    agent_config: { type: 'antigravity', ...(model === 'default' ? {} : { model }), max_total_tokens: TOKEN_CAP },
     tools: [{ type: 'code_execution' }],
     background: true,
   };
@@ -85,13 +91,17 @@ async function antigravity(): Promise<{ answer: Answer; raw: Interaction; settin
   const end = Date.now() + MINUTES * 60_000;
   while (raw.status === 'in_progress') {
     if (Date.now() > end) {
-      await call(`interactions/${raw.id}:cancel`, {});
+      const cancelled = await call(`interactions/${raw.id}/cancel`, {}).then((r) => r.text(), (e: Error) => e.message);
+      writeFileSync(join(out!, 'raw.json'), JSON.stringify({ last: raw, cancelled }, null, 2));
       throw new Error(`cancelled after ${MINUTES} minutes`);
     }
     await new Promise((r) => setTimeout(r, POLL_MS));
     counts.polls++;
     raw = (await (await call(`interactions/${raw.id}`)).json()) as Interaction;
+    const steps = (raw.steps ?? []) as { type?: string }[];
+    console.log(`${Math.round((Date.now() - started) / 1000)}s ${raw.status} steps=${steps.length} last=${steps.at(-1)?.type ?? '-'} tokens=${String(raw.usage?.['total_tokens'] ?? '-')}`);
   }
+  writeFileSync(join(out!, 'raw.json'), JSON.stringify(raw, null, 2));
   if (raw.status !== 'completed') throw new Error(`the run ended as ${raw.status}: ${JSON.stringify(raw).slice(0, 600)}`);
   const fetchFile = async (path: string) => {
     try {
