@@ -76,7 +76,8 @@ Return the whole content of every file you change or create. Allowed paths: ${al
 async function antigravity(): Promise<{ answer: Answer; raw: Interaction; settings: unknown }> {
   const settings = {
     agent: 'antigravity-preview-09-2026',
-    agent_config: { type: 'antigravity', model, max_total_tokens: TOKEN_CAP },
+    // Naming gemini-3.8-flash leaves the run in_progress for ever (probe of 26 Dec 2026), so `default` names no model.
+    agent_config: { type: 'antigravity', ...(model === 'default' ? {} : { model }), max_total_tokens: TOKEN_CAP },
     tools: [{ type: 'code_execution' }],
     background: true,
   };
