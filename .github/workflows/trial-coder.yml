@@ -1,0 +1,54 @@
+# TRY-001, a trial. Started by hand. The key is only in the job that calls the model; the returned code runs in a job without it.
+name: trial-coder
+on:
+  workflow_dispatch:
+    inputs:
+      coder:
+        type: choice
+        options: [antigravity, script]
+        required: true
+      model:
+        description: Model name in the Gemini API
+        default: gemini-3.8-flash
+        required: true
+permissions:
+  contents: read
+concurrency: trial-coder
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node trials/coder/run.ts "$CODER" "$MODEL" result
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CODER: ${{ inputs.coder }}
+          MODEL: ${{ inputs.model }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: result
+  check:
+    needs: code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: result
+          path: result
+      - run: |
+          set -o pipefail
+          node trials/coder/check.ts result | tee -a "$GITHUB_STEP_SUMMARY"
