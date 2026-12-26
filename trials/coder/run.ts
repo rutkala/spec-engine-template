@@ -85,7 +85,7 @@ async function antigravity(): Promise<{ answer: Answer; raw: Interaction; settin
   const end = Date.now() + MINUTES * 60_000;
   while (raw.status === 'in_progress') {
     if (Date.now() > end) {
-      await call(`interactions/${raw.id}:cancel`, {});
+      await call(`interactions/${raw.id}/cancel`, {});
       throw new Error(`cancelled after ${MINUTES} minutes`);
     }
     await new Promise((r) => setTimeout(r, POLL_MS));
