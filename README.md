@@ -15,15 +15,18 @@ Every new idea starts with a product card like this one.
 ## AI layers and handoffs
 | Layer | Role | Tool (current) |
 | :--- | :--- | :--- |
-| 1. Personal guide | First-line support. Answers only with sources; when unsure it checks or asks, never guesses. | Muse (under review) |
-| 2. Ideation | Free-flow, immersive exploration; ends with a summary. | Google AI Mode |
-| 3. Architect | Critique, push-back, product card, spec and plan, prototypes. | Claude |
-| 4. Assembly | Builds `ASSEMBLY_LINE` products from approved specs: scripts first, cheap models for coding. | GitHub Actions + API models |
-| 5. Testers | Black-box testing of the live product only: no code, no backend. Each tester gets a domain-specialist brief. | Browser agents |
+| 1. Personal guide | The owner's digital twin: holds their personal information, supports daily and operational work, sits beside them during ideation. Research, ideas, design and coding are not its role. Answers only with sources; when unsure it checks or asks, never guesses. | Muse (under review) |
+| 2. Ideation | Where every idea starts: brainstorming, research, critical thinking. Ends with a brief. | Google AI Mode |
+| 3. Architect | Market research, product card, full specification, design and backlog, critique. Decides the technical side and reports it. | Claude |
+| 4. Assembly | Takes one issue at a time through scripted reviews, coding by a lower model, scripted tests, merge and deploy to UAT. | GitHub Actions + API models |
+| 5. Testers | Black-box testing of the product in UAT as business users: no code, no backend. Each tester gets its own brief. | Scheduled browser agents |
 
-**Handoffs are files, not copy-paste.** Ideation summary (+ Muse's notes) → `ideas/<topic>.md` → architect turns it into the gate files → pipeline builds from them → testers get only the URL plus a test brief. Git is the shared memory between layers.
+**Handoffs are files, not copy-paste.** Brief (pasted once into the project chat) → `ideas/<topic>.md` → architect turns it into the gate files → pipeline builds from them → testers get only the UAT address plus a test brief. Git is the shared memory between layers.
 
-**Meeting mode (layers 1+2):** Muse sits in on the Google AI Mode session as a partner: it reads the tab and gives the owner its questions and context. It never types into Google itself. It uses a separate browser profile with only Google signed in.
+**Meeting mode (layers 1+2):** Muse sits in on the Google AI Mode session as a partner: it reads the tab and gives the owner its questions and context. It may ask Google AI Mode for the brief when the owner wants it to. It uses a separate browser profile with only Google signed in.
+
+## Development lifecycle
+One workflow for every product and topic: idea → prototyping (design only) → assembly line → UAT → production. The steps, the stations and who decides what are in `LIFECYCLE.md`.
 
 ## Working rules with the architect
 - Discussion, critique and architecture happen in chat, with no separate threads.
@@ -32,6 +35,8 @@ Every new idea starts with a product card like this one.
 - Every new ask expands into a full product, module or feature with its own backlog. It never gets shrunk into a quick fix.
 
 ## Files
+- `LIFECYCLE.md`: the workflow from idea to production.
+- `templates/brief.md`: the text that turns a discussion into a brief.
 - `AGENTS.md`: provider-agnostic rules (gates, interview protocol, locks, build mode).
 - `.spec-engine/00_PIPELINE_STATE.json`: gate state, product type, build mode.
 - `.spec-engine/01_SRS_ISO29148.md`: requirements (what and why).

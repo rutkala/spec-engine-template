@@ -1,0 +1,93 @@
+# Development lifecycle
+
+The one workflow for every product and every topic: software, data, reports, documents, plans. The owner described it on 25 Dec 2026 and agreed to the design on 26 Dec 2026.
+
+Gates and locks are in `AGENTS.md`. The tools of each layer are in `README.md`. This file holds the order of work, the stations and who decides what.
+
+**Goal:** all work with AI at the highest quality. No hallucinations, no simplifying, no assumptions. Proper planning, research and design.
+
+| Step | Who works | Ends with |
+| :--- | :--- | :--- |
+| 1. Idea | Owner in the ideation tool, personal guide beside them | A brief the owner confirmed |
+| 2. Prototyping, design only | Architect | Approved specification, design and full backlog |
+| 3. Assembly line | Scripts, and a lower model that codes | A merged change, deployed to UAT |
+| 4. UAT | Tester agents acting as business users | Findings |
+| 5. Production | The owner says yes, a script releases | A release |
+
+## Who decides what
+
+The architect decides technical and infrastructure choices, writes each one down with its reason, and reports it. The owner can overrule any of them.
+
+To the owner:
+- The idea, and the confirmed brief.
+- What the product must do, when neither the brief nor the market research answers it. Few questions, in plain words.
+- Approval of three summaries per product: specification, design, backlog. One screen each, with the full file linked. Each opens with the weak points: the architect's own proposals, facts not checked, rules no script checks, places where the brief and the market disagree. The design summary shows pictures of the main screens.
+- Money, accounts and keys, and anything in production that cannot be undone.
+- Changes to rules, workflows, secrets, existing tests, test settings, stored data formats and release settings; a licence that is not on the allowed list; issues with no code; data that would be deleted or rewritten.
+- Changes to the line, and to an approved design.
+
+## 1. Idea and brief
+
+Every idea starts in the ideation tool and ends in a brief with seven parts (`templates/brief.md`). The brief is pasted once into the project chat. It is scanned for personal details before it is filed as `ideas/<topic>.md`; if any are found, nothing is filed until the owner answers. The architect restates the brief in a few lines. Market research starts only after the owner says yes or corrects it. The architect writes the product card from the confirmed brief.
+
+## 2. Prototyping: design only
+
+Everything made here is a document or a throwaway trial, never the product. Always in this order:
+
+1. **Market research**, before Gate 1. Which products solve this, with which modules, features and screens. Every fact carries a link, a date and the quoted words. A script opens every link and looks for the quote; what it cannot open is marked "not checked". Facts in the brief go through the same check. A second AI session, which did not write the research, tries to disprove each finding.
+2. **Specification** (Gate 1). A modern, complex product with many modules and features, even when the idea is a simple tool. Every feature names its source: the brief or the market. Two exceptions, each marked and counted: a question to the owner, and a proposal of the architect when the market shows nothing.
+3. **Design** (Gate 2). Architecture, tools, data and UX/UI: every screen, with its empty, loading and error states.
+4. **Full backlog** (Gate 3). Every feature as issues in the strict format, each with scenarios, ordered in releases. Release 1 is usable on its own. Nothing is left out.
+5. **Which line.** The architect decides whether the product runs on the existing line with its own settings or needs a dedicated one.
+
+A script traces every feature to its source. The formal and architectural review scripts run over the whole backlog.
+
+A trial answers one design question. Its code is thrown away, no issue lists a trial file, and it never touches production storage.
+
+## 3. The assembly line
+
+One GitHub Actions workflow, started several times for one issue. All starts are linked on the issue.
+
+1. **One issue** from the backlog. The architect writes every issue. Before a release starts on the line, the architect checks its issues against the code already merged.
+2. **Formal review**, by script. All parts filled; scenarios as given, when, then; names a requirement; the files it changes exist, new files declared as new; the issues it waits for are merged.
+3. **Technical review, then architectural review**, by script.
+   - Technical: every scenario has its check, which runs and fails before the coding. The tables, tools and packages it names exist or are declared. It is under the size limit for a lower model.
+   - Architectural: it changes only files inside the module the design names, and adds no tool, key or data format the design does not name.
+4. **Coding, then the pull request tests.** A lower model codes. Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request, in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
+5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner.
+
+**Rework.** A failed review sends the issue to rework. After two reworks, counted across all reviews, it is marked "to architect". A reworked issue starts again at the formal review. A rework may correct the format and names, never the requirement, the scenarios or their checks.
+
+**Fix tries.** A failed test goes back to the coder. After three tries the issue stops and goes to the owner and the architect.
+
+**To architect.** The issue leaves the line and the owner gets one notification. The architect rewrites it, splits it or changes the design, and does not code it. A design change goes to the owner.
+
+**Scenario checks** are test files in the product's repository, written before the coding by the architect for the first product. The coder never writes or changes the tests that decide on its own work.
+
+**Keeping the line honest:**
+- **By hand first.** One real issue goes through every station by hand before the workflow is automated, station by station.
+- **Planted faults.** Before the first real issue, the line must reject four faulty changes.
+- **Fixed test set.** The first 20 issues and the planted faults are run again whenever a rule, the coder setting or the model changes.
+- **Repeated faults.** When the same kind of fault fails two issues, the architect proposes one new check.
+- **Scoreboard**, by script: issues merged at the first try, reworks and fix tries per issue, issues sent to the architect, findings a script could repeat, faults found in UAT and after a release.
+
+## 4. UAT
+
+A permanent copy of the product at its own address, updated after every merge, separate from production and closed to the public. Scheduled tester agents each get the address and a brief (who they are, what they try to do, what they report), and no code. Every finding goes to the architect first. It becomes an issue only when a script can repeat it. What the specification does not cover goes back to design. The rest is closed with the reason.
+
+## 5. Production
+
+For the first product the owner says yes to each release after opening UAT; a script releases. The undo is one scripted command, tried on UAT before the first release. Once a release exists, a script watches production and files a finding. A bug found after a release becomes an urgent issue.
+
+## Exception
+
+The line itself cannot build itself. The architect builds it and the owner approves each change.
+
+## Not proven or not decided
+
+- Whether strict rules make a lower model good enough. The pass mark measures it: 20 issues, at least 14 without the owner.
+- The coder through the Antigravity API, and how testers sign in to UAT and report. Both are tried before the line depends on them.
+- For the owner, before the first release: what counts as a finished issue for the pass mark; whether a script may later release alone; whether the line builds what the personal guide asks for without the owner's approval; whether an AI may also read each pull request and only write findings.
+- For the architect: what happens when a deploy to UAT fails; a UAT for data products.
+
+The approved specifications in `.spec-engine/changes/` predate this file. Until each is changed through its own gates, they stay as they are; where they differ, nothing new is built on the differing part.
