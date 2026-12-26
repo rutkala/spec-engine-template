@@ -13,8 +13,11 @@ All decisions are the architect's (**L-n**), with the reason beside them. **[try
 ## 2. The line in one picture
 ```mermaid
 flowchart TB
-  I[Issue from the backlog] --> F[Formal review]
-  F --> T[Technical review] --> A[Architectural review]
+  B[Whole backlog] --> BR[Same reviews by script, then one AI reading]
+  BR -->|faults| AR[Architect corrects] --> BR
+  BR -->|clean| OK[Owner approves the backlog] --> I
+  I[Issue from the backlog] --> F[Formal recheck]
+  F --> T[Technical recheck] --> A[Architectural recheck]
   F & T & A -->|fails| R[Rework by the lower model, at most 2] --> F
   R -->|third failure| X[To architect]
   A --> C[Coder] --> P[Pull request] --> K[Tests by script]
@@ -52,6 +55,10 @@ Each product has one file, `.github/workflows/line.yml`, which calls one shared 
 **L-3. The ticket format gains three sections:** `Module` (one name from `design.json`), `Uses` (tables, tools, packages, keys) and `Read` (existing files the coder needs to see). Every scenario also gets an `Example`: exact input and exact result. The formal review refuses a scenario without one, and the technical review looks for its result in the scenario's check. `Blocked by` now means merged, not released.
 
 **L-4. Scenario checks are written before the ticket starts**, in `checks/<ticket id>/`, one test per scenario, named with the scenario id. They use the product only from outside (page, HTTP, command, produced file), never its inner code. The technical review runs them on the main branch. Each must run and fail on its assertion; a check that crashes, is skipped or passes already fails the review and goes to the architect at once, because a rework may not touch checks. Checks of tickets not yet merged run nowhere else.
+
+**L-18. The reviews run twice, with the same scripts (LFR-017).** First over the whole backlog at the end of design, by one command; then on each ticket when it enters the line. Reason for the first: a fault found there is corrected once by the architect who still knows the design, and costs no rework and no coder tries. Reason for the second: merged tickets change the code. The second costs no tokens.
+- **Scenario checks are written per release, not for the whole backlog before approval.** The owner may still change the backlog, and early checks would be written twice. So the backlog review looks at the examples and the line looks at the checks.
+- **The AI reading** gets the specification, the backlog and the design, not the conversation that made them. Every note names the ticket and quotes the words. Reason: the trial ticket passed every rule we had and could still be read in two ways (`trials/coder/RESULT.md`). Not tried yet; the first product shows whether its notes are worth their tokens.
 
 **L-5. Size limit:** at most 5 changed or new files, 6 scenarios, and 60 KB of files for the coder to read. Starting values; the scoreboard shows whether to move them.
 
@@ -165,6 +172,7 @@ In this order, each by hand and thrown away. Nothing that depends on a trial is 
 | LFR-004, LFR-006 | section 6 |
 | LFR-005 | L-7, section 9 |
 | LFR-016 | L-7, L-8, section 9 |
+| LFR-017 | L-18 |
 | LFR-007 | L-7, L-9 |
 | LFR-008 | L-11, section 3 |
 | LFR-009 | L-14 |

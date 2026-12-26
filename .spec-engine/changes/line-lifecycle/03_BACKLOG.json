@@ -498,6 +498,66 @@
    ]
   },
   {
+   "ticket_id": "REV-104",
+   "release": "1 Reviews and rules",
+   "title": "Review of the whole backlog",
+   "status": "PENDING",
+   "done_by": "architect",
+   "depends_on": [
+    "REV-101",
+    "REV-102",
+    "REV-103"
+   ],
+   "requirements": [
+    "LFR-017"
+   ],
+   "replaces": [],
+   "objective": "One command reviews every ticket before the owner approves the backlog.",
+   "target_files": [
+    "src/review/backlog.ts",
+    "prompts/backlog-reading.md",
+    "templates/backlog-notes.md",
+    "tests/review-backlog.test.ts"
+   ],
+   "forbidden_files": [
+    ".spec-engine/**",
+    "AGENTS.md",
+    "LIFECYCLE.md"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-REV-104-1",
+     "given": "a backlog with faults in three tickets",
+     "when": "the command runs",
+     "then": "every fault is listed with its ticket"
+    },
+    {
+     "id": "S-REV-104-2",
+     "given": "a ticket that changes a file created by a ticket it waits for",
+     "when": "it is reviewed",
+     "then": "it passes"
+    },
+    {
+     "id": "S-REV-104-3",
+     "given": "a ticket that changes a file nobody creates",
+     "when": "it is reviewed",
+     "then": "it fails and names the file"
+    },
+    {
+     "id": "S-REV-104-4",
+     "given": "a backlog with an unanswered note of the AI reading",
+     "when": "the command runs",
+     "then": "it fails and names the note"
+    },
+    {
+     "id": "S-REV-104-5",
+     "given": "a requirement no ticket covers",
+     "when": "the command runs",
+     "then": "it fails and names the requirement"
+    }
+   ]
+  },
+  {
    "ticket_id": "RUL-001",
    "release": "1 Reviews and rules",
    "title": "Code rules template for web products",
@@ -690,7 +750,9 @@
    "title": "Specify the first web product",
    "status": "PENDING",
    "done_by": "architect",
-   "depends_on": [],
+   "depends_on": [
+    "REV-104"
+   ],
    "requirements": [
     "LFR-001"
    ],
@@ -718,6 +780,12 @@
      "given": "the product's design",
      "when": "it is checked",
      "then": "design.json exists and passes its schema"
+    },
+    {
+     "id": "S-PIL-101-3",
+     "given": "the backlog sent to the owner",
+     "when": "the backlog review runs",
+     "then": "no script fails and every note is answered"
     }
    ]
   },

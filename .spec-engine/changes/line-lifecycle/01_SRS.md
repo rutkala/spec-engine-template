@@ -30,6 +30,13 @@ The approved line reviews with AI and releases straight to live. The owner's wor
 
 The architect writes every ticket, and before a release starts checks its tickets against the code already merged.
 
+**LFR-017 Review of the whole backlog** (Owner, 26 Dec 2026: review the issues before the line starts). Before the owner approves a product's backlog:
+- The scripts of LFR-002 run over every ticket. Two parts wait for the line, because they need merged code: that the tickets it waits for are merged, and that its checks fail on the current code. A file that does not exist yet passes when a ticket it waits for creates it.
+- One AI session that did not write the tickets reads backlog and specification once and writes notes on tickets that ask for the wrong thing, contradict each other or can be read in two ways. It accepts and rejects nothing (P).
+- The backlog goes to the owner only when no script fails and the architect answered every note.
+
+On the line the three reviews stay, as a recheck by the same scripts. LFR-004 is unchanged: it is about pull requests.
+
 **LFR-003 Rework** (replaces the single repair in FR-003 and U-22; Owner: two reworks, then to architect). Two reworks per ticket, counted across the three reviews. A reworked ticket starts again at the formal review. A rework corrects format and names only; a script proves that the requirement, the scenarios and their checks did not change. After the second failed rework the ticket is marked "to architect", the owner gets one notification, and the line continues with tickets that do not depend on it.
 
 **LFR-004 No AI review of a change** (removes FR-007; Owner: "it should all scripted, not ai"). Only scripts accept or reject a pull request. On the first twenty tickets an AI also reads each pull request and only writes findings; it never accepts, rejects or delays a change (owner, 26 Dec 2026).

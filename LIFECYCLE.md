@@ -41,22 +41,24 @@ Everything made here is a document or a throwaway trial, never the product. Alwa
 3. **Design** (Gate 2). Architecture, tools, data and UX/UI: every screen, with its empty, loading and error states.
 4. **Full backlog** (Gate 3). Every feature as issues in the strict format, each with scenarios, ordered in releases. Release 1 is usable on its own. Nothing is left out.
 5. **Which line.** The architect decides whether the product runs on the existing line with its own settings or needs a dedicated one.
-
-A script traces every feature to its source. The formal and architectural review scripts run over the whole backlog.
+6. **Review of all issues**, before the owner approves the backlog (owner, 26 Dec 2026).
+   - By script, over the whole backlog: the formal and architectural reviews, and every part of the technical review that needs no merged code. A script also traces every feature to its source.
+   - Then (architect's proposal) one AI session that did not write the issues reads the backlog and the specification once. It looks for what a script cannot see: an issue that asks for the wrong thing, contradicts another one or can be read in two ways. It only writes notes; the architect answers each one.
+   - The architect corrects the issues here. The backlog goes to the owner only when no script fails and no note is unanswered.
 
 A trial answers one design question. Its code is thrown away, no issue lists a trial file, and it never touches production storage.
 
 ## 3. The assembly line
 
-One GitHub Actions workflow, started several times for one issue. All starts are linked on the issue.
+One GitHub Actions workflow, started several times for one issue. All starts are linked on the issue. Stations 2 and 3 repeat the reviews of step 2 above with the same scripts, because issues merged earlier change the code. No AI reads the issue again.
 
-1. **One issue** from the backlog. The architect writes every issue. Before a release starts on the line, the architect checks its issues against the code already merged.
+1. **One issue** from the backlog. The architect writes every issue. Before a release starts on the line, the architect writes its scenario checks and checks its issues against the code already merged.
 2. **Formal review**, by script. All parts filled; scenarios as given, when, then, each with an example of exact input and result; names a requirement; the files it changes exist, new files declared as new; the issues it waits for are merged.
 3. **Technical review, then architectural review**, by script.
    - Technical: every scenario has its check, which runs and fails before the coding. The tables, tools and packages it names exist or are declared. It is under the size limit for a lower model.
    - Architectural: it changes only files inside the module the design names, and adds no tool, key or data format the design does not name.
 4. **Coding, then the pull request tests.** The cheapest coder starts (levels below). Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request (on the first 20 issues an AI also reads it and only writes findings), in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
-5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner. A failed deploy to UAT is undone automatically and costs one fix try.
+5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner. A failed deploy to UAT is undone automatically and costs one try.
 
 **Rework.** A failed review sends the issue to rework. After two reworks, counted across all reviews, it is marked "to architect". A reworked issue starts again at the formal review. A rework may correct the format and names, never the requirement, the scenarios or their checks.
 
