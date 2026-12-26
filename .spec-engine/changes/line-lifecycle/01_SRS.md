@@ -21,22 +21,24 @@ The approved line reviews with AI and releases straight to live. The owner's wor
 | UAT | A permanent copy of the product at its own address, separate from production and closed to the public. Replaces "Preview" |
 
 ## 4. Functional requirements
-**LFR-001 Every product type** (replaces the scope in 1.2 and U-02; Owner). The line builds software, data, reports, analyses and documents. A type runs only once its scripted tests and its UAT exist.
+**LFR-001 Every product type** (replaces the scope in 1.2 and U-02; Owner). The line builds software, data, reports, analyses and documents. A type runs only once its scripted tests and its UAT exist. Public repos only, as before (U-01).
 
 **LFR-002 Three reviews before coding** (replaces FR-003 and U-04; Owner names the stations, their rules are Agreed). A ticket passes, by script and in this order:
 - *Formal:* strict format complete; scenarios written as given, when, then; traces to a requirement; files it changes exist, new ones declared as new; tickets it waits for are merged.
 - *Technical:* every scenario has a check that runs and fails before the coding; tables, tools and packages it names exist or are declared; under the size limit for the coder.
 - *Architectural:* changes only files inside the module the design names; adds no tool, key or data format the design does not name.
 
+The architect writes every ticket, and before a release starts checks its tickets against the code already merged.
+
 **LFR-003 Rework** (replaces the single repair in FR-003 and U-22; Owner: two reworks, then to architect). Two reworks per ticket, counted across the three reviews. A reworked ticket starts again at the formal review. A rework corrects format and names only; a script proves that the requirement, the scenarios and their checks did not change. After the second failed rework the ticket is marked "to architect", the owner gets one notification, and the line continues with tickets that do not depend on it.
 
 **LFR-004 No AI review of a change** (removes FR-007; Owner: "it should all scripted, not ai"). Only scripts accept or reject a pull request.
 
-**LFR-005 Escalation** (changes FR-008). Reasons for "to architect": two failed reworks, three failed fix tries (FR-006, unchanged), two declines by the owner (U-24), or the coder's answer "cannot be done", which uses no fix try.
+**LFR-005 Escalation** (changes FR-008). Reasons for "to architect": two failed reworks, three failed fix tries (FR-006, unchanged), two declines by the owner (U-24), or the coder's answer "cannot be done", which uses no fix try (P).
 
 **LFR-006 Pull request tests** (extends FR-009; Owner: scripted tests incl. browser and accessibility). In this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, in a browser for pages; accessibility for pages; keys, licences and personal data. A test that does not apply to a product type is listed as not applicable, never skipped silently.
 
-**LFR-007 Coding rules** (extends FR-005; Agreed). Every code rule is checked by a script, built into a template or decided in the ticket. Any other rule is on a "not checked" list the owner can see. Each product has one page of context for the coder.
+**LFR-007 Coding rules** (extends FR-005; Agreed). Every code rule is checked by a script, built into a template or decided in the ticket. Any other rule is on a "not checked" list the owner can see. Each product has one page of context for the coder. The coder never writes or changes the tests that decide on its own work; the architect writes the scenario checks for the first product. `LIFECYCLE.md` counts as a rules file, so a change to it waits for the owner (P).
 
 **LFR-008 Merge and UAT** (replaces FR-010's preview and automatic release; Owner). A change that passes all tests merges without the owner and is deployed to UAT. The list of changes that wait for the owner (FR-009, DFR-007, DFR-008, U-39) stays.
 - Edge (P): when the deploy to UAT fails, the merged change is undone automatically and the ticket goes back to the coder as one fix try. Replaces FR-011.
@@ -56,7 +58,7 @@ The approved line reviews with AI and releases straight to live. The owner's wor
 
 **LFR-015 Keep the line honest** (Agreed). Before the first real ticket the line rejects four planted faulty changes. The first twenty tickets and the planted faults are kept and run again when a rule, the coder setting or the model changes. When the same kind of fault fails two tickets, the architect proposes one new check.
 
-Unchanged on purpose: items of the owner's agents are built without the owner's approval (U-03), one ticket per repo at a time, free quota only, pause and stop.
+Unchanged: one ticket per repo at a time, free quota only, pause and stop.
 
 ## 5. Verification and acceptance (changes section 4)
 - Twenty tickets on one repo, at least 14 without the owner (U-17, U-36), stay.
@@ -65,4 +67,8 @@ Unchanged on purpose: items of the owner's agents are built without the owner's 
 - Order of building: one real ticket goes through every station by hand first, then the stations are automated one by one.
 
 ## 6. Open items
-None for this gate. The architect decides in Gate 2: the coder tool, how UAT is closed and how testers sign in, the UAT for data, and the size limit of a ticket.
+Nothing blocks this gate. Two questions stay with the owner, and the line follows the stated rule until they are answered:
+- May an AI also read each pull request and only write findings? Until yes: no (LFR-004).
+- Does the line build what the personal guide asks for without the owner's approval? The approved answer (U-03) stays, but every such item now passes the architect first (LFR-010).
+
+The architect decides in Gate 2: the coder tool, how UAT is closed and how testers sign in, the UAT for data, and the size limit of a ticket.
