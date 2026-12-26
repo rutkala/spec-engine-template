@@ -19,8 +19,8 @@ if (!KEY || !model || !out || (coder !== 'antigravity' && coder !== 'script')) {
   process.exit(1);
 }
 
-if (model === 'probe') {
-  await import('./probe.ts');
+if (model === 'measure') {
+  await import('./measure.ts');
   process.exit(0);
 }
 
