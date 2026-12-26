@@ -24,7 +24,7 @@ The approved line reviews with AI and releases straight to live. The owner's wor
 **LFR-001 Every product type** (replaces the scope in 1.2 and U-02; Owner). The line builds software, data, reports, analyses and documents. A type runs only once its scripted tests and its UAT exist. Public repos only, as before (U-01).
 
 **LFR-002 Three reviews before coding** (replaces FR-003 and U-04; Owner names the stations, their rules are Agreed). A ticket passes, by script and in this order:
-- *Formal:* strict format complete; scenarios written as given, when, then; traces to a requirement; files it changes exist, new ones declared as new; tickets it waits for are merged.
+- *Formal:* strict format complete; scenarios written as given, when, then, each with at least one example of exact input and result; traces to a requirement; files it changes exist, new ones declared as new; tickets it waits for are merged.
 - *Technical:* every scenario has a check that runs and fails before the coding; tables, tools and packages it names exist or are declared; under the size limit for the coder.
 - *Architectural:* changes only files inside the module the design names; adds no tool, key or data format the design does not name.
 
@@ -34,7 +34,14 @@ The architect writes every ticket, and before a release starts checks its ticket
 
 **LFR-004 No AI review of a change** (removes FR-007; Owner: "it should all scripted, not ai"). Only scripts accept or reject a pull request. On the first twenty tickets an AI also reads each pull request and only writes findings; it never accepts, rejects or delays a change (owner, 26 Dec 2026).
 
-**LFR-005 Escalation** (changes FR-008). Reasons for "to architect": two failed reworks, three failed fix tries (FR-006, unchanged), two declines by the owner (U-24), or the coder's answer "cannot be done", which uses no fix try (P).
+**LFR-005 Escalation** (changes FR-008). Reasons for "to architect": two failed reworks, all tries of coder levels 1 and 2 used (LFR-016), two declines by the owner (U-24), or the coder's answer "cannot be done", which uses no fix try (P).
+
+**LFR-016 Three levels of coder, fewest tokens first** (replaces the three fix tries of FR-006; Owner, 26 Dec 2026: script, then Antigravity after 2 to 3 failures, then Claude). Every ticket starts at level 1.
+- *Level 1:* the line's own script, three tries. *Level 2:* the Antigravity agent, two tries. *Level 3:* Claude, one session. The numbers for level 2 and 3 are the architect's (P).
+- Every level gets the same ticket, may change the same files, and passes the same pull request tests. No level changes tests or rules.
+- Level 3 first decides whether the ticket is wrong. A wrong ticket is corrected and starts again at the formal review; only a clear, hard ticket is coded (P). A ticket comes back this way once; the second time the owner is told.
+- Level 3 runs on the owner's subscription. A paid key needs the owner's yes.
+- The scoreboard shows, per level, tickets passed and tokens used.
 
 **LFR-006 Pull request tests** (extends FR-009; Owner: scripted tests incl. browser and accessibility). In this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, in a browser for pages; accessibility for pages; keys, licences and personal data. A test that does not apply to a product type is listed as not applicable, never skipped silently.
 
@@ -69,4 +76,4 @@ Unchanged: one ticket per repo at a time, free quota only, pause and stop.
 ## 6. Open items
 One question stays with the owner, and the line follows the stated rule until it is answered: does the line build what the personal guide asks for without the owner's approval? The approved answer (U-03) stays, but every such item now passes the architect first (LFR-010).
 
-The architect decides in Gate 2: the coder tool, how UAT is closed and how testers sign in, the UAT for data, and the size limit of a ticket.
+The architect decides in Gate 2: the models and settings of each coder level, how UAT is closed and how testers sign in, the UAT for data, and the size limit of a ticket.

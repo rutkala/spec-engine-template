@@ -4,13 +4,15 @@ The one workflow for every product and every topic: software, data, reports, doc
 
 Gates and locks are in `AGENTS.md`. The tools of each layer are in `README.md`. This file holds the order of work, the stations and who decides what.
 
+**Tokens:** as few as possible at every step. The effort goes into what surrounds the coding: description, specification, tight limits, then tests (owner, 26 Dec 2026).
+
 **Goal:** all work with AI at the highest quality. No hallucinations, no simplifying, no assumptions. Proper planning, research and design.
 
 | Step | Who works | Ends with |
 | :--- | :--- | :--- |
 | 1. Idea | Owner in the ideation tool, personal guide beside them | A brief the owner confirmed |
 | 2. Prototyping, design only | Architect | Approved specification, design and full backlog |
-| 3. Assembly line | Scripts, and a lower model that codes | A merged change, deployed to UAT |
+| 3. Assembly line | Scripts, and coders at three levels, the cheapest first | A merged change, deployed to UAT |
 | 4. UAT | Tester agents acting as business users | Findings |
 | 5. Production | The owner says yes, a script releases | A release |
 
@@ -49,18 +51,26 @@ A trial answers one design question. Its code is thrown away, no issue lists a t
 One GitHub Actions workflow, started several times for one issue. All starts are linked on the issue.
 
 1. **One issue** from the backlog. The architect writes every issue. Before a release starts on the line, the architect checks its issues against the code already merged.
-2. **Formal review**, by script. All parts filled; scenarios as given, when, then; names a requirement; the files it changes exist, new files declared as new; the issues it waits for are merged.
+2. **Formal review**, by script. All parts filled; scenarios as given, when, then, each with an example of exact input and result; names a requirement; the files it changes exist, new files declared as new; the issues it waits for are merged.
 3. **Technical review, then architectural review**, by script.
    - Technical: every scenario has its check, which runs and fails before the coding. The tables, tools and packages it names exist or are declared. It is under the size limit for a lower model.
    - Architectural: it changes only files inside the module the design names, and adds no tool, key or data format the design does not name.
-4. **Coding, then the pull request tests.** A lower model codes. Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request (on the first 20 issues an AI also reads it and only writes findings), in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
+4. **Coding, then the pull request tests.** The cheapest coder starts (levels below). Every code rule is checked by a script, built into a template, or decided in the issue; any other rule goes on a visible "not checked" list. Each product has one short page of context for the coder. Scripts, not AI, accept or reject the pull request (on the first 20 issues an AI also reads it and only writes findings), in this order: only the named files changed, tests and rules untouched; style and types; unit tests; scenario checks, with Playwright for pages; accessibility; keys, licences and personal data.
 5. **Merge and deploy to UAT**, without the owner, except for the changes that wait for the owner. A failed deploy to UAT is undone automatically and costs one fix try.
 
 **Rework.** A failed review sends the issue to rework. After two reworks, counted across all reviews, it is marked "to architect". A reworked issue starts again at the formal review. A rework may correct the format and names, never the requirement, the scenarios or their checks.
 
-**Fix tries.** A failed test goes back to the coder. After three tries the issue stops and goes to the owner and the architect.
+**Three levels of coder** (owner, 26 Dec 2026). Every issue starts at level 1 and moves up only when the level below has used its tries. All levels work from the same issue, may change the same files and pass the same tests.
 
-**To architect.** The issue leaves the line and the owner gets one notification. The architect rewrites it, splits it or changes the design, and does not code it. A design change goes to the owner.
+| Level | Coder | Tries | What it does |
+| :--- | :--- | :--- | :--- |
+| 1 | Our script, one request to a cheap model | 3 | Returns the files, nothing else. The line's own tests find the faults |
+| 2 | Antigravity agent | 2 | Also runs the checks itself and repairs its work |
+| 3 | Claude, on the owner's subscription | 1 session | First decides whether the issue is wrong. If so, corrects it and sends it back to the formal review and level 1. Codes only when the issue is clear and simply hard |
+
+When level 3 fails too, the issue stops and the owner is told.
+
+**To architect.** The issue leaves the line and the owner gets one notification. The architect rewrites it, splits it or changes the design. Coding it is allowed only as level 3. A design change goes to the owner.
 
 **Scenario checks** are test files in the product's repository, written before the coding by the architect for the first product. The coder never writes or changes the tests that decide on its own work.
 
@@ -86,7 +96,8 @@ The line itself cannot build itself. The architect builds it and the owner appro
 ## Not proven or not decided
 
 - Whether strict rules make a lower model good enough. The pass mark measures it: 20 issues, at least 14 without the owner. An issue is finished when it is on UAT with all tests passed.
-- The coder through the Antigravity API, and how testers sign in to UAT and report. Both are tried before the line depends on them.
+- How often each level of coder succeeds on real issues, and how level 3 starts without a person. So far one small issue was measured (`trials/coder/RESULT.md`).
+- How testers sign in to UAT and report. It is tried before the line depends on it.
 - For the owner, before the first release: whether a script may later release alone; whether the line builds what the personal guide asks for without the owner's approval.
 - For the architect: a UAT for data products.
 
