@@ -19,6 +19,11 @@ if (!KEY || !model || !out || (coder !== 'antigravity' && coder !== 'script')) {
   process.exit(1);
 }
 
+if (model === 'probe') {
+  await import('./probe.ts');
+  process.exit(0);
+}
+
 const read = (path: string) => readFileSync(join(HERE, path), 'utf8');
 const ticket = read('ticket.md');
 const section = (name: string) =>
